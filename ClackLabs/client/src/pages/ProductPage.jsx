@@ -222,17 +222,6 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
             ))}
           </div>
 
-          {product.sourceUrl ? (
-            <a
-              className={styles.sourceLink}
-              href={product.sourceUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Product details by ClackLabs
-            </a>
-          ) : null}
-
           <div className={styles.notes}>
             <p>Free shipping on orders over $100.</p>
             <p>30-day returns and a one-year limited warranty.</p>

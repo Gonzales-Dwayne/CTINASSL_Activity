@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useProducts } from '../context/ProductsContext';
+import FilterSelect from '../components/FilterSelect';
 import { CATEGORIES } from '../data/products';
 import styles from './AllProducts.module.css';
 
@@ -120,6 +121,7 @@ const AllProducts = ({
             onMouseLeave={() => setHoveredCategory(null)}
           >
             <span
+              key={hoveredCategory || category}
               className={styles.filterIndicator}
               aria-hidden="true"
               style={{
@@ -146,36 +148,24 @@ const AllProducts = ({
               </button>
             ))}
           </div>
-          <label className={styles.sortLabel}>
-            <span>Availability</span>
-            <select
-              value={availability}
-              onChange={(event) => setAvailability(event.target.value)}
-            >
-              <option>All availability</option>
-              <option>In stock</option>
-              <option>Out of stock</option>
-            </select>
-          </label>
-          <label className={styles.sortLabel}>
-            <span>Price</span>
-            <select value={priceBand} onChange={(event) => setPriceBand(event.target.value)}>
-              <option>All prices</option>
-              <option>Under $100</option>
-              <option>$100–$200</option>
-              <option>Over $200</option>
-            </select>
-          </label>
-          <label className={styles.sortLabel}>
-            <span>Sort by</span>
-            <select value={sort} onChange={(event) => setSort(event.target.value)}>
-              <option>Featured</option>
-              <option>Newest</option>
-              <option>Name A–Z</option>
-              <option>Price: low to high</option>
-              <option>Price: high to low</option>
-            </select>
-          </label>
+          <FilterSelect
+            label="Availability"
+            value={availability}
+            options={['All availability', 'In stock', 'Out of stock']}
+            onChange={setAvailability}
+          />
+          <FilterSelect
+            label="Price"
+            value={priceBand}
+            options={['All prices', 'Under $100', '$100–$200', 'Over $200']}
+            onChange={setPriceBand}
+          />
+          <FilterSelect
+            label="Sort by"
+            value={sort}
+            options={['Featured', 'Newest', 'Name A–Z', 'Price: low to high', 'Price: high to low']}
+            onChange={setSort}
+          />
         </div>
 
         <p className={styles.resultCount}>{visibleProducts.length} products</p>

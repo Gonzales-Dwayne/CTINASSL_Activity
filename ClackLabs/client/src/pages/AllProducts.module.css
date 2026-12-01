@@ -44,31 +44,35 @@
 
 .toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px 24px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid #ddd5cc;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 52px;
+  padding: 4px 16px;
+  background: #fbf9f7;
 }
 
 .filters {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex: 0 0 38%;
+  flex-wrap: nowrap;
   gap: 24px;
 }
 
 .filterIndicator {
   position: absolute;
   height: 1px;
-  background: #111;
-  transition:
-    left 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    top 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 160ms ease;
+  background: #705e50;
+  transform-origin: left center;
+  animation: filter-line-grow 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
   pointer-events: none;
+}
+
+@keyframes filter-line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .filter,
@@ -83,28 +87,19 @@
 }
 
 .filter:hover {
-  color: #111;
+  color: #705e50;
 }
 
 .filterActive {
-  color: #111;
+  color: #705e50;
 }
 
-.sortLabel {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #8b8177;
-  font-size: 13px;
+.toolbar > :nth-child(2) {
+  margin-right: auto;
 }
 
-.sortLabel select {
-  border: 0;
-  padding: 8px 0;
-  background: transparent;
-  color: #111;
-  font: inherit;
-  cursor: pointer;
+.toolbar > :nth-child(3) {
+  margin-right: auto;
 }
 
 .resultCount {
@@ -225,9 +220,12 @@
   .toolbar {
     align-items: flex-start;
     flex-direction: column;
+    flex-wrap: wrap;
+    padding: 12px 14px;
   }
 
   .filters {
+    flex-wrap: wrap;
     gap: 14px 20px;
   }
 

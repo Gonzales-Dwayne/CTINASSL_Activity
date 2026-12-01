@@ -6,19 +6,31 @@ const ShopCollections = ({ onNavigate }) => {
   const findProduct = (id) => products.find((product) => product.id === id);
   const firstInCategory = (category) =>
     products.find((product) => product.category === category);
+  const keyboardProducts = products.filter((product) => product.category === 'Keyboards');
+  // These IDs belonged to the earlier local catalogue. The live MongoDB catalogue
+  // uses lofree-* IDs, so choose by product identity with a safe category fallback.
+  const mechanicalKeyboard =
+    findProduct('ClackLabs-flow-84-white') ||
+    products.find((product) => /flow 84 white/i.test(product.name)) ||
+    keyboardProducts[0];
+  const magneticKeyboard =
+    findProduct('ClackLabs-hyzen-silver') ||
+    products.find((product) => /hyzen|magnetic/i.test(product.name)) ||
+    keyboardProducts[1] ||
+    keyboardProducts[0];
 
   const collections = [
     {
       id: 'mechanical-keyboards',
       label: 'Mechanical Keyboards',
       category: 'Keyboards',
-      image: findProduct('ClackLabs-flow-84-white')?.image,
+      image: mechanicalKeyboard?.image,
     },
     {
       id: 'magnetic-keyboards',
       label: 'Magnetic Keyboards',
       category: 'Keyboards',
-      image: findProduct('ClackLabs-hyzen-silver')?.image,
+      image: magneticKeyboard?.image,
     },
     {
       id: 'keycaps',
