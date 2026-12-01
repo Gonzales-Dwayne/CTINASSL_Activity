@@ -239,7 +239,7 @@ Critical before checkout:
 - [ ] Add rate limiting and brute-force protection on auth endpoints.
 - [ ] Add Helmet and a strict production CORS allowlist.
 - [ ] Add email verification for new accounts.
-- [ ] Add forgot-password/reset-token flow.
+- [ ] Forgot-password recovery is intentionally out of scope for this school project; document it as a limitation.
 - [ ] Add password-strength rules and breached-password checks if required.
 - [ ] Add CSRF protection if cookies are introduced.
 - [ ] Add request validation/sanitization consistently (consider Zod/Joi).
@@ -309,6 +309,7 @@ Critical before checkout:
 - Search is server-backed; admin order/customer tables remain client-side lists.
 - Admin product pricing is whole-dollar only.
 - JWT uses a development fallback secret unless `server/.env` sets one.
+- Password reset recovery is not implemented; users must contact an administrator through an external trusted channel.
 - No shipping carrier, tax-provider, or refund integration.
 - Two products still use generic details: clacklabs Moru and clacklabs Transparent.
 - No automated test suite or CI pipeline.

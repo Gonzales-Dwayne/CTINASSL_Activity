@@ -12,16 +12,26 @@ async function normalizeCartItems(rawItems) {
     requested.set(id, (requested.get(id) || 0) + qty);
   }
 
-  const items = [];
+  const resolved = new Map();
   const warnings = [];
 
-  for (const [productId, requestedQty] of requested) {
-    const product = await findCartProduct(productId);
+  for (const [requestedId, requestedQty] of requested) {
+    const product = await findCartProduct(requestedId);
     if (!product) {
-      warnings.push({ productId, message: 'A product in your cart is no longer available.' });
+      warnings.push({ productId: requestedId, message: 'A product in your cart is no longer available.' });
       continue;
     }
 
+    const productId = String(product.id || product._id);
+    const existing = resolved.get(productId);
+    resolved.set(productId, {
+      product,
+      requestedQty: requestedQty + (existing?.requestedQty || 0),
+    });
+  }
+
+  const items = [];
+  for (const [productId, { product, requestedQty }] of resolved) {
     const stock = Number.isInteger(product.stock) ? product.stock : 0;
     if (stock < 1) {
       warnings.push({ productId, message: `${product.name} is out of stock.` });

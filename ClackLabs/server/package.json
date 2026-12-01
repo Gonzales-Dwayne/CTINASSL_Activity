@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "seed": "node seed.js",
+    "admin:bootstrap": "node scripts/bootstrap-admin.js",
     "catalog:sync": "node sync-catalog.cjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

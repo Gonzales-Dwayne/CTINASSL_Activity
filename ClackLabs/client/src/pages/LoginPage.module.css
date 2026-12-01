@@ -185,6 +185,83 @@
   border-color: #111;
 }
 
+.passwordInputWrap {
+  position: relative;
+  display: block;
+}
+
+.passwordInputWrap input {
+  padding-right: 48px;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  padding: 4px;
+  color: #756b61;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.passwordToggle:hover {
+  color: #111;
+}
+
+.passwordToggle:focus-visible,
+.forgotPassword:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.passwordToggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.passwordHelp {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  margin-top: -8px;
+}
+
+.forgotPassword {
+  border: 0;
+  padding: 0;
+  color: #6f665d;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.forgotPassword:hover {
+  color: #111;
+}
+
+.resetHelp {
+  max-width: 100%;
+  margin: 0;
+  color: #6f665d;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+}
+
 .error {
   margin: 0;
   color: #a13b2b;

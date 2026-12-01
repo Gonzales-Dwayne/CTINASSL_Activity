@@ -8,6 +8,8 @@ const LoginPage = ({ onNavigate }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showResetHelp, setShowResetHelp] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -92,6 +94,7 @@ const LoginPage = ({ onNavigate }) => {
                 onClick={() => {
                   setMode('signin');
                   setError('');
+                  setShowResetHelp(false);
                 }}
               >
                 Sign in
@@ -104,6 +107,7 @@ const LoginPage = ({ onNavigate }) => {
                 onClick={() => {
                   setMode('create');
                   setError('');
+                  setShowResetHelp(false);
                 }}
               >
                 Create account
@@ -146,14 +150,55 @@ const LoginPage = ({ onNavigate }) => {
 
               <label className={styles.field}>
                 <span>Password</span>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                  placeholder="At least 8 characters"
-                />
+                <span className={styles.passwordInputWrap}>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                    placeholder="At least 8 characters"
+                  />
+                  <button
+                    className={styles.passwordToggle}
+                    type="button"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((visible) => !visible)}
+                  >
+                    {showPassword ? (
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8" />
+                        <path d="M9.9 5.2A10.8 10.8 0 0112 5c5.2 0 8.7 4.2 9.5 6-.3.7-1.2 2-2.7 3.5M6.2 6.2C3.9 7.6 2.8 9.6 2.5 11c.8 1.8 4.3 6 9.5 6 1 0 1.9-.2 2.8-.5" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    )}
+                  </button>
+                </span>
               </label>
+
+              {mode === 'signin' ? (
+                <div className={styles.passwordHelp}>
+                  <button
+                    className={styles.forgotPassword}
+                    type="button"
+                    aria-expanded={showResetHelp}
+                    onClick={() => {
+                      setShowResetHelp((visible) => !visible);
+                    }}
+                  >
+                    Forgot password?
+                  </button>
+                  {showResetHelp ? (
+                    <p className={styles.resetHelp} role="note">
+                      Password recovery is not available in this school project. Please contact the administrator directly. This is a project limitation.
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
 
               {error ? (
                 <p className={styles.error} role="alert">

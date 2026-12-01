@@ -117,7 +117,11 @@ function AdminPage({ onNavigate }) {
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [busy, setBusy] = useState('');
-  const [passwordEditor, setPasswordEditor] = useState(null);
+  const [customerEditor, setCustomerEditor] = useState(null);
+  const [customerForm, setCustomerForm] = useState({ name: '', email: '', role: 'customer' });
+  const [customerSaving, setCustomerSaving] = useState(false);
+  const [customerError, setCustomerError] = useState('');
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [passwordForm, setPasswordForm] = useState({ password: '', confirm: '' });
   const [passwordError, setPasswordError] = useState('');
   const [passwordSaving, setPasswordSaving] = useState(false);
@@ -127,6 +131,26 @@ function AdminPage({ onNavigate }) {
   const [uploading, setUploading] = useState(false);
   const [importing, setImporting] = useState(false);
   const [selected, setSelected] = useState(new Set());
+
+  const refreshStoreActivity = useCallback(async () => {
+    if (!token) return;
+    try {
+      const headers = { Authorization: `Bearer ${token}` };
+      const [ordersResponse, productsResponse] = await Promise.all([
+        fetch(`${API_BASE_URL}/api/admin/orders`, { headers }),
+        fetch(`${API_BASE_URL}/api/admin/products`, { headers }),
+      ]);
+      if (!ordersResponse.ok || !productsResponse.ok) return;
+      const [nextOrders, nextProducts] = await Promise.all([
+        ordersResponse.json(),
+        productsResponse.json(),
+      ]);
+      setOrders(nextOrders);
+      setProducts(nextProducts);
+    } catch {
+      // Keep the current list visible if a background refresh fails.
+    }
+  }, [token]);
 
   const loadData = useCallback(async () => {
     if (!token) return;
@@ -177,6 +201,12 @@ function AdminPage({ onNavigate }) {
     return () => window.clearTimeout(timer);
   }, [token, loadData]);
 
+  useEffect(() => {
+    if (!token) return undefined;
+    const timer = window.setInterval(refreshStoreActivity, 15000);
+    return () => window.clearInterval(timer);
+  }, [token, refreshStoreActivity]);
+
   const filteredProducts = useMemo(() => {
     const term = query.trim().toLowerCase();
     if (!term) return products;
@@ -186,6 +216,38 @@ function AdminPage({ onNavigate }) {
         .some((value) => value.toLowerCase().includes(term)),
     );
   }, [products, query]);
+
+  const checkoutNotifications = useMemo(
+    () => [...orders]
+      .sort((left, right) => new Date(right.placedAt).getTime() - new Date(left.placedAt).getTime())
+      .slice(0, 8)
+      .map((order) => ({
+        id: String(order._id),
+        orderNumber: order.orderNumber || String(order._id).slice(-8),
+        totalCents: order.totalCents || 0,
+        status: order.status || 'pending',
+        paymentMethod: order.paymentMethod || '—',
+        contactEmail: order.contactEmail || '—',
+        itemCount: Array.isArray(order.items)
+          ? order.items.reduce((sum, item) => sum + (Number(item.qty) || 0), 0)
+          : 0,
+        placedAt: order.placedAt,
+      })),
+    [orders],
+  );
+
+  const stockAlerts = useMemo(
+    () => products
+      .map((product) => ({
+        ...product,
+        stock: Number.isInteger(product.stock) ? product.stock : 0,
+        threshold: Number.isInteger(product.lowStockThreshold) ? product.lowStockThreshold : 5,
+      }))
+      .filter((product) => product.archived !== true && product.stock <= product.threshold)
+      .sort((left, right) => left.stock - right.stock)
+      .slice(0, 12),
+    [products],
+  );
 
   const openCreate = () => {
     setForm({
@@ -663,37 +725,6 @@ function AdminPage({ onNavigate }) {
     }
   };
 
-  const updateCustomerRole = async (customer, role) => {
-    if (!role || role === customer.role) return;
-    setBusy(`user-${customer.id}`);
-    setError('');
-    setNotice('');
-
-    try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/admin/users/${encodeURIComponent(customer.id)}`,
-        {
-          method: 'PATCH',
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ role }),
-        },
-      );
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(payload.error || 'Unable to update the customer.');
-      }
-      setNotice('Customer role updated.');
-      await loadData();
-    } catch (updateError) {
-      setError(updateError.message);
-    } finally {
-      setBusy('');
-    }
-  };
-
   const deleteCustomer = async (customer) => {
     if (!window.confirm(`Delete ${customer.name} (${customer.email})?`)) return;
     setBusy(`user-${customer.id}`);
@@ -721,19 +752,70 @@ function AdminPage({ onNavigate }) {
     }
   };
 
-  const openPasswordEditor = (customer) => {
-    setPasswordEditor(customer);
+  const openCustomerEditor = (customer) => {
+    setCustomerEditor(customer);
+    setCustomerForm({
+      name: customer.name || '',
+      email: customer.email || '',
+      role: customer.role || 'customer',
+    });
     setPasswordForm({ password: '', confirm: '' });
     setPasswordError('');
+    setCustomerError('');
   };
 
-  const closePasswordEditor = () => {
-    if (!passwordSaving) setPasswordEditor(null);
+  const openCheckoutNotification = () => {
+    setNotificationsOpen(false);
+    setTab('orders');
+  };
+
+  const openStockNotification = (productName) => {
+    setNotificationsOpen(false);
+    setQuery(productName);
+    setTab('products');
+  };
+
+  const closeCustomerEditor = () => {
+    if (!passwordSaving && !customerSaving) setCustomerEditor(null);
+  };
+
+  const handleCustomerSave = async (event) => {
+    event.preventDefault();
+    if (!customerEditor) return;
+
+    setCustomerSaving(true);
+    setCustomerError('');
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/admin/users/${encodeURIComponent(customerEditor.id)}`,
+        {
+          method: 'PATCH',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(customerForm),
+        },
+      );
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.error || 'Unable to update this user.');
+      }
+      setCustomerEditor(payload);
+      setCustomers((current) =>
+        current.map((customer) => customer.id === payload.id ? payload : customer),
+      );
+      setNotice('User information updated.');
+    } catch (updateError) {
+      setCustomerError(updateError.message);
+    } finally {
+      setCustomerSaving(false);
+    }
   };
 
   const handlePasswordSave = async (event) => {
     event.preventDefault();
-    if (!passwordEditor) return;
+    if (!customerEditor) return;
 
     if (passwordForm.password.length < 8) {
       setPasswordError('Password must be at least 8 characters.');
@@ -749,7 +831,7 @@ function AdminPage({ onNavigate }) {
 
     try {
       const response = await fetch(
-        `${API_BASE_URL}/api/admin/users/${encodeURIComponent(passwordEditor.id)}/password`,
+        `${API_BASE_URL}/api/admin/users/${encodeURIComponent(customerEditor.id)}/password`,
         {
           method: 'PATCH',
           headers: {
@@ -763,8 +845,8 @@ function AdminPage({ onNavigate }) {
       if (!response.ok) {
         throw new Error(payload.error || 'Unable to update the password.');
       }
-      setPasswordEditor(null);
-      setNotice(`Password updated for ${passwordEditor.name}.`);
+      setPasswordForm({ password: '', confirm: '' });
+      setNotice(`Password updated for ${customerEditor.name}.`);
     } catch (updateError) {
       setPasswordError(updateError.message);
     } finally {
@@ -814,6 +896,7 @@ function AdminPage({ onNavigate }) {
   const previewImage = form.image?.trim()
     ? imageUrl(form.image.trim())
     : imageUrl('/images/Flow84.webp');
+  const notificationCount = checkoutNotifications.length + stockAlerts.length;
 
   return (
     <main className={styles.page}>
@@ -863,7 +946,82 @@ function AdminPage({ onNavigate }) {
             <p className={styles.eyebrow}>Admin workspace</p>
             <h1>{TABS.find((item) => item.id === tab)?.label}</h1>
           </div>
-          <span className={styles.roleBadge}>Administrator</span>
+          <div className={styles.topbarActions}>
+            <div className={styles.notificationControl}>
+              <button
+                className={styles.notificationButton}
+                type="button"
+                aria-label={`Notifications, ${notificationCount} store alerts`}
+                aria-expanded={notificationsOpen}
+                aria-haspopup="menu"
+                onClick={() => setNotificationsOpen((open) => !open)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                  <path d="M10 21h4" />
+                </svg>
+                {notificationCount > 0 ? (
+                  <span className={styles.notificationCount}>
+                    {notificationCount > 9 ? '9+' : notificationCount}
+                  </span>
+                ) : null}
+              </button>
+              {notificationsOpen ? (
+                <div className={styles.notificationMenu} role="menu" aria-label="Store notifications">
+                  <div className={styles.notificationMenuHeader}>
+                    <strong>Store activity</strong>
+                    <span>{notificationCount}</span>
+                  </div>
+                  {checkoutNotifications.length ? (
+                    <>
+                      <p className={styles.notificationSectionTitle}>Recent checkouts and orders</p>
+                      {checkoutNotifications.map((checkout) => (
+                        <button
+                          className={styles.notificationItem}
+                          type="button"
+                          role="menuitem"
+                          key={checkout.id}
+                          onClick={openCheckoutNotification}
+                        >
+                          <span>
+                            <strong>Order {checkout.orderNumber} · {checkout.status}</strong>
+                            <small>{checkout.contactEmail} · {checkout.itemCount} items · {checkout.paymentMethod}</small>
+                          </span>
+                          <span className={styles.notificationMeta}>
+                            <strong>{money((checkout.totalCents || 0) / 100)}</strong>
+                            <time>{formatDate(checkout.placedAt)}</time>
+                          </span>
+                        </button>
+                      ))}
+                    </>
+                  ) : null}
+                  {stockAlerts.length ? (
+                    <>
+                      <p className={styles.notificationSectionTitle}>Stock availability</p>
+                      {stockAlerts.map((product) => (
+                        <button
+                          className={styles.notificationItem}
+                          type="button"
+                          role="menuitem"
+                          key={product.id}
+                          onClick={() => openStockNotification(product.name)}
+                        >
+                          <span>
+                            <strong>{product.stock === 0 ? 'Out of stock' : 'Low stock'} · {product.name}</strong>
+                            <small>{product.stock} available · alert at {product.threshold} or fewer</small>
+                          </span>
+                        </button>
+                      ))}
+                    </>
+                  ) : null}
+                  {notificationCount === 0 ? (
+                    <p className={styles.notificationEmpty}>No recent orders or stock alerts.</p>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+            <span className={styles.roleBadge}>Administrator</span>
+          </div>
         </header>
 
         <section className={styles.content}>
@@ -1270,20 +1428,7 @@ function AdminPage({ onNavigate }) {
                               {isSelf ? <span className={styles.you}>You</span> : null}
                             </td>
                             <td>{customer.email}</td>
-                            <td>
-                              <select
-                                className={styles.statusSelect}
-                                value={customer.role}
-                                disabled={isSelf || busy === `user-${customer.id}`}
-                                onChange={(event) =>
-                                  updateCustomerRole(customer, event.target.value)
-                                }
-                                aria-label={`Role for ${customer.name}`}
-                              >
-                                <option value="customer">customer</option>
-                                <option value="admin">admin</option>
-                              </select>
-                            </td>
+                            <td>{customer.role}</td>
                             <td>{customer.cartCount}</td>
                             <td>{customer.wishlistCount}</td>
                             <td>
@@ -1291,9 +1436,9 @@ function AdminPage({ onNavigate }) {
                                 <button
                                   className={styles.textButton}
                                   type="button"
-                                  onClick={() => openPasswordEditor(customer)}
+                                  onClick={() => openCustomerEditor(customer)}
                                 >
-                                  Password
+                                  Edit
                                 </button>
                                 <button
                                   className={styles.deleteButton}
@@ -1664,96 +1809,139 @@ function AdminPage({ onNavigate }) {
         </div>
       ) : null}
 
-      {passwordEditor ? (
+      {customerEditor ? (
         <div
           className={styles.modalBackdrop}
           role="presentation"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) closePasswordEditor();
+            if (event.target === event.currentTarget) closeCustomerEditor();
           }}
         >
           <div
-            className={`${styles.modal} ${styles.passwordModal}`}
+            className={`${styles.modal} ${styles.customerModal}`}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="password-editor-title"
+            aria-labelledby="customer-editor-title"
           >
             <div className={styles.modalHeader}>
               <div>
-                <p className={styles.eyebrow}>Account security</p>
-                <h2 id="password-editor-title">Change password</h2>
+                <p className={styles.eyebrow}>Customer account</p>
+                <h2 id="customer-editor-title">Edit user</h2>
               </div>
-              <button className={styles.close} type="button" onClick={closePasswordEditor}>
+              <button className={styles.close} type="button" onClick={closeCustomerEditor}>
                 Close
               </button>
             </div>
 
-            <p className={styles.passwordIntro}>
-              Set a new password for <strong>{passwordEditor.name}</strong> (
-              {passwordEditor.email}).
-            </p>
+            <section className={styles.customerDetails} aria-label="User information">
+              <form className={styles.form} onSubmit={handleCustomerSave}>
+                <div className={styles.formGrid}>
+                  <label className={styles.field}>
+                    <span>Name</span>
+                    <input
+                      required
+                      minLength="2"
+                      maxLength="80"
+                      value={customerForm.name}
+                      onChange={(event) => setCustomerForm((current) => ({ ...current, name: event.target.value }))}
+                    />
+                  </label>
+                  <label className={styles.field}>
+                    <span>Email</span>
+                    <input
+                      required
+                      type="email"
+                      value={customerForm.email}
+                      onChange={(event) => setCustomerForm((current) => ({ ...current, email: event.target.value }))}
+                    />
+                  </label>
+                  <label className={styles.field}>
+                    <span>Role</span>
+                    <select
+                      value={customerForm.role}
+                      disabled={customerEditor.id === profile.id}
+                      onChange={(event) => setCustomerForm((current) => ({ ...current, role: event.target.value }))}
+                    >
+                      <option value="customer">customer</option>
+                      <option value="admin">admin</option>
+                    </select>
+                  </label>
+                </div>
 
-            <form className={styles.form} onSubmit={handlePasswordSave}>
-              <label className={styles.field}>
-                <span>New password</span>
-                <input
-                  type="password"
-                  required
-                  minLength="8"
-                  autoComplete="new-password"
-                  value={passwordForm.password}
-                  onChange={(event) =>
-                    setPasswordForm((current) => ({
-                      ...current,
-                      password: event.target.value,
-                    }))
-                  }
-                  placeholder="At least 8 characters"
-                />
-              </label>
+                <div className={styles.customerMeta}>
+                  <p><span>Joined</span><strong>{formatDate(customerEditor.createdAt)}</strong></p>
+                  <p><span>Cart items</span><strong>{customerEditor.cartCount ?? 0}</strong></p>
+                  <p><span>Wishlist items</span><strong>{customerEditor.wishlistCount ?? 0}</strong></p>
+                </div>
 
-              <label className={styles.field}>
-                <span>Confirm password</span>
-                <input
-                  type="password"
-                  required
-                  minLength="8"
-                  autoComplete="new-password"
-                  value={passwordForm.confirm}
-                  onChange={(event) =>
-                    setPasswordForm((current) => ({
-                      ...current,
-                      confirm: event.target.value,
-                    }))
-                  }
-                  placeholder="Repeat the new password"
-                />
-              </label>
+                {Array.isArray(customerEditor.addresses) && customerEditor.addresses.length ? (
+                  <div className={styles.customerAddresses}>
+                    <p className={styles.eyebrow}>Saved addresses</p>
+                    {customerEditor.addresses.map((address, index) => (
+                      <p key={address.id || index}>
+                        <strong>{address.label || 'Address'}</strong>
+                        {address.isDefault ? ' · Default' : ''}<br />
+                        {[address.name, address.line1, address.line2, address.city, address.state, address.postalCode, address.country]
+                          .filter(Boolean)
+                          .join(', ')}
+                      </p>
+                    ))}
+                  </div>
+                ) : null}
 
-              {passwordError ? (
-                <p className={styles.passwordError} role="alert">
-                  {passwordError}
-                </p>
-              ) : null}
+                {customerError ? <p className={styles.passwordError} role="alert">{customerError}</p> : null}
+                <div className={styles.modalActions}>
+                  <button className={styles.primaryButton} type="submit" disabled={customerSaving}>
+                    {customerSaving ? 'Saving...' : 'Save user info'}
+                  </button>
+                </div>
+              </form>
+            </section>
 
-              <div className={styles.modalActions}>
-                <button
-                  className={styles.secondaryButton}
-                  type="button"
-                  onClick={closePasswordEditor}
-                  disabled={passwordSaving}
-                >
-                  Cancel
-                </button>
-                <button
-                  className={styles.primaryButton}
-                  type="submit"
-                  disabled={passwordSaving}
-                >
-                  {passwordSaving ? 'Updating...' : 'Set password'}
-                </button>
-              </div>
-            </form>
+            <section className={styles.customerPassword} aria-labelledby="customer-password-title">
+              <p className={styles.eyebrow}>Account security</p>
+              <h3 id="customer-password-title">Set a new password</h3>
+              <p className={styles.passwordIntro}>
+                Passwords are stored securely and cannot be viewed. Setting a new one signs this user out of existing sessions.
+              </p>
+              <form className={styles.form} onSubmit={handlePasswordSave}>
+                <label className={styles.field}>
+                  <span>New password</span>
+                  <input
+                    type="password"
+                    required
+                    minLength="8"
+                    autoComplete="new-password"
+                    value={passwordForm.password}
+                    onChange={(event) => setPasswordForm((current) => ({ ...current, password: event.target.value }))}
+                    placeholder="At least 8 characters"
+                  />
+                </label>
+
+                <label className={styles.field}>
+                  <span>Confirm password</span>
+                  <input
+                    type="password"
+                    required
+                    minLength="8"
+                    autoComplete="new-password"
+                    value={passwordForm.confirm}
+                    onChange={(event) => setPasswordForm((current) => ({ ...current, confirm: event.target.value }))}
+                    placeholder="Repeat the new password"
+                  />
+                </label>
+
+                {passwordError ? <p className={styles.passwordError} role="alert">{passwordError}</p> : null}
+                <div className={styles.modalActions}>
+                  <button className={styles.secondaryButton} type="button" onClick={closeCustomerEditor} disabled={passwordSaving || customerSaving}>
+                    Done
+                  </button>
+                  <button className={styles.primaryButton} type="submit" disabled={passwordSaving}>
+                    {passwordSaving ? 'Updating...' : 'Set password'}
+                  </button>
+                </div>
+              </form>
+            </section>
           </div>
         </div>
       ) : null}

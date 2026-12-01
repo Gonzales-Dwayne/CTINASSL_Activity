@@ -3,9 +3,25 @@ const { productSchema } = require('./schemas');
 const { normalizeImage } = require('../utils/helpers');
 
 async function findCartProduct(id) {
+  const productId = String(id || '').trim();
+  if (!productId) return null;
+
+  const ids = new Set([productId]);
+  const clackLabsPrefix = /^clacklabs-/i;
+  const lofreePrefix = /^lofree-/i;
+  if (clackLabsPrefix.test(productId)) {
+    ids.add(`lofree-${productId.replace(clackLabsPrefix, '')}`);
+  } else if (lofreePrefix.test(productId)) {
+    ids.add(`ClackLabs-${productId.replace(lofreePrefix, '')}`);
+  }
+
   return products().findOne({
     archived: { $ne: true },
-    $or: [{ _id: id }, { id }, { slug: id }],
+    $or: [...ids].flatMap((candidate) => [
+      { _id: candidate },
+      { id: candidate },
+      { slug: candidate },
+    ]),
   });
 }
 
