@@ -129,7 +129,7 @@ const FeaturedProducts = () => {
       </div>
 
       <div className={styles.carousel}>
-        <div className={styles.viewport} ref={viewportRef}>
+        <div className={styles.viewport} ref={viewportRef} tabIndex={0} role="group" aria-label="Featured product carousel" onKeyDown={(event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); } if (event.key === 'ArrowRight') { event.preventDefault(); step(1); } }}>
           <div className={styles.track}>
             {featured.map((product, index) => (
               <article

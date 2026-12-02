@@ -3,6 +3,7 @@ import { API_BASE_URL } from '../config';
 import { useCart } from '../context/CartContext';
 import { useProfile } from '../context/ProfileContext';
 import styles from './CheckoutPage.module.css';
+import { formatPesoCents } from '../utils/money';
 
 const EMPTY_ADDRESS = {
   name: '',
@@ -15,11 +16,7 @@ const EMPTY_ADDRESS = {
   phone: '',
 };
 
-const money = (cents) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format((Number(cents) || 0) / 100);
+const money = formatPesoCents;
 
 const imageUrl = (image) => {
   if (!image) return '/favicon.svg';
@@ -37,8 +34,8 @@ async function readJson(response) {
   return payload;
 }
 
-function CheckoutPage({ onNavigate }) {
-  const { profile, token } = useProfile();
+function CheckoutPage({ onNavigate, onAuthComplete, onAuthClose }) {
+  const { profile, token, login, register } = useProfile();
   const { items, clearCart } = useCart();
   const [contactEmail, setContactEmail] = useState(profile?.email || '');
   const [shippingAddress, setShippingAddress] = useState({
@@ -51,6 +48,13 @@ function CheckoutPage({ onNavigate }) {
   const [loading, setLoading] = useState(true);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
+  const [showSignIn, setShowSignIn] = useState(true);
+  const [authMode, setAuthMode] = useState('signin');
+  const [authName, setAuthName] = useState('');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authSubmitting, setAuthSubmitting] = useState(false);
 
   const cartPayload = items.map((item) => ({ productId: item.id, qty: item.qty }));
 
@@ -128,6 +132,38 @@ function CheckoutPage({ onNavigate }) {
     setShippingAddress((current) => ({ ...current, [field]: value }));
   };
 
+  useEffect(() => {
+    if (!showSignIn) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape' && !authSubmitting) {
+        if (onAuthClose) onAuthClose();
+        else onNavigate('#/products');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showSignIn, authSubmitting, onAuthClose, onNavigate]);
+
+  const submitAuth = async (event) => {
+    event.preventDefault();
+    setAuthError('');
+    setAuthSubmitting(true);
+    try {
+      const user = authMode === 'create'
+        ? await register({ name: authName.trim(), email: authEmail.trim(), password: authPassword })
+        : await login({ email: authEmail.trim(), password: authPassword });
+      setContactEmail(user.email || authEmail.trim());
+      setShippingAddress((current) => ({ ...current, name: user.name || current.name }));
+      setAuthPassword('');
+      setShowSignIn(false);
+      onAuthComplete?.(user);
+    } catch (authError) {
+      setAuthError(authError.message);
+    } finally {
+      setAuthSubmitting(false);
+    }
+  };
+
   const placeOrder = async (event) => {
     event.preventDefault();
     setPlacing(true);
@@ -160,16 +196,28 @@ function CheckoutPage({ onNavigate }) {
 
   if (!profile) {
     return (
-      <main className={styles.gate}>
-        <p className={styles.eyebrow}>Checkout</p>
-        <h1>Sign in to complete your order.</h1>
-        <button
-          className={styles.primaryButton}
-          type="button"
-          onClick={() => onNavigate('#/login')}
-        >
-          Sign in
-        </button>
+      <main className={styles.authGate}>
+        {showSignIn ? (
+          <div className={styles.authOverlay} onMouseDown={(event) => { if (event.target === event.currentTarget && !authSubmitting) { if (onAuthClose) onAuthClose(); else onNavigate('#/products'); } }}>
+            <section className={styles.authModal} role="dialog" aria-modal="true" aria-labelledby="checkout-auth-title">
+              <button className={styles.authClose} type="button" onClick={() => { if (onAuthClose) onAuthClose(); else onNavigate('#/products'); }} disabled={authSubmitting} aria-label="Close sign-in dialog">×</button>
+              <p className={styles.eyebrow}>Your ClackLabs account</p>
+              <h2 id="checkout-auth-title">{authMode === 'signin' ? 'Sign in to checkout' : 'Create an account'}</h2>
+              <p className={styles.authCopy}>Your cart will be ready when you return.</p>
+              <div className={styles.authTabs} role="tablist" aria-label="Account action">
+                <button type="button" role="tab" aria-selected={authMode === 'signin'} className={authMode === 'signin' ? styles.authTabActive : styles.authTab} onClick={() => { setAuthMode('signin'); setAuthError(''); }}>Sign in</button>
+                <button type="button" role="tab" aria-selected={authMode === 'create'} className={authMode === 'create' ? styles.authTabActive : styles.authTab} onClick={() => { setAuthMode('create'); setAuthError(''); }}>Create account</button>
+              </div>
+              <form className={styles.authForm} onSubmit={submitAuth}>
+                {authMode === 'create' ? <label className={styles.authField}><span>Name</span><input required minLength={2} autoComplete="name" value={authName} onChange={(event) => setAuthName(event.target.value)} /></label> : null}
+                <label className={styles.authField}><span>Email</span><input required type="email" autoComplete="email" value={authEmail} onChange={(event) => setAuthEmail(event.target.value)} /></label>
+                <label className={styles.authField}><span>Password</span><input required type="password" autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'} value={authPassword} onChange={(event) => setAuthPassword(event.target.value)} /></label>
+                {authError ? <p className={styles.authError} role="alert">{authError}</p> : null}
+                <button className={styles.primaryButton} type="submit" disabled={authSubmitting}>{authSubmitting ? 'Please wait…' : authMode === 'signin' ? 'Sign in and continue' : 'Create account and continue'}</button>
+              </form>
+            </section>
+          </div>
+        ) : null}
       </main>
     );
   }
@@ -315,7 +363,7 @@ function CheckoutPage({ onNavigate }) {
                   <strong>Standard delivery</strong>
                   <small>3–5 business days</small>
                 </span>
-                <b>{summary?.totals?.shippingCents === 0 ? 'Free' : '$8.00'}</b>
+                  <b>{summary?.totals?.shippingCents === 0 ? 'Free' : formatPesoCents(summary?.shippingMethods?.standard?.priceCents ?? 51168)}</b>
               </label>
               <label>
                 <input
@@ -329,7 +377,7 @@ function CheckoutPage({ onNavigate }) {
                   <strong>Express delivery</strong>
                   <small>1–2 business days</small>
                 </span>
-                <b>$18.00</b>
+                  <b>{formatPesoCents(summary?.shippingMethods?.express?.priceCents ?? 115128)}</b>
               </label>
             </div>
           </section>
@@ -409,7 +457,7 @@ function CheckoutPage({ onNavigate }) {
                 </strong>
               </div>
               <div>
-                <span>Estimated tax (8%)</span>
+                <span>Estimated tax ({Math.round((summary.totals.taxRate ?? 0.08) * 100)}%)</span>
                 <strong>{money(summary.totals.taxCents)}</strong>
               </div>
               <div className={styles.total}>

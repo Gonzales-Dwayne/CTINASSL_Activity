@@ -15,6 +15,7 @@ const {
   readAccountCart,
 } = require('../models/cartModel');
 const { users, orders, wishlists } = require('../models/collections');
+const { recordAuthAudit } = require('../utils/authAudit');
 
 function getAccount(req, res) {
   return res.json({ user: accountUser(req.user) });
@@ -77,8 +78,10 @@ async function changePassword(req, res, next) {
           passwordChangedAt: new Date(),
           updatedAt: new Date().toISOString(),
         },
+        $inc: { sessionVersion: 1 },
       },
     );
+    await recordAuthAudit('password_changed', { userId: req.user._id, email: req.user.email });
     return res.json({ ok: true });
   } catch (error) {
     return next(error);

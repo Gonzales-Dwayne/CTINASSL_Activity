@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useProducts } from '../context/ProductsContext';
 import FilterSelect from '../components/FilterSelect';
 import { CATEGORIES } from '../data/products';
+import { getProductFamilies } from '../utils/productVariants';
+import { formatPesoCents } from '../utils/money';
 import styles from './AllProducts.module.css';
 
 const AllProducts = ({
@@ -62,23 +64,19 @@ const AllProducts = ({
   }, [category, hoveredCategory, products.length]);
 
   const visibleProducts = useMemo(() => {
+    const families = getProductFamilies(products);
     const filtered =
       category === 'All Products'
-        ? [...products]
-        : products.filter((product) => product.category === category);
+        ? families
+        : families.filter((product) => product.category === category);
 
     const available = filtered.filter((product) => {
-      const stock = Number.isInteger(product.stock) ? product.stock : 0;
-      if (availability === 'In stock' && stock <= 0) return false;
-      if (availability === 'Out of stock' && stock > 0) return false;
-      if (priceBand === 'Under $100' && product.price >= 100) return false;
-      if (
-        priceBand === '$100–$200' &&
-        (product.price < 100 || product.price > 200)
-      ) {
-        return false;
-      }
-      if (priceBand === 'Over $200' && product.price <= 200) return false;
+      const inStock = product.variants.some((variant) => !Number.isInteger(variant.stock) || variant.stock > 0);
+      if (availability === 'In stock' && !inStock) return false;
+      if (availability === 'Out of stock' && inStock) return false;
+      if (priceBand === 'Under ₱6,500' && product.price >= 6500) return false;
+      if (priceBand === '₱6,500–₱13,000' && (product.price < 6500 || product.price > 13000)) return false;
+      if (priceBand === 'Over ₱13,000' && product.price <= 13000) return false;
       return true;
     });
 
@@ -157,7 +155,7 @@ const AllProducts = ({
           <FilterSelect
             label="Price"
             value={priceBand}
-            options={['All prices', 'Under $100', '$100–$200', 'Over $200']}
+            options={['All prices', 'Under ₱6,500', '₱6,500–₱13,000', 'Over ₱13,000']}
             onChange={setPriceBand}
           />
           <FilterSelect
@@ -181,7 +179,7 @@ const AllProducts = ({
                   href={`#/product/${product.id}`}
                   aria-label={`View ${product.name}`}
                 >
-                  <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
+                    <img src={product.image} alt={product.imageAlt || product.name} loading="lazy" decoding="async" sizes="(max-width: 700px) 90vw, 30vw" />
                 </a>
                 <div className={styles.cardInfo}>
                   <div>
@@ -195,7 +193,14 @@ const AllProducts = ({
                       </a>
                     </h2>
                   </div>
-                  <p className={styles.price}>${product.price}</p>
+                  <div className={styles.cardMeta}>
+                    <p className={styles.price}>{formatPesoCents(product.priceCents)}</p>
+                    <p className={styles.stockSummary}>
+                      {product.variants.length > 1
+                        ? `${product.variants.length} colors · ${product.variants.some((variant) => !Number.isInteger(variant.stock)) ? 'availability varies' : `${product.variants.reduce((sum, variant) => sum + (Number(variant.stock) || 0), 0)} in stock`}`
+                        : Number.isInteger(product.stock) ? product.stock > 0 ? `${product.stock} in stock` : 'Out of stock' : 'Availability varies'}
+                    </p>
+                  </div>
                 </div>
                 <a
                   className={styles.shopButton}

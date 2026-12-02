@@ -2,14 +2,23 @@ const express = require('express');
 const { getDb } = require('../db');
 const { requireAuth } = require('../middleware/auth');
 const controller = require('../controllers/accountController');
+const { rateLimit } = require('express-rate-limit');
 
 const router = express.Router();
 
 router.use(getDb, requireAuth);
 
+const passwordLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'Too many password changes. Try again in 15 minutes.' },
+});
+
 router.get('/', controller.getAccount);
 router.patch('/', controller.updateAccount);
-router.patch('/password', controller.changePassword);
+router.patch('/password', passwordLimiter, controller.changePassword);
 
 router.get('/orders', controller.listOrders);
 router.get('/orders/:id', controller.getOrder);

@@ -70,6 +70,7 @@ async function buildCartResponse(items, warnings = []) {
       price: product.price,
       priceCents,
       image: product.image,
+      imageAlt: product.imageAlt || product.name,
       stock,
       qty: item.qty,
     });

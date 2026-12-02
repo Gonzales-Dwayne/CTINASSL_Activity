@@ -341,6 +341,156 @@
   letter-spacing: -0.05em;
 }
 
+.gateCopy {
+  max-width: 360px;
+  margin: 0;
+  color: #756b61;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.authOverlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 24px;
+  background: rgba(21, 18, 15, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.authModal {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 440px);
+  max-height: min(90vh, 720px);
+  overflow: auto;
+  padding: 36px;
+  background: #fff;
+  border: 1px solid #e4d9ce;
+  border-radius: 6px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+  text-align: left;
+}
+
+.authClose {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  color: #756b61;
+  background: transparent;
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.authClose:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+
+.authModal h2 {
+  margin: 10px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.authCopy {
+  margin: 8px 0 22px;
+  color: #756b61;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.authTabs {
+  display: flex;
+  gap: 22px;
+  border-bottom: 1px solid #e7ded5;
+}
+
+.authTab,
+.authTabActive {
+  position: relative;
+  border: 0;
+  padding: 0 0 11px;
+  color: #8b8177;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.authTabActive {
+  color: #111;
+}
+
+.authTabActive::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: #111;
+  content: '';
+}
+
+.authForm {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.authField {
+  display: grid;
+  gap: 7px;
+}
+
+.authField span {
+  color: #5f574f;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.authField input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #dcd1c6;
+  border-radius: 3px;
+  padding: 12px 13px;
+  color: #111;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+
+.authField input:focus-visible,
+.authClose:focus-visible,
+.authTab:focus-visible,
+.authTabActive:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.authError {
+  margin: 0;
+  color: #a13b2b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.authForm .primaryButton {
+  margin-top: 2px;
+}
+
 @media (max-width: 900px) {
   .shell {
     grid-template-columns: 1fr;
@@ -374,5 +524,9 @@
 
   .field.full {
     grid-column: auto;
+  }
+
+  .authModal {
+    padding: 30px 22px 24px;
   }
 }

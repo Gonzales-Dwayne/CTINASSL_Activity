@@ -3,6 +3,7 @@
 const objectId = { bsonType: 'objectId' };
 const string = { bsonType: 'string' };
 const int = { bsonType: 'int' };
+const number = { bsonType: ['int', 'double', 'long', 'decimal'] };
 const bool = { bsonType: 'bool' };
 const date = { bsonType: 'date' };
 const dateOrString = { bsonType: ['date', 'string'] };
@@ -20,6 +21,12 @@ const userSchema = {
     wishlist: { bsonType: 'array' },
     addresses: { bsonType: 'array' },
     passwordChangedAt: date,
+    sessionVersion: int,
+    disabledAt: dateOrString,
+    emailVerifiedAt: dateOrString,
+    emailVerificationTokenHash: string,
+    emailVerificationExpiresAt: date,
+    emailVerificationPending: bool,
     createdAt: dateOrString,
     updatedAt: dateOrString,
   },
@@ -35,11 +42,15 @@ const productSchema = {
     name: string,
     category: string,
     subcategory: { bsonType: ['string', 'null'] },
-    price: int,
+    price: number,
     priceCents: int,
     currency: string,
     stock: int,
     sku: string,
+    variantGroupId: string,
+    variantColor: { bsonType: ['string', 'null'] },
+    gallery: { bsonType: 'array', items: string },
+    imageAlt: string,
     barcode: string,
     description: string,
     details: { bsonType: 'array', items: string },
@@ -88,7 +99,7 @@ const orderSchema = {
       items: {
         bsonType: 'object',
         properties: {
-          productId: objectId,
+          productId: string,
           name: string,
           unitPriceCents: int,
           qty: int,

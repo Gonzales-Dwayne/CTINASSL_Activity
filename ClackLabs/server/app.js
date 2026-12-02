@@ -1,8 +1,10 @@
 const path = require('path');
 const fs = require('fs');
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const { uploadDir } = require('./config');
+const helmet = require('helmet');
+const { uploadDir, isProduction, corsOrigins } = require('./config');
 const { getDb } = require('./db');
 const catalogController = require('./controllers/catalogController');
 const {
@@ -17,7 +19,10 @@ const app = express();
 
 fs.mkdirSync(uploadDir, { recursive: true });
 
-app.use(cors());
+app.use(helmet());
+app.use(cors(isProduction
+  ? { origin: corsOrigins, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], allowedHeaders: ['Content-Type', 'Authorization'] }
+  : undefined));
 app.use(express.json({ limit: '100kb' }));
 app.use('/images', express.static(path.join(__dirname, '..', 'client', 'src', 'assets', 'images')));
 app.use('/uploads', express.static(uploadDir));

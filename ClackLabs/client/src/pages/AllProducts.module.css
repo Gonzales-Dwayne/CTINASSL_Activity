@@ -150,10 +150,14 @@
 }
 
 .cardInfo {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(112px, 38%);
+  align-items: start;
+  gap: 12px;
+}
+
+.cardInfo > div:first-child {
+  min-width: 0;
 }
 
 .card h2 {
@@ -178,9 +182,27 @@
 }
 
 .price {
-  margin: 20px 0 0;
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cardMeta {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stockSummary {
+  margin: 0;
+  color: #8b8177;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .shopButton {
@@ -237,13 +259,28 @@
   .card h2 {
     font-size: 15px;
   }
+
+  .cardInfo {
+    grid-template-columns: minmax(0, 1fr) minmax(102px, 40%);
+    gap: 10px;
+  }
+
+  .price {
+    font-size: 14px;
+  }
+
+  .stockSummary {
+    font-size: 10px;
+  }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 480px) {
   .imageWrap {
     height: 280px;
   }

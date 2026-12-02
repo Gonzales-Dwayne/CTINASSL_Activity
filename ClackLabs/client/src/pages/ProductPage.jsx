@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { API_BASE_URL } from '../config';
 import { useCart } from '../context/CartContext';
 import { useProducts } from '../context/ProductsContext';
 import { useProfile } from '../context/ProfileContext';
+import { formatPesoCents } from '../utils/money';
+import { getProductVariantInfo, getProductVariants } from '../utils/productVariants';
 import styles from './ProductPage.module.css';
 
 const CATEGORY_COPY = {
@@ -32,7 +35,7 @@ const CATEGORY_SPECS = {
   ],
 };
 
-function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
+function ProductPage({ product, onNavigate, onOpenCart }) {
   const { products } = useProducts();
   const { addItem } = useCart();
   const { profile, token } = useProfile();
@@ -41,9 +44,15 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
   const [saved, setSaved] = useState(false);
   const [wishlistBusy, setWishlistBusy] = useState(false);
   const [wishlistError, setWishlistError] = useState('');
+  const [quantity, setQuantity] = useState(1);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [selectedVariantId, setSelectedVariantId] = useState(product?.id || '');
+
+  const variants = product ? getProductVariants(product, products) : [];
+  const activeProduct = variants.find((variant) => variant.id === selectedVariantId) || product;
 
   useEffect(() => {
-    if (!product || !token) return undefined;
+    if (!activeProduct || !token) return undefined;
 
     let active = true;
     fetch(`${API_BASE_URL}/api/account/wishlist`, {
@@ -52,7 +61,7 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
       .then((response) => (response.ok ? response.json() : null))
       .then((payload) => {
         if (active && payload) {
-          setSaved(payload.productIds?.includes(product.id) || false);
+          setSaved(payload.productIds?.includes(activeProduct.id) || false);
         }
       })
       .catch(() => {});
@@ -60,7 +69,11 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
     return () => {
       active = false;
     };
-  }, [product, token]);
+  }, [activeProduct, token]);
+
+  useEffect(() => {
+    if (activeProduct) document.title = `${activeProduct.name} — ClackLabs`;
+  }, [activeProduct]);
 
   if (!product) {
     return (
@@ -80,7 +93,11 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
     );
   }
 
-  const stock = Number.isInteger(product.stock) ? product.stock : null;
+  const stock = Number.isInteger(activeProduct.stock) ? activeProduct.stock : null;
+  const productInfo = getProductVariantInfo(activeProduct);
+  const gallery = Array.isArray(activeProduct.gallery) && activeProduct.gallery.length
+    ? activeProduct.gallery
+    : [activeProduct.image];
 
   const toggleWishlist = async () => {
     if (!profile) {
@@ -92,7 +109,7 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
     setWishlistError('');
     try {
       const response = await fetch(
-        `${API_BASE_URL}/api/account/wishlist/${encodeURIComponent(product.id)}`,
+        `${API_BASE_URL}/api/account/wishlist/${encodeURIComponent(activeProduct.id)}`,
         {
           method: saved ? 'DELETE' : 'POST',
           headers: { Authorization: `Bearer ${token}` },
@@ -111,26 +128,39 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
   };
 
   const related = products.filter(
-    (item) => item.category === product.category && item.id !== product.id,
+    (item) =>
+      item.category === activeProduct.category &&
+      item.id !== activeProduct.id &&
+      getProductVariantInfo(item).groupKey !== productInfo.groupKey,
   ).slice(0, 3);
 
-  const labels = (CATEGORY_SPECS[product.category] || []).map(([label]) => label);
+  const labels = (CATEGORY_SPECS[activeProduct.category] || []).map(([label]) => label);
   const values =
-    Array.isArray(product.details) && product.details.length > 0
-      ? product.details
-      : (CATEGORY_SPECS[product.category] || []).map(([, value]) => value);
+    Array.isArray(activeProduct.details) && activeProduct.details.length > 0
+      ? activeProduct.details
+      : (CATEGORY_SPECS[activeProduct.category] || []).map(([, value]) => value);
   const fallbackSpecs = labels.map((label, index) => [
     label,
     values[index] || '-',
   ]);
   const specs =
-    product.specs && Object.keys(product.specs).length > 0
-      ? Object.entries(product.specs).map(([label, value]) => [
+    activeProduct.specs && Object.keys(activeProduct.specs).length > 0
+      ? Object.entries(activeProduct.specs).map(([label, value]) => [
           label.replace(/([a-z0-9])([A-Z])/g, '$1 $2'),
           value,
         ])
       : fallbackSpecs;
-  const description = product.description || CATEGORY_COPY[product.category];
+  const description = activeProduct.description || CATEGORY_COPY[activeProduct.category];
+  const supportsViewTransition = typeof document.startViewTransition === 'function';
+  const updateGalleryWithTransition = (update) => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!supportsViewTransition || prefersReducedMotion) {
+      update();
+      return;
+    }
+    const transition = document.startViewTransition(() => flushSync(update));
+    transition.finished.catch(() => {});
+  };
 
   return (
     <main className={styles.page}>
@@ -143,18 +173,72 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
           Shop
         </button>
         <span>/</span>
-        <span>{product.name}</span>
+        <span>{activeProduct.name}</span>
       </div>
 
       <section className={styles.product}>
         <div className={styles.gallery}>
-          <img src={product.image} alt={product.name} />
+          <img
+            key={`${activeProduct.id}-${galleryIndex}`}
+            className={`${styles.variantImage} ${supportsViewTransition ? styles.nativeViewTransition : ''}`}
+            src={gallery[galleryIndex] || activeProduct.image}
+            alt={activeProduct.imageAlt || `${activeProduct.name} mechanical keyboard`}
+            sizes="(max-width: 760px) 100vw, 52vw"
+            fetchPriority="high"
+          />
+          {gallery.length > 1 ? (
+            <div className={styles.galleryThumbs} aria-label="Product images">
+              {gallery.map((image, index) => (
+                <button
+                  type="button"
+                  key={`${image}-${index}`}
+                  aria-label={`Show product image ${index + 1}`}
+                  aria-pressed={galleryIndex === index}
+                  onClick={() => updateGalleryWithTransition(() => setGalleryIndex(index))}
+                >
+                  <img src={image} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div className={styles.details}>
-          <p className={styles.eyebrow}>{product.category}</p>
-          <h1>{product.name}</h1>
-          <p className={styles.price}>${product.price}.00</p>
+          <p className={styles.eyebrow}>{activeProduct.category}</p>
+          <h1>{variants.length > 1 ? productInfo.baseName : activeProduct.name}</h1>
+          {variants.length > 1 ? (
+            <fieldset className={styles.variantPicker}>
+              <legend>Color: {productInfo.color || 'Select a color'}</legend>
+              <div>
+                {variants.map((variant) => {
+                  const color = getProductVariantInfo(variant).color;
+                  return (
+                    <button
+                      type="button"
+                      key={variant.id}
+                      className={styles.variantButton}
+                      aria-pressed={variant.id === activeProduct.id}
+                      disabled={variant.stock === 0}
+                      onClick={() => {
+                        updateGalleryWithTransition(() => {
+                          setGalleryIndex(0);
+                          setQuantity(1);
+                          setCartMessage('');
+                          setWishlistError('');
+                          setSelectedVariantId(variant.id);
+                          setSaved(false);
+                          setAdded(false);
+                        });
+                      }}
+                    >
+                      {color}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ) : null}
+          <p className={styles.price}>{formatPesoCents(activeProduct.priceCents ?? activeProduct.price * 100)}</p>
           {stock !== null ? (
             <p className={stock > 0 ? styles.stock : styles.outOfStock}>
               {stock > 0 ? `${stock} in stock` : 'Out of stock'}
@@ -162,13 +246,27 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
           ) : null}
           <p className={styles.description}>{description}</p>
 
+          <label className={styles.quantityField}>
+            <span>Quantity</span>
+            <input
+              type="number"
+              min="1"
+              max={Math.max(1, stock ?? 99)}
+              value={quantity}
+              onChange={(event) => {
+                const next = Number(event.target.value);
+                setQuantity(Number.isInteger(next) ? Math.max(1, Math.min(stock ?? 99, next)) : 1);
+              }}
+            />
+          </label>
+
           <div className={styles.actions}>
             <button
               className={styles.primaryButton}
               type="button"
               disabled={stock === 0}
               onClick={() => {
-                const result = addItem(product.id);
+                const result = addItem(activeProduct.id, quantity);
                 if (!result.ok) {
                   setCartMessage(result.message);
                   return;
@@ -223,7 +321,7 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
           </div>
 
           <div className={styles.notes}>
-            <p>Free shipping on orders over $100.</p>
+            <p>Prices shown in Philippine pesos.</p>
             <p>30-day returns and a one-year limited warranty.</p>
           </div>
         </div>
@@ -247,14 +345,14 @@ function ProductPage({ product, onNavigate, onProductSelect, onOpenCart }) {
                 className={styles.relatedCard}
                 key={item.id}
                 type="button"
-                onClick={() => onProductSelect(item.id)}
+                onClick={() => onNavigate(`#/product/${item.id}`)}
               >
                 <span className={styles.relatedImage}>
                   <img src={item.image} alt={item.name} loading="lazy" />
                 </span>
                 <span className={styles.relatedMeta}>
                   <strong>{item.name}</strong>
-                  <span>${item.price}.00</span>
+                  <span>{formatPesoCents(item.priceCents ?? item.price * 100)}</span>
                 </span>
               </button>
             ))}

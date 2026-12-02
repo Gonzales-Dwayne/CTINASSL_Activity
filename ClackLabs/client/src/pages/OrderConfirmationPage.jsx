@@ -2,12 +2,9 @@ import { useEffect, useState } from 'react';
 import { API_BASE_URL } from '../config';
 import { useProfile } from '../context/ProfileContext';
 import styles from './OrderConfirmationPage.module.css';
+import { formatPesoCents } from '../utils/money';
 
-const money = (cents) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format((Number(cents) || 0) / 100);
+const money = formatPesoCents;
 
 function OrderConfirmationPage({ orderId, onNavigate }) {
   const { profile, token } = useProfile();

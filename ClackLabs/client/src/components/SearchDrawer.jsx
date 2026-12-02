@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { API_BASE_URL } from '../config';
 import styles from './SearchDrawer.module.css';
+import { formatPesoCents } from '../utils/money';
+import { getProductFamilies } from '../utils/productVariants';
 
 const RECENT_KEY = 'clacklabs-recent-searches';
 
@@ -22,6 +24,7 @@ const imageUrl = (image) => {
 const SearchDrawer = ({ open, onClose, onNavigate }) => {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
+  const displayResults = getProductFamilies(results);
   const [total, setTotal] = useState(0);
   const [recent, setRecent] = useState(readRecent);
   const [loading, setLoading] = useState(false);
@@ -173,13 +176,13 @@ const SearchDrawer = ({ open, onClose, onNavigate }) => {
           <p className={styles.empty}>Searching…</p>
         ) : error ? (
           <p className={styles.empty}>{error}</p>
-        ) : results.length === 0 ? (
+        ) : displayResults.length === 0 ? (
           <p className={styles.empty}>
             {query.trim() ? `No products match “${query}”.` : 'No products available.'}
           </p>
         ) : (
           <ul className={styles.results}>
-            {results.map((product) => (
+            {displayResults.map((product) => (
               <li key={product.id || product._id}>
                 <button
                   className={styles.result}
@@ -191,8 +194,8 @@ const SearchDrawer = ({ open, onClose, onNavigate }) => {
                   </span>
                   <span className={styles.resultText}>
                     <span className={styles.resultCategory}>{product.category}</span>
-                    <strong>{product.name}</strong>
-                    <span className={styles.resultPrice}>${product.price}.00</span>
+                    <strong>{product.name}{product.variants.length > 1 ? ` · ${product.variants.length} colors` : ''}</strong>
+                    <span className={styles.resultPrice}>{formatPesoCents(product.priceCents ?? product.price * 100)}</span>
                   </span>
                 </button>
               </li>

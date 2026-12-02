@@ -47,6 +47,7 @@
 
 .gallery {
   display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   place-items: center;
   width: 100%;
   aspect-ratio: 1;
@@ -58,7 +59,107 @@
 .gallery img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.variantImage {
+  view-transition-name: product-variant-image;
+  animation: variantFadeIn 320ms ease both;
+}
+
+.nativeViewTransition { animation: none; }
+
+::view-transition-group(product-variant-image) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 0.68, 0, 1);
+}
+
+@keyframes variantFadeIn {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+.galleryThumbs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.galleryThumbs button {
+  width: 64px;
+  height: 54px;
+  overflow: hidden;
+  border: 1px solid #ddd4ca;
+  padding: 0;
+  background: #fff;
+  cursor: pointer;
+}
+
+.galleryThumbs button[aria-pressed='true'] {
+  border-color: #171412;
+}
+
+.galleryThumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.variantPicker {
+  margin: 24px 0 0;
+  border: 0;
+  padding: 0;
+}
+
+.variantPicker legend {
+  margin-bottom: 10px;
+  color: #6f665d;
+  font-size: 12px;
+}
+
+.variantPicker > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.variantButton {
+  border: 1px solid #d8d0c7;
+  border-radius: 2px;
+  padding: 9px 12px;
+  color: #292521;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.variantButton[aria-pressed='true'] {
+  border-color: #111;
+  background: #f1ede8;
+}
+
+.variantButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.quantityField {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  font-size: 13px;
+}
+
+.quantityField input {
+  width: 76px;
+  border: 1px solid #d8d0c7;
+  padding: 10px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
 }
 
 .details {

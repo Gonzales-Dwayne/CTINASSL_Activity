@@ -1,6 +1,6 @@
 # ClackLabs — Remaining Implementation Work
 
-_Last updated: 2026-11-21_
+_Last updated: 2026-12-02_
 
 This document tracks what is still missing or needs hardening. It replaces the earlier feature checklist, which no longer reflected the current app.
 
@@ -142,11 +142,11 @@ This document tracks what is still missing or needs hardening. It replaces the e
 
 Critical before checkout:
 
-- [ ] Normalize product identifiers. Current products use string `_id`/`id`, while order/cart schemas expect `ObjectId` product IDs.
-- [ ] Choose one ID strategy and migrate products, carts, orders, and APIs consistently.
-- [ ] Decide what to do with legacy orders that reference old product IDs no longer in the catalogue.
-- [ ] Add a migration/seed strategy for existing users, carts, and orders.
-- [ ] Confirm indexes and uniqueness constraints for products, orders, and users.
+- [x] Normalize product identifiers as canonical `ClackLabs-` strings across products, carts, orders, and APIs.
+- [x] Choose and apply one product ID strategy across products, carts, orders, and APIs.
+- [x] Preserve legacy order snapshots; unresolved historical product ObjectIds are converted to `legacy-product:<id>` references.
+- [x] Add a rerunnable, non-destructive product ID migration for existing users, carts, wishlists, and orders (`npm run migrate:product-ids`).
+- [x] Confirm unique indexes for product slugs, order numbers, user emails, carts, and wishlists.
 
 ---
 
@@ -154,15 +154,15 @@ Critical before checkout:
 
 ### 6. Product model completeness
 
-- [ ] Add variants (layout, colour, switch type, keycap set).
-- [ ] Add per-variant SKU, price, stock, and image.
-- [ ] Add a product image gallery rather than a single image.
-- [ ] Add image alt text and responsive image sizes.
-- [ ] Add quantity selector on product pages.
-- [ ] Add stock/availability state on product cards and detail pages.
+- [x] Group matching colorways as product variants; retain distinct IDs and variant-specific SKU, price, stock, and image.
+- [x] Add per-variant SKU, price, stock, and image.
+- [x] Add editable product image galleries rather than a single image.
+- [x] Add image alt text and responsive image sizes.
+- [x] Add quantity selector on product pages.
+- [x] Add stock/availability state on product cards and detail pages.
 - [ ] Add “notify me” / back-in-stock handling if desired.
-- [ ] Replace placeholder whole-dollar pricing with final prices (including cents if needed).
-- [ ] Complete sourced details for the two generic products:
+- [ ] Replace remaining placeholder prices with confirmed PHP prices (including centavos where needed).
+- [x] Complete sourced details for the two generic products:
   - clacklabs Moru
   - clacklabs Transparent
 - [ ] Audit sourced descriptions/specs against current official product pages.
@@ -198,103 +198,103 @@ Critical before checkout:
 
 ### 9. Orders
 
-- [ ] Add an admin order detail page with line items, customer, shipping address, totals, and payment status.
-- [ ] Add internal notes and fulfilment notes.
+- [x] Add an admin order detail view with line items, customer, shipping address, totals, and payment status.
+- [x] Add internal notes and fulfilment notes.
 - [ ] Add refund/cancel workflows with payment-provider integration.
-- [ ] Add tracking number/carrier fields.
-- [ ] Add order export and date filtering.
-- [ ] Decide whether admins need to create manual orders.
-- [ ] Align status labels/transitions with the database validator and checkout lifecycle.
-- [ ] Add audit history for status changes.
+- [x] Add tracking number/carrier fields.
+- [x] Add order export and date filtering.
+- [x] Decide whether admins need to create manual orders: not currently supported; orders come through customer checkout.
+- [x] Align status labels/transitions with the checkout lifecycle; cancellation is limited to pending orders until refunds are integrated.
+- [x] Add audit history for status changes.
 
 ### 10. Customers
 
-- [ ] Add admin-created customer accounts.
+- [x] Add admin-created customer accounts.
 - [ ] Allow editing customer name/email in the UI.
-- [ ] Show customer order history and lifetime value.
-- [ ] Show addresses and account status.
-- [ ] Add customer disable/suspend instead of only delete.
-- [ ] Add audit history for role/password changes.
-- [ ] Review admin self-protection and last-admin rules under concurrent requests.
+- [x] Show customer order history, order count, and paid lifetime value.
+- [x] Show addresses and account status.
+- [x] Add customer suspend/reactivate actions alongside delete.
+- [x] Add audit history for role/password changes.
+- [x] Protect last-admin changes with a shared database lock.
 
 ### 11. Admin experience and operations
 
-- [ ] Add pagination and server-side filtering to all tables.
-- [ ] Add date-range analytics and revenue charts.
-- [ ] Add confirmation modals instead of native `window.confirm`.
-- [ ] Add toast notifications that auto-dismiss.
-- [ ] Add loading skeletons and empty states.
-- [ ] Add audit logs for administrative mutations.
-- [ ] Add admin settings (store name, currency, shipping/tax defaults).
+- [x] Add pagination and server-side filtering to all admin tables (25-row pages; activity log uses 50-row pages).
+- [x] Add date-range analytics and a paid-revenue-by-day chart.
+- [x] Add confirmation dialogs instead of native `window.confirm`.
+- [x] Add success notices that auto-dismiss.
+- [x] Add loading skeletons and table empty states.
+- [x] Record administrative product, category, order, customer, and settings changes; expose a paged activity log.
+- [x] Add admin settings for store name, PHP currency, shipping prices/free thresholds, and tax rate; checkout reads these values.
 - [ ] Add role-based permissions beyond `admin`/`customer` if needed.
 
 ---
 
 ## P1 — Authentication and security hardening
 
-- [ ] Set a strong, non-default `JWT_SECRET`; never ship the development fallback.
-- [ ] Decide between localStorage JWT storage and secure httpOnly cookies.
-- [ ] Add refresh tokens or short-lived access tokens with rotation.
-- [ ] Add logout-all-devices/session revocation.
-- [ ] Add rate limiting and brute-force protection on auth endpoints.
-- [ ] Add Helmet and a strict production CORS allowlist.
-- [ ] Add email verification for new accounts.
-- [ ] Forgot-password recovery is intentionally out of scope for this school project; document it as a limitation.
+- [x] Require a strong `JWT_SECRET` in production; the development fallback is local-only.
+- [x] Decide token storage: keep bearer tokens in localStorage for this school project; document the remaining httpOnly-cookie migration before public production use.
+- [x] Use short-lived production access tokens (one hour) and revoke them on password changes, suspension, and global sign-out.
+- [x] Add logout-all-devices/session revocation.
+- [x] Add rate limiting to sign-in, registration, verification, and password-change endpoints.
+- [x] Add Helmet and require an HTTPS production CORS allowlist.
+- [x] Add email verification for new accounts, using configurable SMTP.
+- [x] Forgot-password recovery is intentionally out of scope for this school project; document the limitation and admin reset path.
 - [ ] Add password-strength rules and breached-password checks if required.
 - [ ] Add CSRF protection if cookies are introduced.
 - [ ] Add request validation/sanitization consistently (consider Zod/Joi).
-- [ ] Add audit logging for auth and admin actions.
-- [ ] Replace the temporary admin credential with a documented bootstrap/reset process.
-- [ ] Add session-expiry UX and redirect handling.
-- [ ] Add HTTPS and secure deployment configuration.
+- [x] Add audit logging for authentication and admin account/order actions.
+- [x] Replace the temporary admin credential with a documented bootstrap/reset process.
+- [x] Add session-expiry UX and redirect handling.
+- [ ] Configure the deployed host, TLS certificate, and production secrets; see `SECURITY_OPERATIONS.md`.
 
 ---
 
 ## P2 — Content, accessibility, and SEO
 
-- [ ] Add footer navigation.
-- [ ] Add policy pages:
+- [x] Add footer navigation.
+- [x] Add policy information pages (prototype limitations are explicit; confirm real legal/store terms before public launch):
   - Shipping
   - Returns/refunds
   - Warranty
   - Privacy
   - Terms
   - Contact/support
-- [ ] Add a 404 page and React error boundary.
-- [ ] Add skip-to-content link and verify landmark structure.
-- [ ] Add proper dialog focus trapping and focus restoration for drawers/modals.
+- [x] Add a 404 page and React error boundary.
+- [x] Add skip-to-content link and page landmarks.
+- [x] Add dialog focus trapping and focus restoration for drawers/modals.
 - [ ] Audit keyboard navigation across header, mega menu, drawers, admin tables, and modals.
 - [ ] Audit colour contrast, reduced motion, and screen-reader labels.
-- [ ] Add touch/swipe and keyboard controls to carousels.
-- [ ] Add autoplay/pause behavior and slide indicators if desired.
-- [ ] Add page titles, meta descriptions, Open Graph tags, sitemap, and robots.txt.
-- [ ] Add structured product data for SEO.
-- [ ] Clean up unused assets (e.g. root hero JPGs).
-- [ ] Verify all product image paths in production hosting.
+- [x] Add touch/swipe and keyboard controls to carousels (native horizontal scrolling plus arrow-key/buttons).
+- [x] Add autoplay/pause behavior and slide indicators to the highlights carousel.
+- [ ] Finish deployed page titles/meta/Open Graph review and add a sitemap after the production domain is selected; dynamic route titles, descriptions, OG defaults, and robots.txt are in place.
+- [x] Add structured product data for SEO.
+- [x] Remove the two unreferenced root hero JPG assets.
+- [x] Verify catalogue image paths against local production source assets; deployed-host image checks remain pending.
 
 ---
 
 ## P2 — Testing, tooling, and operations
 
-- [ ] Add server tests for auth, products, orders, customers, and password resets.
-- [ ] Add client tests for cart totals, search, login redirects, and admin CRUD.
+- [ ] Expand server tests to auth, product CRUD, order lifecycle, customers, and password resets. (Initial automated tests cover checkout totals, contact validation, and order lookup.)
+- [ ] Expand client tests to cart totals, search, login redirects, and admin CRUD. (Initial tests cover PHP currency conversion and formatting.)
 - [ ] Add end-to-end tests for browse → product → cart → checkout.
 - [ ] Add accessibility tests (axe or equivalent).
-- [ ] Add CI for lint, build, and tests.
-- [ ] Add a root dev script to run client and server together.
-- [ ] Add server `dev` script with watch mode.
-- [ ] Add a root README documenting:
+- [x] Add CI for lint, build, and tests.
+- [x] Add a root dev script to run client and server together.
+- [x] Add server `dev` script with watch mode.
+- [x] Add a root README documenting:
   - Prerequisites
   - MongoDB setup
   - `.env` configuration
   - Seed/sync commands
   - Admin bootstrap
   - Running client/server
-- [ ] Add production deployment configuration.
-- [ ] Add database backups and restore procedure.
-- [ ] Add monitoring/error tracking.
-- [ ] Add performance budgets and image optimization.
-- [ ] Add pagination/query limits to protect the API as data grows.
+- [ ] Add production deployment configuration after selecting a host and domain.
+- [x] Add database backup and separate-database restore procedure.
+- [ ] Add external monitoring/error tracking. The API health endpoint is available for a monitor to poll.
+- [ ] Add image optimization. A 160 KiB gzipped JavaScript budget check is available.
+- [x] Add pagination/query limits to protect the admin API as data grows.
 
 ---
 
@@ -302,17 +302,21 @@ Critical before checkout:
 
 - Checkout uses demo card/pay-on-delivery; no live payment provider is connected.
 - No payment gateway failure/cancel/retry flow.
-- No real confirmation email delivery; notifications are queued only.
+- Confirmation email delivery requires production SMTP configuration; the local checkout notification queue is still not an email sender.
 - New orders embed line items; separate `order_details` records are not written.
-- Products/carts use string product IDs; orders still use `ObjectId` product/user references.
+- Product IDs use canonical `ClackLabs-` strings across products, carts, and order line items; user/order document IDs remain MongoDB ObjectIds.
 - The header navigation is hidden below 820px with no mobile replacement.
 - Search is server-backed; admin order/customer tables remain client-side lists.
 - Admin product pricing is whole-dollar only.
-- JWT uses a development fallback secret unless `server/.env` sets one.
-- Password reset recovery is not implemented; users must contact an administrator through an external trusted channel.
-- No shipping carrier, tax-provider, or refund integration.
-- Two products still use generic details: clacklabs Moru and clacklabs Transparent.
-- No automated test suite or CI pipeline.
+- The JWT development fallback is accepted only outside production; production startup requires a 32-byte secret and exact HTTPS CORS origins.
+- Bearer tokens remain in localStorage for this school project; production migration to secure httpOnly cookies is still open.
+- Self-service password recovery is not implemented; users must contact an administrator through an external trusted channel.
+- Tracking details can be stored manually, but no shipping-carrier, tax-provider, payment, or refund integration is connected.
+- Production email verification requires SMTP credentials; email audit events are retained in MongoDB.
+- Admin order/customer tables currently load a bounded list (up to 500 orders); full server-side pagination remains open.
+- Automated coverage and CI are initial only; authentication, full CRUD, end-to-end, and accessibility suites remain open.
+- Store policy copy is a prototype disclosure, not a reviewed/legal operating policy.
+- Sitemap and production image verification depend on the deployed domain/host.
 - Legacy order/customer data may not align with the current catalogue.
 
 ---
@@ -323,4 +327,4 @@ Critical before checkout:
 2. **Mobile navigation and responsive polish**.
 3. **Admin order detail/refunds and customer management depth**.
 4. **Auth/security hardening and audit logging**.
-5. **Content, accessibility, SEO, tests, deployment**.
+5. **Content, accessibility audit, SEO sitemap, expanded tests, and deployment host selection**.

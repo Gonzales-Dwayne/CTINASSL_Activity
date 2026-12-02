@@ -26,6 +26,11 @@ function readSession() {
   }
 }
 
+function signalExpiredSession(message) {
+  window.sessionStorage.setItem('clacklabs-session-notice', message);
+  window.dispatchEvent(new Event('clacklabs-session-expired'));
+}
+
 async function readResponse(response) {
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -42,6 +47,32 @@ export function ProfileProvider({ children }) {
     if (!session?.token) return undefined;
 
     let active = true;
+    let expiryTimer;
+
+    try {
+      const segment = session.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const claims = JSON.parse(window.atob(segment));
+      const remaining = Number(claims.exp) * 1000 - Date.now();
+      if (!Number.isFinite(remaining) || remaining <= 0) {
+        expiryTimer = window.setTimeout(() => {
+          signalExpiredSession('Your session expired. Sign in again to continue.');
+          setSession(null);
+          setAuthLoading(false);
+        }, 0);
+        return undefined;
+      }
+      expiryTimer = window.setTimeout(() => {
+        signalExpiredSession('Your session expired. Sign in again to continue.');
+        setSession(null);
+      }, remaining);
+    } catch {
+      expiryTimer = window.setTimeout(() => {
+        signalExpiredSession('Your session is invalid. Sign in again to continue.');
+        setSession(null);
+        setAuthLoading(false);
+      }, 0);
+      return undefined;
+    }
 
     fetch(`${API_BASE_URL}/api/auth/me`, {
       headers: { Authorization: `Bearer ${session.token}` },
@@ -51,7 +82,10 @@ export function ProfileProvider({ children }) {
         if (active) setSession({ token: session.token, user: payload.user });
       })
       .catch(() => {
-        if (active) setSession(null);
+        if (active) {
+          signalExpiredSession('Your session expired or was revoked. Sign in again to continue.');
+          setSession(null);
+        }
       })
       .finally(() => {
         if (active) setAuthLoading(false);
@@ -59,6 +93,7 @@ export function ProfileProvider({ children }) {
 
     return () => {
       active = false;
+      if (expiryTimer) window.clearTimeout(expiryTimer);
     };
   }, [session?.token]);
 
@@ -84,19 +119,67 @@ export function ProfileProvider({ children }) {
       }
 
       const payload = await readResponse(response);
-      setSession({ token: payload.token, user: payload.user });
-      setAuthLoading(false);
-      return payload.user;
+      if (payload.token && payload.user) {
+        setSession({ token: payload.token, user: payload.user });
+        setAuthLoading(false);
+      }
+      return payload;
     };
 
     return {
       profile: session?.user || null,
       token: session?.token || null,
       authLoading,
-      login: ({ email, password }) => requestAuth('login', { email, password }),
+      login: async ({ email, password }) => {
+        const payload = await requestAuth('login', { email, password });
+        return payload.user;
+      },
       register: ({ name, email, password }) =>
         requestAuth('register', { name, email, password }),
+      verifyEmail: async (verificationToken) => {
+        let response;
+        try {
+          response = await fetch(`${API_BASE_URL}/api/auth/verify-email`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: verificationToken }),
+          });
+        } catch {
+          throw new Error('Unable to reach the ClackLabs server.');
+        }
+        return readResponse(response);
+      },
+      resendVerification: async (email) => {
+        let response;
+        try {
+          response = await fetch(`${API_BASE_URL}/api/auth/resend-verification`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+        } catch {
+          throw new Error('Unable to reach the ClackLabs server.');
+        }
+        return readResponse(response);
+      },
       signOut: () => {
+        setSession(null);
+        window.localStorage.removeItem(SESSION_KEY);
+        window.localStorage.removeItem(LEGACY_PROFILE_KEY);
+      },
+      signOutAll: async () => {
+        if (session?.token) {
+          let response;
+          try {
+            response = await fetch(`${API_BASE_URL}/api/auth/logout-all`, {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${session.token}` },
+            });
+          } catch {
+            throw new Error('Unable to reach the ClackLabs server.');
+          }
+          await readResponse(response);
+        }
         setSession(null);
         window.localStorage.removeItem(SESSION_KEY);
         window.localStorage.removeItem(LEGACY_PROFILE_KEY);

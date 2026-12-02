@@ -21,6 +21,15 @@ async function requireAuth(req, res, next) {
     if (!user) {
       return res.status(401).json({ error: 'Account not found.' });
     }
+    if (user.disabledAt) {
+      return res.status(403).json({ error: 'This account is suspended. Contact the store administrator.' });
+    }
+    if (user.emailVerificationPending) {
+      return res.status(403).json({ error: 'Verify your email before signing in.' });
+    }
+    if (Number(payload.sv || 0) !== Number(user.sessionVersion || 0)) {
+      return res.status(401).json({ error: 'This session has been revoked. Please sign in again.' });
+    }
 
     if (user.passwordChangedAt) {
       const changedAt = new Date(user.passwordChangedAt).getTime();

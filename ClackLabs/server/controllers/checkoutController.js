@@ -1,24 +1,26 @@
 const {
-  SHIPPING_METHODS,
   loadCheckoutDraft,
   validateCheckoutContact,
   nextOrderNumber,
-  productObjectId,
+  productIdString,
 } = require('../models/orderModel');
 const { saveAccountCart } = require('../models/cartModel');
 const { products, orders, notifications } = require('../models/collections');
+const { getStoreSettings } = require('../models/storeSettingsModel');
 
 async function summary(req, res, next) {
   try {
-    const shippingMethod = SHIPPING_METHODS[req.body?.shippingMethod]
+    const settings = await getStoreSettings();
+    const shippingMethod = settings.shippingMethods[req.body?.shippingMethod]
       ? req.body.shippingMethod
       : 'standard';
     const draft = await loadCheckoutDraft(
       req.user._id,
       shippingMethod,
       req.body?.items,
+      settings,
     );
-    return res.json(draft);
+    return res.json({ ...draft, shippingMethods: settings.shippingMethods, storeName: settings.storeName });
   } catch (error) {
     if (error.message === 'Your cart is empty.') {
       return res.status(400).json({ error: error.message });
@@ -30,7 +32,8 @@ async function summary(req, res, next) {
 async function create(req, res, next) {
   const purchased = [];
   try {
-    const shippingMethod = SHIPPING_METHODS[req.body?.shippingMethod]
+    const settings = await getStoreSettings();
+    const shippingMethod = settings.shippingMethods[req.body?.shippingMethod]
       ? req.body.shippingMethod
       : 'standard';
     const paymentMethod = String(req.body?.paymentMethod || 'cod');
@@ -42,6 +45,7 @@ async function create(req, res, next) {
       req.user._id,
       shippingMethod,
       req.body?.items,
+      settings,
     );
 
     if (draft.warnings.length > 0) {
@@ -76,7 +80,7 @@ async function create(req, res, next) {
       }
       purchased.push({ productId: line.productId, qty: line.qty });
       items.push({
-        productId: productObjectId(line.productId),
+        productId: productIdString(line.productId),
         name: line.name,
         unitPriceCents: line.priceCents,
         qty: line.qty,
@@ -88,6 +92,7 @@ async function create(req, res, next) {
       userId: req.user._id,
       items,
       totalCents: draft.totals.totalCents,
+      currency: settings.currency || 'PHP',
       subtotalCents: draft.totals.subtotalCents,
       shippingCents: draft.totals.shippingCents,
       taxCents: draft.totals.taxCents,

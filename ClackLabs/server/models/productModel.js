@@ -2,6 +2,17 @@ const { products, categories } = require('./collections');
 const { productSchema } = require('./schemas');
 const { normalizeImage } = require('../utils/helpers');
 
+const COLOR_SUFFIXES = ['space gray', 'space grey', 'flamingo', 'marble', 'nebula', 'silver', 'white', 'black', 'petal', 'volt', 'olive', 'grey', 'gray', 'purple', 'yellow', 'green', 'blue', 'pink', 'red', 'cream', 'beige', 'navy'];
+
+function variantFields(name, category) {
+  const color = COLOR_SUFFIXES.find((candidate) => new RegExp(`\\s${candidate.replace(/ /g, '\\s')}$`, 'i').test(name));
+  const baseName = color ? name.replace(new RegExp(`\\s${color.replace(/ /g, '\\s')}$`, 'i'), '').trim() : name;
+  return {
+    variantGroupId: `${String(category || '').toLowerCase()}:${baseName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    variantColor: color ? color.replace(/\b\w/g, (letter) => letter.toUpperCase()) : null,
+  };
+}
+
 async function findCartProduct(id) {
   const productId = String(id || '').trim();
   if (!productId) return null;
@@ -29,6 +40,7 @@ async function parseProductInput(body, existing = null) {
   const name = String(body.name ?? existing?.name ?? '').trim();
   const category = String(body.category ?? existing?.category ?? '').trim();
   const price = Number(body.price ?? existing?.price ?? 0);
+  const priceCents = Math.round(price * 100);
   const stock = Number(body.stock ?? existing?.stock ?? 0);
   const description = String(
     body.description ??
@@ -36,6 +48,12 @@ async function parseProductInput(body, existing = null) {
       `A ${category || 'ClackLabs'} product from the ClackLabs collection.`,
   ).trim();
   const image = normalizeImage(body.image ?? existing?.image ?? '');
+  const imageAlt = String(body.imageAlt ?? existing?.imageAlt ?? name).trim();
+  const gallery = Array.isArray(body.gallery)
+    ? [...new Set([image, ...body.gallery.map((item) => normalizeImage(item)).filter(Boolean)])]
+    : Array.isArray(existing?.gallery) && existing.gallery.length
+      ? existing.gallery
+      : image ? [image] : [];
   const featured = Boolean(body.featured ?? existing?.featured ?? false);
   const sku = String(body.sku ?? existing?.sku ?? '').trim();
   const barcode = String(body.barcode ?? existing?.barcode ?? '').trim();
@@ -65,8 +83,8 @@ async function parseProductInput(body, existing = null) {
   if (!(await categories().findOne({ name: category }))) {
     throw new Error('Choose a valid product category.');
   }
-  if (!Number.isInteger(price) || price < 1 || price > 100000) {
-    throw new Error('Price must be a whole dollar amount between 1 and 100000.');
+  if (!Number.isFinite(price) || !Number.isInteger(priceCents) || priceCents < 1 || priceCents > 100000000) {
+    throw new Error('Price must be a peso amount with up to two decimal places.');
   }
   if (!Number.isInteger(stock) || stock < 0 || stock > 100000) {
     throw new Error('Stock must be a whole number between 0 and 100000.');
@@ -77,7 +95,7 @@ async function parseProductInput(body, existing = null) {
   if (description.length < 10 || description.length > 2000) {
     throw new Error('Description must be between 10 and 2000 characters.');
   }
-  if (sku.length > 80 || barcode.length > 80 || restockNote.length > 500) {
+  if (sku.length > 80 || barcode.length > 80 || restockNote.length > 500 || imageAlt.length > 240 || gallery.length > 12) {
     throw new Error('SKU/barcode must be 80 characters or fewer and restock note 500 or fewer.');
   }
 
@@ -85,10 +103,14 @@ async function parseProductInput(body, existing = null) {
     name,
     category,
     price,
-    priceCents: price * 100,
+    priceCents,
+    currency: 'PHP',
     stock,
     description,
     image,
+    imageAlt,
+    gallery,
+    ...variantFields(name, category),
     imageFile: image.split('/').pop(),
     featured,
     sku,

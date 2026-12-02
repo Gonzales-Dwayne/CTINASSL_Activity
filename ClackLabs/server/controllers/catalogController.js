@@ -1,6 +1,8 @@
 const { dbName } = require('../config');
 const { pingDatabase } = require('../db');
 const { categories, products } = require('../models/collections');
+const { findCartProduct } = require('../models/productModel');
+const { getStoreSettings } = require('../models/storeSettingsModel');
 
 async function health(req, res) {
   try {
@@ -165,10 +167,7 @@ async function listProducts(req, res, next) {
 
 async function getProduct(req, res, next) {
   try {
-    const product = await products().findOne({
-      archived: { $ne: true },
-      $or: [{ _id: req.params.id }, { slug: req.params.id }],
-    });
+    const product = await findCartProduct(req.params.id);
 
     if (!product) {
       return res.status(404).json({ error: 'Product not found.' });
@@ -180,6 +179,13 @@ async function getProduct(req, res, next) {
   }
 }
 
+async function publicSettings(req, res, next) {
+  try {
+    const settings = await getStoreSettings();
+    return res.json({ storeName: settings.storeName, currency: settings.currency, taxRate: settings.taxRate, shippingMethods: settings.shippingMethods });
+  } catch (error) { return next(error); }
+}
+
 module.exports = {
   health,
   message,
@@ -187,4 +193,5 @@ module.exports = {
   search,
   listProducts,
   getProduct,
+  publicSettings,
 };

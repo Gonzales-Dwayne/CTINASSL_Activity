@@ -35,6 +35,8 @@
   box-sizing: border-box;
   overflow-x: auto;
   overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x;
   padding: 0 var(--gutter) 24px;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -59,10 +61,11 @@
   width: var(--card-width);
   min-height: 425px;
   margin-right: clamp(24px, 3.8vw, 73px);
+  scroll-snap-align: center;
   overflow: hidden;
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 10px 34px rgba(54, 44, 35, 0.03);
+  box-shadow: 0 16px 28px -22px rgba(54, 44, 35, 0.24);
   opacity: 0.24;
   transition:
     opacity 500ms ease,
@@ -76,7 +79,7 @@
 
 .cardActive {
   opacity: 1;
-  box-shadow: 0 18px 44px rgba(54, 44, 35, 0.07);
+  box-shadow: 0 24px 34px -24px rgba(54, 44, 35, 0.34);
 }
 
 .media {

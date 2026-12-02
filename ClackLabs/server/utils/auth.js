@@ -16,6 +16,7 @@ function createToken(user) {
       sub: user._id.toString(),
       role: user.role,
       email: user.email,
+      sv: user.sessionVersion || 0,
     },
     JWT_SECRET,
     { expiresIn: JWT_EXPIRES_IN },

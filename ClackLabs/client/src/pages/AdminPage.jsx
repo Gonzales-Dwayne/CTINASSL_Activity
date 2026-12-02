@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { API_BASE_URL } from '../config';
 import { useProfile } from '../context/ProfileContext';
 import styles from './AdminPage.module.css';
+import { formatPesos } from '../utils/money';
 
 const TABS = [
   { id: 'overview', label: 'Overview' },
@@ -9,6 +10,8 @@ const TABS = [
   { id: 'categories', label: 'Categories' },
   { id: 'orders', label: 'Orders' },
   { id: 'customers', label: 'Customers' },
+  { id: 'settings', label: 'Settings' },
+  { id: 'audit', label: 'Activity log' },
 ];
 
 const EMPTY_CATEGORY = {
@@ -24,6 +27,8 @@ const EMPTY_FORM = {
   price: '',
   stock: '',
   image: '/images/Flow84.webp',
+  imageAlt: '',
+  galleryText: '',
   description: '',
   featured: false,
   detailsText: '',
@@ -34,21 +39,17 @@ const EMPTY_FORM = {
   restockNote: '',
 };
 
-const ORDER_STATUSES = [
-  'pending',
-  'paid',
-  'packed',
-  'shipped',
-  'delivered',
-  'cancelled',
-];
+const ORDER_TRANSITIONS = {
+  pending: ['paid', 'cancelled'],
+  paid: ['packed'],
+  packed: ['shipped'],
+  shipped: ['delivered'],
+  delivered: [],
+  cancelled: [],
+};
 
 const money = (value) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 2,
-  }).format(Number(value) || 0);
+  formatPesos(value);
 
 const imageUrl = (image) => {
   const value = image || '/images/Flow84.webp';
@@ -117,10 +118,15 @@ function AdminPage({ onNavigate }) {
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [busy, setBusy] = useState('');
+  const [orderEditor, setOrderEditor] = useState(null);
+  const [orderForm, setOrderForm] = useState({ internalNote: '', fulfillmentNote: '', trackingNumber: '', carrier: '' });
+  const [orderFrom, setOrderFrom] = useState('');
+  const [orderTo, setOrderTo] = useState('');
   const [customerEditor, setCustomerEditor] = useState(null);
   const [customerForm, setCustomerForm] = useState({ name: '', email: '', role: 'customer' });
   const [customerSaving, setCustomerSaving] = useState(false);
   const [customerError, setCustomerError] = useState('');
+  const [newCustomerPassword, setNewCustomerPassword] = useState('');
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [passwordForm, setPasswordForm] = useState({ password: '', confirm: '' });
   const [passwordError, setPasswordError] = useState('');
@@ -131,39 +137,63 @@ function AdminPage({ onNavigate }) {
   const [uploading, setUploading] = useState(false);
   const [importing, setImporting] = useState(false);
   const [selected, setSelected] = useState(new Set());
+  const [storeSettings, setStoreSettings] = useState({ storeName: 'ClackLabs', currency: 'PHP', taxRate: 0.08, shippingMethods: { standard: { label: 'Standard delivery', priceCents: 51168, freeThresholdCents: 639600 }, express: { label: 'Express delivery', priceCents: 115128, freeThresholdCents: null } } });
+  const [settingsSaving, setSettingsSaving] = useState(false);
+  const [analyticsFrom, setAnalyticsFrom] = useState('');
+  const [analyticsTo, setAnalyticsTo] = useState('');
+  const [auditData, setAuditData] = useState({ items: [], total: 0, page: 1, totalPages: 0 });
+  const [auditQuery, setAuditQuery] = useState('');
+  const [page, setPage] = useState({ products: 1, categories: 1, orders: 1, customers: 1 });
+  const [pageInfo, setPageInfo] = useState({ products: { total: 0, totalPages: 1 }, categories: { total: 0, totalPages: 1 }, orders: { total: 0, totalPages: 1 }, customers: { total: 0, totalPages: 1 } });
+  const [orderQuery, setOrderQuery] = useState('');
+  const [customerQuery, setCustomerQuery] = useState('');
+  const [categoryQuery, setCategoryQuery] = useState('');
+  const [confirmation, setConfirmation] = useState(null);
+  const confirmationResolver = useRef(null);
+
+  const askConfirmation = (message) => new Promise((resolve) => {
+    confirmationResolver.current = resolve;
+    setConfirmation(message);
+  });
+  const resolveConfirmation = (accepted) => {
+    confirmationResolver.current?.(accepted);
+    confirmationResolver.current = null;
+    setConfirmation(null);
+  };
 
   const refreshStoreActivity = useCallback(async () => {
     if (!token) return;
     try {
       const headers = { Authorization: `Bearer ${token}` };
       const [ordersResponse, productsResponse] = await Promise.all([
-        fetch(`${API_BASE_URL}/api/admin/orders`, { headers }),
-        fetch(`${API_BASE_URL}/api/admin/products`, { headers }),
+        fetch(`${API_BASE_URL}/api/admin/orders?page=${page.orders}&pageSize=25&q=${encodeURIComponent(orderQuery)}&from=${orderFrom}&to=${orderTo}`, { headers }),
+        fetch(`${API_BASE_URL}/api/admin/products?page=${page.products}&pageSize=25&q=${encodeURIComponent(query)}`, { headers }),
       ]);
       if (!ordersResponse.ok || !productsResponse.ok) return;
       const [nextOrders, nextProducts] = await Promise.all([
         ordersResponse.json(),
         productsResponse.json(),
       ]);
-      setOrders(nextOrders);
-      setProducts(nextProducts);
+      setOrders(nextOrders.items || nextOrders);
+      setProducts(nextProducts.items || nextProducts);
     } catch {
       // Keep the current list visible if a background refresh fails.
     }
-  }, [token]);
+  }, [token, page, query, orderFrom, orderTo, orderQuery]);
 
   const loadData = useCallback(async () => {
     if (!token) return;
 
     try {
       const headers = { Authorization: `Bearer ${token}` };
-      const [statsResponse, productsResponse, ordersResponse, usersResponse, categoriesResponse] =
+      const [statsResponse, productsResponse, ordersResponse, usersResponse, categoriesResponse, settingsResponse] =
         await Promise.all([
           fetch(`${API_BASE_URL}/api/admin/stats`, { headers }),
-          fetch(`${API_BASE_URL}/api/admin/products`, { headers }),
-          fetch(`${API_BASE_URL}/api/admin/orders`, { headers }),
-          fetch(`${API_BASE_URL}/api/admin/users`, { headers }),
-          fetch(`${API_BASE_URL}/api/admin/categories`, { headers }),
+          fetch(`${API_BASE_URL}/api/admin/products?page=${page.products}&pageSize=25&q=${encodeURIComponent(query)}`, { headers }),
+          fetch(`${API_BASE_URL}/api/admin/orders?page=${page.orders}&pageSize=25&q=${encodeURIComponent(orderQuery)}&from=${orderFrom}&to=${orderTo}`, { headers }),
+          fetch(`${API_BASE_URL}/api/admin/users?page=${page.customers}&pageSize=25&q=${encodeURIComponent(customerQuery)}`, { headers }),
+          fetch(`${API_BASE_URL}/api/admin/categories?page=${page.categories}&pageSize=25&q=${encodeURIComponent(categoryQuery)}`, { headers }),
+          fetch(`${API_BASE_URL}/api/admin/settings`, { headers }),
         ]);
 
       const responses = [
@@ -172,6 +202,7 @@ function AdminPage({ onNavigate }) {
         ordersResponse,
         usersResponse,
         categoriesResponse,
+        settingsResponse,
       ];
       if (responses.some((response) => !response.ok)) {
         const failed = responses.find((response) => !response.ok);
@@ -179,25 +210,83 @@ function AdminPage({ onNavigate }) {
         throw new Error(payload.error || 'Unable to load the admin dashboard.');
       }
 
-      const [statsData, productsData, ordersData, usersData, categoriesData] =
+      const [statsData, productsData, ordersData, usersData, categoriesData, settingsData] =
         await Promise.all(responses.map((response) => response.json()));
 
       setStats(statsData);
-      setProducts(productsData);
-      setOrders(ordersData);
-      setCustomers(usersData);
-      setCategories(categoriesData);
+      const unpack = (value) => Array.isArray(value) ? { items: value, total: value.length, totalPages: 1 } : value;
+      const productPageData = unpack(productsData);
+      const orderPageData = unpack(ordersData);
+      const customerPageData = unpack(usersData);
+      const categoryPageData = unpack(categoriesData);
+      setProducts(productPageData.items);
+      setOrders(orderPageData.items);
+      setCustomers(customerPageData.items);
+      setCategories(categoryPageData.items);
+      setPageInfo({ products: productPageData, orders: orderPageData, customers: customerPageData, categories: categoryPageData });
+      setStoreSettings(settingsData);
       setError('');
     } catch (loadError) {
       setError(loadError.message);
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, page, query, orderFrom, orderTo, orderQuery, customerQuery, categoryQuery]);
+
+  const loadAnalytics = useCallback(async () => {
+    if (!token) return;
+    const params = new URLSearchParams();
+    if (analyticsFrom) params.set('from', analyticsFrom);
+    if (analyticsTo) params.set('to', analyticsTo);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/admin/stats?${params}`, { headers: { Authorization: `Bearer ${token}` } });
+      if (response.ok) setStats(await response.json());
+    } catch { /* retain the last chart while offline */ }
+  }, [token, analyticsFrom, analyticsTo]);
+
+  const saveStoreSettings = async (event) => {
+    event.preventDefault();
+    setSettingsSaving(true);
+    setError('');
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/admin/settings`, { method: 'PUT', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(storeSettings) });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Could not save store settings.');
+      setStoreSettings(payload);
+      setNotice('Store settings saved.');
+    } catch (saveError) { setError(saveError.message); }
+    finally { setSettingsSaving(false); }
+  };
+
+  const loadAudit = useCallback(async (page = 1) => {
+    if (!token) return;
+    const params = new URLSearchParams({ page: String(page), pageSize: '50' });
+    if (auditQuery.trim()) params.set('q', auditQuery.trim());
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/admin/audit?${params}`, { headers: { Authorization: `Bearer ${token}` } });
+      if (response.ok) setAuditData(await response.json());
+    } catch { /* the dashboard remains usable if logs cannot load */ }
+  }, [token, auditQuery]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void loadAnalytics(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadAnalytics]);
+  useEffect(() => {
+    if (tab !== 'audit') return undefined;
+    const timer = window.setTimeout(() => { void loadAudit(1); }, 0);
+    return () => window.clearTimeout(timer);
+  }, [tab, loadAudit]);
+
+  useEffect(() => {
+    if (!notice) return undefined;
+    const timer = window.setTimeout(() => setNotice(''), 4000);
+    return () => window.clearTimeout(timer);
+  }, [notice]);
 
   useEffect(() => {
     if (!token) return undefined;
-    const timer = window.setTimeout(loadData, 0);
+    const timer = window.setTimeout(loadData, 180);
     return () => window.clearTimeout(timer);
   }, [token, loadData]);
 
@@ -216,6 +305,11 @@ function AdminPage({ onNavigate }) {
         .some((value) => value.toLowerCase().includes(term)),
     );
   }, [products, query]);
+
+  const filteredOrders = useMemo(() => orders.filter((order) => {
+    const day = order.placedAt ? new Date(order.placedAt).toISOString().slice(0, 10) : '';
+    return (!orderFrom || day >= orderFrom) && (!orderTo || day <= orderTo);
+  }), [orders, orderFrom, orderTo]);
 
   const checkoutNotifications = useMemo(
     () => [...orders]
@@ -265,6 +359,8 @@ function AdminPage({ onNavigate }) {
       price: String(product.price),
       stock: String(product.stock),
       image: product.image || EMPTY_FORM.image,
+      imageAlt: product.imageAlt || product.name,
+      galleryText: Array.isArray(product.gallery) ? product.gallery.join('\n') : '',
       description: product.description || '',
       featured: Boolean(product.featured),
       detailsText: Array.isArray(product.details) ? product.details.join('\n') : '',
@@ -313,6 +409,8 @@ function AdminPage({ onNavigate }) {
           price: Number(form.price),
           stock: Number(form.stock),
           image: form.image,
+          imageAlt: form.imageAlt,
+          gallery: [form.image, ...(form.galleryText || '').split('\n').map((entry) => entry.trim()).filter(Boolean)],
           description: form.description,
           featured: form.featured,
           sku: form.sku,
@@ -353,9 +451,7 @@ function AdminPage({ onNavigate }) {
   };
 
   const handleDelete = async (product) => {
-    const confirmed = window.confirm(
-      `Archive “${product.name}”? It will be hidden from the storefront.`,
-    );
+    const confirmed = await askConfirmation(`Archive “${product.name}”? It will be hidden from the storefront.`);
     if (!confirmed) return;
 
     setDeletingId(product.id || product._id);
@@ -494,7 +590,7 @@ function AdminPage({ onNavigate }) {
   };
 
   const deleteCategory = async (category) => {
-    if (!window.confirm(`Delete the “${category.name}” category?`)) return;
+    if (!await askConfirmation(`Delete the “${category.name}” category?`)) return;
     setBusy(`category-${category._id}`);
     setError('');
     setNotice('');
@@ -698,8 +794,58 @@ function AdminPage({ onNavigate }) {
     }
   };
 
+  const openOrderEditor = (order) => {
+    setOrderEditor(order);
+    setOrderForm({
+      internalNote: order.internalNote || '',
+      fulfillmentNote: order.fulfillmentNote || '',
+      trackingNumber: order.trackingNumber || '',
+      carrier: order.carrier || '',
+    });
+  };
+
+  const saveOrderDetails = async (event) => {
+    event.preventDefault();
+    if (!orderEditor) return;
+    setBusy(`order-${orderEditor._id}`);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/admin/orders/${encodeURIComponent(orderEditor._id)}`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderForm),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Unable to save order details.');
+      setNotice('Order details saved.');
+      setOrderEditor(payload);
+      await loadData();
+    } catch (saveError) {
+      setError(saveError.message);
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const exportOrdersCsv = () => {
+    const escape = (value) => `"${String(value ?? '').replaceAll('"', '""')}"`;
+    const header = ['Order', 'Customer', 'Email', 'Status', 'Payment', 'Subtotal PHP', 'Shipping PHP', 'Tax PHP', 'Total PHP', 'Placed', 'Carrier', 'Tracking'];
+    const rows = filteredOrders.map((order) => [
+      order.orderNumber || order._id, order.customerName || '', order.customerEmail || order.contactEmail || '',
+      order.status || '', order.paymentMethod || '', (order.subtotalCents || 0) / 100,
+      (order.shippingCents || 0) / 100, (order.taxCents || 0) / 100, (order.totalCents || 0) / 100,
+      order.placedAt || '', order.carrier || '', order.trackingNumber || '',
+    ]);
+    const content = [header, ...rows].map((row) => row.map(escape).join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([content], { type: 'text/csv;charset=utf-8' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'clacklabs-orders.csv';
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
+
   const deleteOrder = async (order) => {
-    if (!window.confirm(`Delete order ${order.orderNumber || order._id}?`)) return;
+    if (!await askConfirmation(`Delete order ${order.orderNumber || order._id}?`)) return;
     setBusy(`order-${order._id}`);
     setError('');
     setNotice('');
@@ -726,7 +872,7 @@ function AdminPage({ onNavigate }) {
   };
 
   const deleteCustomer = async (customer) => {
-    if (!window.confirm(`Delete ${customer.name} (${customer.email})?`)) return;
+    if (!await askConfirmation(`Delete ${customer.name} (${customer.email})?`)) return;
     setBusy(`user-${customer.id}`);
     setError('');
     setNotice('');
@@ -762,6 +908,36 @@ function AdminPage({ onNavigate }) {
     setPasswordForm({ password: '', confirm: '' });
     setPasswordError('');
     setCustomerError('');
+    setNewCustomerPassword('');
+  };
+
+  const openNewCustomer = () => {
+    setCustomerEditor({ id: null, name: '', email: '', role: 'customer', addresses: [], recentOrders: [] });
+    setCustomerForm({ name: '', email: '', role: 'customer' });
+    setNewCustomerPassword('');
+    setPasswordForm({ password: '', confirm: '' });
+    setPasswordError('');
+    setCustomerError('');
+  };
+
+  const setCustomerStatus = async (customer) => {
+    const status = customer.disabledAt ? 'active' : 'suspended';
+    setBusy(`user-${customer.id}`);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/admin/users/${encodeURIComponent(customer.id)}`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || `Unable to ${status} this account.`);
+      setNotice(`Account ${status === 'active' ? 're-enabled' : 'suspended'}.`);
+      await loadData();
+    } catch (statusError) {
+      setError(statusError.message);
+    } finally {
+      setBusy('');
+    }
   };
 
   const openCheckoutNotification = () => {
@@ -786,26 +962,34 @@ function AdminPage({ onNavigate }) {
     setCustomerSaving(true);
     setCustomerError('');
     try {
+      const creating = !customerEditor.id;
+      if (creating && (newCustomerPassword.length < 8 || newCustomerPassword.length > 72)) {
+        throw new Error('Set an initial password between 8 and 72 characters.');
+      }
       const response = await fetch(
-        `${API_BASE_URL}/api/admin/users/${encodeURIComponent(customerEditor.id)}`,
+        creating ? `${API_BASE_URL}/api/admin/users` : `${API_BASE_URL}/api/admin/users/${encodeURIComponent(customerEditor.id)}`,
         {
-          method: 'PATCH',
+          method: creating ? 'POST' : 'PATCH',
           headers: {
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify(customerForm),
+          body: JSON.stringify(creating ? { ...customerForm, password: newCustomerPassword } : customerForm),
         },
       );
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(payload.error || 'Unable to update this user.');
       }
-      setCustomerEditor(payload);
-      setCustomers((current) =>
-        current.map((customer) => customer.id === payload.id ? payload : customer),
-      );
-      setNotice('User information updated.');
+      const mergedPayload = creating
+        ? payload
+        : { ...(customers.find((customer) => customer.id === payload.id) || customerEditor), ...payload };
+      setCustomerEditor(mergedPayload);
+      setCustomers((current) => creating
+        ? [mergedPayload, ...current]
+        : current.map((customer) => customer.id === payload.id ? mergedPayload : customer));
+      setNewCustomerPassword('');
+      setNotice(creating ? 'Customer account created.' : 'User information updated.');
     } catch (updateError) {
       setCustomerError(updateError.message);
     } finally {
@@ -897,6 +1081,7 @@ function AdminPage({ onNavigate }) {
     ? imageUrl(form.image.trim())
     : imageUrl('/images/Flow84.webp');
   const notificationCount = checkoutNotifications.length + stockAlerts.length;
+  const renderPager = (key) => <div className={styles.auditPagination} aria-label={`${key} table pages`}><button type="button" className={styles.secondaryButton} disabled={page[key] <= 1} onClick={() => setPage((current) => ({ ...current, [key]: current[key] - 1 }))}>Previous</button><span>{pageInfo[key]?.total || 0} records · page {page[key]} of {pageInfo[key]?.totalPages || 1}</span><button type="button" className={styles.secondaryButton} disabled={page[key] >= (pageInfo[key]?.totalPages || 1)} onClick={() => setPage((current) => ({ ...current, [key]: current[key] + 1 }))}>Next</button></div>;
 
   return (
     <main className={styles.page}>
@@ -1040,7 +1225,9 @@ function AdminPage({ onNavigate }) {
           ) : null}
 
           {loading ? (
-            <div className={styles.loading}>Loading dashboard…</div>
+            <div className={styles.skeletonGrid} aria-busy="true" aria-label="Loading admin dashboard">
+              {[0, 1, 2, 3, 4, 5].map((item) => <div className={styles.skeletonCard} key={item}><span /><strong /></div>)}
+            </div>
           ) : (
             <>
               {tab === 'overview' ? (
@@ -1105,6 +1292,14 @@ function AdminPage({ onNavigate }) {
                       </div>
                     </section>
                   </div>
+                  <section className={styles.panel} aria-label="Revenue analytics">
+                    <div className={styles.panelHeader}><div><h2>Paid revenue</h2><p className={styles.muted}>Date range totals shown by day</p></div>
+                      <div className={styles.dateFilters}><label>From <input type="date" value={analyticsFrom} onChange={(event) => setAnalyticsFrom(event.target.value)} /></label><label>To <input type="date" value={analyticsTo} onChange={(event) => setAnalyticsTo(event.target.value)} /></label></div>
+                    </div>
+                    {stats?.revenueByDay?.length ? <div className={styles.revenueChart} role="img" aria-label={`Paid revenue chart with ${stats.revenueByDay.length} days`}>
+                      {stats.revenueByDay.map((day) => <div className={styles.revenueBarGroup} key={day._id} title={`${day._id}: ${money(day.revenueCents / 100)}`}><span className={styles.revenueBar} style={{ height: `${Math.max(4, (day.revenueCents / Math.max(...stats.revenueByDay.map((entry) => entry.revenueCents), 1)) * 140)}px` }} /><small>{day._id.slice(5)}</small></div>)}
+                    </div> : <p className={styles.empty}>No paid revenue in this date range.</p>}
+                  </section>
                 </>
               ) : null}
 
@@ -1115,7 +1310,7 @@ function AdminPage({ onNavigate }) {
                       className={styles.search}
                       type="search"
                       value={query}
-                      onChange={(event) => setQuery(event.target.value)}
+                      onChange={(event) => { setQuery(event.target.value); setPage((current) => ({ ...current, products: 1 })); }}
                       placeholder="Search products…"
                       aria-label="Search products"
                     />
@@ -1210,7 +1405,7 @@ function AdminPage({ onNavigate }) {
                               </div>
                             </td>
                             <td>{product.category}</td>
-                            <td>${product.price}</td>
+                            <td>{money(product.price)}</td>
                             <td>
                               <span
                                 className={
@@ -1268,12 +1463,14 @@ function AdminPage({ onNavigate }) {
                       <p className={styles.empty}>No products match your search.</p>
                     ) : null}
                   </div>
+                  {renderPager('products')}
                 </>
               ) : null}
 
               {tab === 'categories' ? (
                 <>
                   <div className={styles.toolbar}>
+                    <label className={styles.field}><span>Search categories</span><input type="search" value={categoryQuery} onChange={(event) => { setCategoryQuery(event.target.value); setPage((current) => ({ ...current, categories: 1 })); }} placeholder="Category or description" /></label>
                     <p className={styles.toolbarNote}>
                       Categories power the storefront navigation and product filters.
                     </p>
@@ -1342,11 +1539,20 @@ function AdminPage({ onNavigate }) {
                         ))}
                       </tbody>
                     </table>
+                    {categories.length === 0 ? <p className={styles.empty}>No categories yet. Add one to organize products.</p> : null}
                   </div>
+                  {renderPager('categories')}
                 </>
               ) : null}
 
               {tab === 'orders' ? (
+                <>
+                <div className={styles.toolbar}>
+                  <label className={styles.field}><span>Search orders</span><input type="search" value={orderQuery} onChange={(event) => { setOrderQuery(event.target.value); setPage((current) => ({ ...current, orders: 1 })); }} placeholder="Order, email, status" /></label>
+                  <label className={styles.field}><span>From</span><input type="date" value={orderFrom} onChange={(event) => { setOrderFrom(event.target.value); setPage((current) => ({ ...current, orders: 1 })); }} /></label>
+                  <label className={styles.field}><span>To</span><input type="date" value={orderTo} onChange={(event) => { setOrderTo(event.target.value); setPage((current) => ({ ...current, orders: 1 })); }} /></label>
+                  <button className={styles.secondaryButton} type="button" onClick={exportOrdersCsv}>Export this page</button>
+                </div>
                 <div className={styles.tableWrap}>
                   <table className={styles.table}>
                     <thead>
@@ -1361,10 +1567,10 @@ function AdminPage({ onNavigate }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {orders.map((order) => (
+                      {filteredOrders.map((order) => (
                         <tr key={order._id}>
                           <td>{order.orderNumber || order._id.slice(-8)}</td>
-                          <td className={styles.mono}>{order.userId || '—'}</td>
+                          <td>{order.customerName || order.customerEmail || order.contactEmail || '—'}</td>
                           <td>{order.items?.length || 0}</td>
                           <td>{money((order.totalCents || 0) / 100)}</td>
                           <td>
@@ -1377,7 +1583,7 @@ function AdminPage({ onNavigate }) {
                               }
                               aria-label={`Status for order ${order.orderNumber || order._id}`}
                             >
-                              {ORDER_STATUSES.map((status) => (
+                              {[order.status || 'pending', ...(ORDER_TRANSITIONS[order.status || 'pending'] || [])].map((status) => (
                                 <option value={status} key={status}>
                                   {status}
                                 </option>
@@ -1387,6 +1593,13 @@ function AdminPage({ onNavigate }) {
                           <td>{formatDate(order.placedAt)}</td>
                           <td>
                             <div className={styles.rowActions}>
+                              <button
+                                className={styles.textButton}
+                                type="button"
+                                onClick={() => openOrderEditor(order)}
+                              >
+                                Details
+                              </button>
                               <button
                                 className={styles.deleteButton}
                                 type="button"
@@ -1401,11 +1614,18 @@ function AdminPage({ onNavigate }) {
                       ))}
                     </tbody>
                   </table>
-                  {orders.length === 0 ? <p className={styles.empty}>No orders yet.</p> : null}
+                  {filteredOrders.length === 0 ? <p className={styles.empty}>{orders.length ? 'No orders in this date range.' : 'No orders yet.'}</p> : null}
                 </div>
+                {renderPager('orders')}
+                </>
               ) : null}
 
               {tab === 'customers' ? (
+                <>
+                <div className={styles.toolbar}>
+                  <label className={styles.field}><span>Search customers</span><input type="search" value={customerQuery} onChange={(event) => { setCustomerQuery(event.target.value); setPage((current) => ({ ...current, customers: 1 })); }} placeholder="Name, email, role" /></label>
+                  <button className={styles.primaryButton} type="button" onClick={openNewCustomer}>+ Create customer</button>
+                </div>
                 <div className={styles.tableWrap}>
                   <table className={styles.table}>
                     <thead>
@@ -1413,6 +1633,9 @@ function AdminPage({ onNavigate }) {
                         <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
+                        <th>Orders</th>
+                        <th>Lifetime value</th>
+                        <th>Account</th>
                         <th>Cart</th>
                         <th>Wishlist</th>
                         <th aria-label="Actions" />
@@ -1429,6 +1652,9 @@ function AdminPage({ onNavigate }) {
                             </td>
                             <td>{customer.email}</td>
                             <td>{customer.role}</td>
+                            <td>{customer.orderCount || 0}</td>
+                            <td>{money((customer.lifetimeValueCents || 0) / 100)}</td>
+                            <td>{customer.disabledAt ? 'Suspended' : 'Active'}</td>
                             <td>{customer.cartCount}</td>
                             <td>{customer.wishlistCount}</td>
                             <td>
@@ -1439,6 +1665,14 @@ function AdminPage({ onNavigate }) {
                                   onClick={() => openCustomerEditor(customer)}
                                 >
                                   Edit
+                                </button>
+                                <button
+                                  className={styles.textButton}
+                                  type="button"
+                                  disabled={isSelf || busy === `user-${customer.id}`}
+                                  onClick={() => setCustomerStatus(customer)}
+                                >
+                                  {customer.disabledAt ? 'Reactivate' : 'Suspend'}
                                 </button>
                                 <button
                                   className={styles.deleteButton}
@@ -1455,12 +1689,46 @@ function AdminPage({ onNavigate }) {
                       })}
                     </tbody>
                   </table>
+                  {customers.length === 0 ? <p className={styles.empty}>No customers match this search.</p> : null}
                 </div>
+                {renderPager('customers')}
+                </>
+              ) : null}
+              {tab === 'settings' ? (
+                <form className={styles.panel} onSubmit={saveStoreSettings}>
+                  <div className={styles.panelHeader}><div><h2>Store defaults</h2><p className={styles.muted}>These values are used to calculate checkout totals.</p></div></div>
+                  <label className={styles.settingsField}>Store name<input required minLength="2" maxLength="80" value={storeSettings.storeName} onChange={(event) => setStoreSettings((current) => ({ ...current, storeName: event.target.value }))} /></label>
+                  <p className={styles.currencySetting}>Checkout currency: <strong>PHP — Philippine peso</strong></p>
+                  <label className={styles.settingsField}>Tax rate (%)<input type="number" min="0" max="25" step="0.01" value={Number((storeSettings.taxRate * 100).toFixed(2))} onChange={(event) => setStoreSettings((current) => ({ ...current, taxRate: Number(event.target.value) / 100 }))} /></label>
+                  {['standard', 'express'].map((key) => <fieldset className={styles.settingsMethod} key={key}><legend>{key === 'standard' ? 'Standard' : 'Express'} shipping</legend>
+                    <label className={styles.settingsField}>Label<input maxLength="60" value={storeSettings.shippingMethods[key].label} onChange={(event) => setStoreSettings((current) => ({ ...current, shippingMethods: { ...current.shippingMethods, [key]: { ...current.shippingMethods[key], label: event.target.value } } }))} /></label>
+                    <label className={styles.settingsField}>Price (centavos)<input type="number" min="0" step="1" value={storeSettings.shippingMethods[key].priceCents} onChange={(event) => setStoreSettings((current) => ({ ...current, shippingMethods: { ...current.shippingMethods, [key]: { ...current.shippingMethods[key], priceCents: Number(event.target.value) } } }))} /></label>
+                    <label className={styles.settingsField}>Free shipping threshold (centavos, blank for none)<input type="number" min="0" step="1" value={storeSettings.shippingMethods[key].freeThresholdCents ?? ''} onChange={(event) => setStoreSettings((current) => ({ ...current, shippingMethods: { ...current.shippingMethods, [key]: { ...current.shippingMethods[key], freeThresholdCents: event.target.value === '' ? null : Number(event.target.value) } } }))} /></label>
+                  </fieldset>)}
+                  <button className={styles.primaryButton} type="submit" disabled={settingsSaving}>{settingsSaving ? 'Saving…' : 'Save settings'}</button>
+                </form>
+              ) : null}
+              {tab === 'audit' ? (
+                <section className={styles.panel}>
+                  <div className={styles.panelHeader}><div><h2>Administrative activity</h2><p className={styles.muted}>{auditData.total} recorded changes</p></div><label className={styles.auditSearch}>Filter activity<input value={auditQuery} onChange={(event) => setAuditQuery(event.target.value)} placeholder="Action, target, or admin" /></label></div>
+                  <div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>When</th><th>Administrator</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody>{auditData.items.map((entry, index) => <tr key={`${entry.action}-${entry.targetId}-${index}`}><td>{formatDate(entry.createdAt)}</td><td>{entry.actorEmail || '—'}</td><td>{entry.action}</td><td>{entry.targetType}: {entry.targetId}</td><td>{JSON.stringify(entry.details || {})}</td></tr>)}</tbody></table>{auditData.items.length === 0 ? <p className={styles.empty}>No matching activity.</p> : null}</div>
+                  <div className={styles.auditPagination}><button type="button" className={styles.secondaryButton} disabled={auditData.page <= 1} onClick={() => loadAudit(auditData.page - 1)}>Previous</button><span>Page {auditData.page} of {auditData.totalPages || 1}</span><button type="button" className={styles.secondaryButton} disabled={auditData.page >= auditData.totalPages} onClick={() => loadAudit(auditData.page + 1)}>Next</button></div>
+                </section>
               ) : null}
             </>
           )}
         </section>
       </div>
+
+      {confirmation ? (
+        <div className={styles.modalBackdrop} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) resolveConfirmation(false); }}>
+          <section className={`${styles.modal} ${styles.confirmModal}`} role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+            <h2 id="confirm-title">Please confirm</h2>
+            <p>{confirmation}</p>
+            <div className={styles.rowActions}><button className={styles.secondaryButton} type="button" onClick={() => resolveConfirmation(false)}>Cancel</button><button className={styles.deleteButton} type="button" autoFocus onClick={() => resolveConfirmation(true)}>Continue</button></div>
+          </section>
+        </div>
+      ) : null}
 
       {editor ? (
         <div
@@ -1521,12 +1789,12 @@ function AdminPage({ onNavigate }) {
                   </select>
                 </label>
                 <label className={styles.field}>
-                  <span>Price (USD)</span>
+                  <span>Price (PHP)</span>
                   <input
                     required
                     type="number"
-                    min="1"
-                    step="1"
+                    min="0.01"
+                    step="0.01"
                     value={form.price}
                     onChange={(event) =>
                       setForm((current) => ({ ...current, price: event.target.value }))
@@ -1589,6 +1857,25 @@ function AdminPage({ onNavigate }) {
                     setForm((current) => ({ ...current, image: event.target.value }))
                   }
                   placeholder="/images/Flow84.webp"
+                />
+              </label>
+
+              <label className={styles.field}>
+                <span>Image alt text</span>
+                <input
+                  value={form.imageAlt}
+                  onChange={(event) => setForm((current) => ({ ...current, imageAlt: event.target.value }))}
+                  placeholder={form.name}
+                />
+              </label>
+
+              <label className={styles.field}>
+                <span>Gallery image paths or URLs (one per line)</span>
+                <textarea
+                  rows="3"
+                  value={form.galleryText}
+                  onChange={(event) => setForm((current) => ({ ...current, galleryText: event.target.value }))}
+                  placeholder={form.image}
                 />
               </label>
 
@@ -1809,6 +2096,54 @@ function AdminPage({ onNavigate }) {
         </div>
       ) : null}
 
+      {orderEditor ? (
+        <div className={styles.modalBackdrop} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setOrderEditor(null); }}>
+          <div className={`${styles.modal} ${styles.orderModal}`} role="dialog" aria-modal="true" aria-labelledby="order-editor-title">
+            <div className={styles.modalHeader}>
+              <div><p className={styles.eyebrow}>Order detail</p><h2 id="order-editor-title">{orderEditor.orderNumber || orderEditor._id}</h2></div>
+              <button className={styles.close} type="button" onClick={() => setOrderEditor(null)}>Close</button>
+            </div>
+            <div className={styles.orderOverview}>
+              <p><span>Customer</span><strong>{orderEditor.customerName || orderEditor.contactEmail || orderEditor.customerEmail || '—'}</strong></p>
+              <p><span>Email</span><strong>{orderEditor.customerEmail || orderEditor.contactEmail || '—'}</strong></p>
+              <p><span>Payment</span><strong>{orderEditor.paymentMethod || '—'} · {orderEditor.status || 'pending'}</strong></p>
+              <p><span>Placed</span><strong>{formatDate(orderEditor.placedAt)}</strong></p>
+            </div>
+            <div className={styles.orderItems}>
+              <h3>Line items</h3>
+              {(orderEditor.items || []).map((item, index) => (
+                <div className={styles.orderItem} key={`${item.productId || item.name}-${index}`}>
+                  <span><strong>{item.name || item.productName || 'Product'}</strong><small>{item.productId || ''} · Qty {item.qty || item.quantity || 1}</small></span>
+                  <strong>{money(((item.unitPriceCents ?? item.priceCents ?? 0) * (item.qty || item.quantity || 1)) / 100)}</strong>
+                </div>
+              ))}
+            </div>
+            <div className={styles.orderOverview}>
+              <p><span>Shipping address</span><strong>{[
+                orderEditor.shippingAddress?.name, orderEditor.shippingAddress?.line1,
+                orderEditor.shippingAddress?.line2, orderEditor.shippingAddress?.city,
+                orderEditor.shippingAddress?.state, orderEditor.shippingAddress?.postalCode,
+                orderEditor.shippingAddress?.country,
+              ].filter(Boolean).join(', ') || '—'}</strong></p>
+              <p><span>Subtotal</span><strong>{money((orderEditor.subtotalCents || 0) / 100)}</strong></p>
+              <p><span>Shipping</span><strong>{money((orderEditor.shippingCents || 0) / 100)}</strong></p>
+              <p><span>Tax</span><strong>{money((orderEditor.taxCents || 0) / 100)}</strong></p>
+              <p><span>Total</span><strong>{money((orderEditor.totalCents || 0) / 100)}</strong></p>
+            </div>
+            <form className={styles.form} onSubmit={saveOrderDetails}>
+              <div className={styles.formGrid}>
+                <label className={styles.field}><span>Carrier</span><input maxLength="80" value={orderForm.carrier} onChange={(event) => setOrderForm((current) => ({ ...current, carrier: event.target.value }))} /></label>
+                <label className={styles.field}><span>Tracking number</span><input maxLength="120" value={orderForm.trackingNumber} onChange={(event) => setOrderForm((current) => ({ ...current, trackingNumber: event.target.value }))} /></label>
+              </div>
+              <label className={styles.field}><span>Internal order note</span><textarea rows="3" maxLength="2000" value={orderForm.internalNote} onChange={(event) => setOrderForm((current) => ({ ...current, internalNote: event.target.value }))} /></label>
+              <label className={styles.field}><span>Fulfillment note</span><textarea rows="3" maxLength="2000" value={orderForm.fulfillmentNote} onChange={(event) => setOrderForm((current) => ({ ...current, fulfillmentNote: event.target.value }))} /></label>
+              {Array.isArray(orderEditor.statusHistory) && orderEditor.statusHistory.length ? <div className={styles.orderItems}><h3>Status history</h3>{orderEditor.statusHistory.slice().reverse().map((entry, index) => <p key={`${entry.at}-${index}`}>{entry.from} → {entry.to} · {formatDate(entry.at)}</p>)}</div> : null}
+              <div className={styles.modalActions}><button className={styles.primaryButton} type="submit" disabled={busy === `order-${orderEditor._id}`}>{busy === `order-${orderEditor._id}` ? 'Saving…' : 'Save order details'}</button></div>
+            </form>
+          </div>
+        </div>
+      ) : null}
+
       {customerEditor ? (
         <div
           className={styles.modalBackdrop}
@@ -1826,7 +2161,7 @@ function AdminPage({ onNavigate }) {
             <div className={styles.modalHeader}>
               <div>
                 <p className={styles.eyebrow}>Customer account</p>
-                <h2 id="customer-editor-title">Edit user</h2>
+                <h2 id="customer-editor-title">{customerEditor.id ? 'Edit user' : 'Create customer account'}</h2>
               </div>
               <button className={styles.close} type="button" onClick={closeCustomerEditor}>
                 Close
@@ -1855,7 +2190,7 @@ function AdminPage({ onNavigate }) {
                       onChange={(event) => setCustomerForm((current) => ({ ...current, email: event.target.value }))}
                     />
                   </label>
-                  <label className={styles.field}>
+                  {customerEditor.id ? <label className={styles.field}>
                     <span>Role</span>
                     <select
                       value={customerForm.role}
@@ -1865,14 +2200,24 @@ function AdminPage({ onNavigate }) {
                       <option value="customer">customer</option>
                       <option value="admin">admin</option>
                     </select>
-                  </label>
+                  </label> : null}
                 </div>
 
-                <div className={styles.customerMeta}>
+                {!customerEditor.id ? (
+                  <label className={styles.field}>
+                    <span>Initial password</span>
+                    <input type="password" required minLength="8" maxLength="72" autoComplete="new-password" value={newCustomerPassword} onChange={(event) => setNewCustomerPassword(event.target.value)} />
+                  </label>
+                ) : null}
+
+                {customerEditor.id ? <div className={styles.customerMeta}>
                   <p><span>Joined</span><strong>{formatDate(customerEditor.createdAt)}</strong></p>
+                  <p><span>Account status</span><strong>{customerEditor.disabledAt ? 'Suspended' : 'Active'}</strong></p>
+                  <p><span>Orders</span><strong>{customerEditor.orderCount ?? 0}</strong></p>
+                  <p><span>Lifetime value</span><strong>{money((customerEditor.lifetimeValueCents || 0) / 100)}</strong></p>
                   <p><span>Cart items</span><strong>{customerEditor.cartCount ?? 0}</strong></p>
                   <p><span>Wishlist items</span><strong>{customerEditor.wishlistCount ?? 0}</strong></p>
-                </div>
+                </div> : null}
 
                 {Array.isArray(customerEditor.addresses) && customerEditor.addresses.length ? (
                   <div className={styles.customerAddresses}>
@@ -1889,16 +2234,32 @@ function AdminPage({ onNavigate }) {
                   </div>
                 ) : null}
 
+                {Array.isArray(customerEditor.recentOrders) && customerEditor.recentOrders.length ? (
+                  <div className={styles.customerAddresses}>
+                    <p className={styles.eyebrow}>Recent orders</p>
+                    {customerEditor.recentOrders.map((order) => <p key={order._id}><strong>{order.orderNumber || order._id}</strong> · {order.status} · {money((order.totalCents || 0) / 100)} · {formatDate(order.placedAt)}</p>)}
+                  </div>
+                ) : null}
+
+                {Array.isArray(customerEditor.auditHistory) && customerEditor.auditHistory.length ? (
+                  <div className={styles.customerAddresses}>
+                    <p className={styles.eyebrow}>Admin audit history</p>
+                    {customerEditor.auditHistory.map((entry) => (
+                      <p key={entry._id}><strong>{entry.action.replaceAll('.', ' ')}</strong> · {entry.actorEmail} · {formatDate(entry.createdAt)}{entry.details?.role ? ` · role: ${entry.details.role}` : ''}{entry.details?.accountStatus ? ` · ${entry.details.accountStatus}` : ''}</p>
+                    ))}
+                  </div>
+                ) : null}
+
                 {customerError ? <p className={styles.passwordError} role="alert">{customerError}</p> : null}
                 <div className={styles.modalActions}>
                   <button className={styles.primaryButton} type="submit" disabled={customerSaving}>
-                    {customerSaving ? 'Saving...' : 'Save user info'}
+                    {customerSaving ? 'Saving...' : customerEditor.id ? 'Save user info' : 'Create account'}
                   </button>
                 </div>
               </form>
             </section>
 
-            <section className={styles.customerPassword} aria-labelledby="customer-password-title">
+            {customerEditor.id ? <section className={styles.customerPassword} aria-labelledby="customer-password-title">
               <p className={styles.eyebrow}>Account security</p>
               <h3 id="customer-password-title">Set a new password</h3>
               <p className={styles.passwordIntro}>
@@ -1941,7 +2302,7 @@ function AdminPage({ onNavigate }) {
                   </button>
                 </div>
               </form>
-            </section>
+            </section> : null}
           </div>
         </div>
       ) : null}

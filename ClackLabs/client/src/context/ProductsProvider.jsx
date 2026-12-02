@@ -2,24 +2,42 @@ import { useEffect, useMemo, useState } from 'react';
 import { PRODUCTS as LOCAL_PRODUCTS } from '../data/products';
 import { API_BASE_URL, DATA_SOURCE } from '../config';
 import { ProductsContext } from './ProductsContext';
+import { convertUsdCentsToPesoCents } from '../utils/money';
 
 function normalizeProduct(product) {
   const image = product.image || '';
+  const sourcePriceCents = Number.isInteger(product.priceCents)
+    ? product.priceCents
+    : Math.round((Number(product.price) || 0) * 100);
+  const priceCents = product.currency === 'PHP'
+    ? sourcePriceCents
+    : convertUsdCentsToPesoCents(sourcePriceCents);
 
   return {
     ...product,
     id: product.id || product.slug || product._id,
-    price:
-      typeof product.price === 'number'
-        ? product.price
-        : Math.round((product.priceCents || 0) / 100),
+    price: priceCents / 100,
+    priceCents,
+    currency: 'PHP',
     image: image.startsWith('http') ? image : `${API_BASE_URL}${image}`,
+    gallery: Array.isArray(product.gallery)
+      ? product.gallery.map((entry) => entry.startsWith('http') ? entry : `${API_BASE_URL}${entry}`)
+      : [image.startsWith('http') ? image : `${API_BASE_URL}${image}`],
+  };
+}
+
+function normalizeLocalProduct(product) {
+  const normalized = normalizeProduct(product);
+  return {
+    ...normalized,
+    image: product.image || '',
+    gallery: Array.isArray(product.gallery) ? product.gallery : [product.image || ''],
   };
 }
 
 export function ProductsProvider({ children }) {
   const useMongo = DATA_SOURCE === 'mongodb';
-  const [products, setProducts] = useState(useMongo ? [] : LOCAL_PRODUCTS);
+  const [products, setProducts] = useState(useMongo ? [] : LOCAL_PRODUCTS.map(normalizeLocalProduct));
   const [isLoading, setIsLoading] = useState(useMongo);
   const [source, setSource] = useState(useMongo ? 'mongodb' : 'local');
   const [error, setError] = useState(null);
@@ -51,7 +69,7 @@ export function ProductsProvider({ children }) {
           'MongoDB product API unavailable; falling back to local catalogue.',
           requestError,
         );
-        setProducts(LOCAL_PRODUCTS);
+        setProducts(LOCAL_PRODUCTS.map(normalizeLocalProduct));
         setSource('local');
         setError(requestError.message);
       } finally {

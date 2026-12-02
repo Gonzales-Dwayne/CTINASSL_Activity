@@ -5,6 +5,7 @@ import flowLite84Image from '../assets/images/carousel/flow-lite-84.webp';
 import tofu68Image from '../assets/images/carousel/tofu-68.webp';
 import { useProducts } from '../context/ProductsContext';
 import styles from './HighlightsHero.module.css';
+import { formatPesos } from '../utils/money';
 
 const AUTOPLAY_MS = 7000;
 
@@ -250,7 +251,7 @@ const HighlightsHero = () => {
               href={`#/product/${slide.productId}`}
             >
               Shop {slide.name.replace(/^ClackLabs\s/, '')}
-              {slide.price ? ` · $${slide.price}` : ''}
+              {slide.price ? ` · ${formatPesos(slide.price)}` : ''}
               <span className={styles.primaryArrow} aria-hidden="true">
                 →
               </span>

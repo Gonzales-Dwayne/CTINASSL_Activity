@@ -1,0 +1,6 @@
+.footer { display: grid; gap: 20px; padding: 42px max(var(--page-gutter), 24px); color: #f5f0e9; background: #191714; }
+.brand { width: max-content; color: inherit; font-size: 22px; font-weight: 700; text-decoration: none; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.footer nav a { color: #ded6cc; font-size: 12px; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.footer small { color: #a99f94; font-size: 11px; }

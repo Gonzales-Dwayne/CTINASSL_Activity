@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { API_BASE_URL } from '../config';
 import { useProducts } from '../context/ProductsContext';
 import productStyles from './AllProducts.module.css';
+import { formatPesoCents } from '../utils/money';
+import { getProductFamilies } from '../utils/productVariants';
 import styles from './SearchPage.module.css';
 
 const imageUrl = (image) => {
@@ -14,6 +16,7 @@ function SearchPage({ route, onNavigate }) {
   const { products } = useProducts();
   const [queryInput, setQueryInput] = useState(route.query);
   const [results, setResults] = useState([]);
+  const displayResults = getProductFamilies(results);
   const [total, setTotal] = useState(0);
   const [pages, setPages] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -202,16 +205,16 @@ function SearchPage({ route, onNavigate }) {
 
         {error ? <p className={styles.error}>{error}</p> : null}
 
-        {!loading && !error && results.length === 0 ? (
+        {!loading && !error && displayResults.length === 0 ? (
           <p className={productStyles.emptyState}>
             No products match your search. Try a different term or filter.
           </p>
         ) : null}
 
-        {!loading && results.length > 0 ? (
+        {!loading && displayResults.length > 0 ? (
           <>
             <div className={productStyles.grid}>
-              {results.map((product) => (
+              {displayResults.map((product) => (
                 <article className={productStyles.card} key={product.id || product._id}>
                   <a
                     className={productStyles.imageWrap}
@@ -237,7 +240,7 @@ function SearchPage({ route, onNavigate }) {
                         </a>
                       </h2>
                     </div>
-                    <span>${product.price}.00</span>
+                    <span>{product.variants.length > 1 ? `${product.variants.length} colors · ` : ''}{formatPesoCents(product.priceCents ?? product.price * 100)}</span>
                   </div>
                 </article>
               ))}

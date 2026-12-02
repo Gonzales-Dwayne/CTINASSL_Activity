@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useProducts } from '../context/ProductsContext';
 import styles from './CartDrawer.module.css';
+import { formatPesoCents } from '../utils/money';
 
-const CartDrawer = ({ open, onClose, onNavigate }) => {
+const CartDrawer = ({ open, onClose, onNavigate, onCheckout }) => {
   const { items, setQuantity, removeItem, clearCart, count, cartError, clearCartError } =
     useCart();
   const { products } = useProducts();
@@ -41,8 +42,8 @@ const CartDrawer = ({ open, onClose, onNavigate }) => {
     })
     .filter(Boolean);
 
-  const subtotal = lines.reduce(
-    (total, line) => total + line.product.price * line.qty,
+  const subtotalCents = lines.reduce(
+    (total, line) => total + (line.product.priceCents ?? line.product.price * 100) * line.qty,
     0,
   );
 
@@ -123,7 +124,7 @@ const CartDrawer = ({ open, onClose, onNavigate }) => {
                   <div className={styles.itemBody}>
                     <p className={styles.itemCategory}>{product.category}</p>
                     <strong>{product.name}</strong>
-                    <span className={styles.itemPrice}>${product.price}.00</span>
+                    <span className={styles.itemPrice}>{formatPesoCents(product.priceCents ?? product.price * 100)}</span>
                     {Number.isInteger(product.stock) ? (
                       <span className={styles.itemStock}>
                         {product.stock > 0
@@ -171,15 +172,19 @@ const CartDrawer = ({ open, onClose, onNavigate }) => {
             <div className={styles.summary}>
               <div className={styles.summaryRow}>
                 <span>Subtotal</span>
-                <strong>${subtotal.toFixed(2)}</strong>
+                <strong>{formatPesoCents(subtotalCents)}</strong>
               </div>
               <p>Shipping and taxes calculated at checkout.</p>
               <button
                 className={styles.primaryButton}
                 type="button"
                 onClick={() => {
-                  onClose();
-                  onNavigate('#/checkout');
+                  if (onCheckout) {
+                    onCheckout();
+                  } else {
+                    onClose();
+                    onNavigate('#/checkout');
+                  }
                 }}
               >
                 Checkout

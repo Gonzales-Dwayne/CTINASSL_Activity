@@ -24,7 +24,7 @@
   background: #fff;
   border: 1px solid #e5dbd1;
   border-radius: 8px;
-  box-shadow: 0 30px 80px rgba(54, 44, 35, 0.06);
+  box-shadow: 0 34px 48px -38px rgba(54, 44, 35, 0.3);
 }
 
 .brandPanel {
@@ -373,4 +373,12 @@
   .brandCopy h1 {
     font-size: 34px;
   }
+}
+.success {
+  color: #356b49;
+  background: #edf5ee;
+  border: 1px solid #cbdccf;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
 }

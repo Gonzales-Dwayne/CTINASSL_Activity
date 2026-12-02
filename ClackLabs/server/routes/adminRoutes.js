@@ -9,6 +9,9 @@ const router = express.Router();
 router.use(getDb, requireAuth, requireAdmin);
 
 router.get('/stats', controller.stats);
+router.get('/settings', controller.readSettings);
+router.put('/settings', controller.updateSettings);
+router.get('/audit', controller.listAudit);
 
 router.get('/products', controller.listProducts);
 router.post('/products', controller.createProduct);
@@ -31,6 +34,7 @@ router.patch('/orders/:id', controller.updateOrder);
 router.delete('/orders/:id', controller.deleteOrder);
 
 router.get('/users', controller.listUsers);
+router.post('/users', controller.createCustomer);
 router.patch('/users/:id/password', controller.resetUserPassword);
 router.patch('/users/:id', controller.updateUser);
 router.delete('/users/:id', controller.deleteUser);

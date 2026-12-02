@@ -5,9 +5,9 @@
     "slug": "ClackLabs-flow-84-white",
     "name": "ClackLabs Flow 84 White",
     "category": "Keyboards",
-    "price": 119,
-    "priceCents": 11900,
-    "currency": "USD",
+    "price": 7611.24,
+    "priceCents": 761124,
+    "currency": "PHP",
     "stock": 12,
     "description": "A 75% low-profile mechanical keyboard combining a CNC aluminum frame, gasket mount, hot-swappable full-POM switches, and dye-sublimated PBT keycaps.",
     "details": [
@@ -32,7 +32,17 @@
     "featured": false,
     "sortOrder": 0,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 119,
+    "originalUsdPriceCents": 11900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 84 White",
+    "gallery": [
+      "/images/Flow84.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-84-WHITE",
+    "variantGroupId": "keyboards:clacklabs-flow-84",
+    "variantColor": "White"
   },
   {
     "_id": "ClackLabs-flow-lite-2-84-white",
@@ -40,9 +50,9 @@
     "slug": "ClackLabs-flow-lite-2-84-white",
     "name": "ClackLabs Flow Lite 2 84 White",
     "category": "Keyboards",
-    "price": 129,
-    "priceCents": 12900,
-    "currency": "USD",
+    "price": 8250.84,
+    "priceCents": 825084,
+    "currency": "PHP",
     "stock": 19,
     "description": "A lightweight 75% wireless keyboard with an integrated status display, 1,000 Hz response, and a 3,000 mAh battery rated for up to 100 hours.",
     "details": [
@@ -70,7 +80,17 @@
     "featured": false,
     "sortOrder": 1,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 129,
+    "originalUsdPriceCents": 12900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow Lite 2 84 White",
+    "gallery": [
+      "/images/Flow_Lite_2_84.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-LITE-2-84-WHITE",
+    "variantGroupId": "keyboards:clacklabs-flow-lite-2-84",
+    "variantColor": "White"
   },
   {
     "_id": "ClackLabs-tofu-68",
@@ -78,9 +98,9 @@
     "slug": "ClackLabs-tofu-68",
     "name": "ClackLabs Tofu 68",
     "category": "Keyboards",
-    "price": 139,
-    "priceCents": 13900,
-    "currency": "USD",
+    "price": 8890.44,
+    "priceCents": 889044,
+    "currency": "PHP",
     "stock": 26,
     "description": "A 68-key mechanical keyboard with an 11.5° ergonomic curve, tri-mode connectivity, and dye-sublimated PBT keycaps.",
     "details": [
@@ -106,7 +126,17 @@
     "featured": false,
     "sortOrder": 2,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 139,
+    "originalUsdPriceCents": 13900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Tofu 68",
+    "gallery": [
+      "/images/Tofu68P.webp"
+    ],
+    "sku": "CLACKLABS-TOFU-68",
+    "variantGroupId": "keyboards:clacklabs-tofu-68",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-block-101",
@@ -114,9 +144,9 @@
     "slug": "ClackLabs-block-101",
     "name": "ClackLabs Block 101",
     "category": "Keyboards",
-    "price": 149,
-    "priceCents": 14900,
-    "currency": "USD",
+    "price": 9530.04,
+    "priceCents": 953004,
+    "currency": "PHP",
     "stock": 33,
     "description": "A retro-inspired 98-key mechanical keyboard with dual rotary knobs, tri-mode connectivity, and a gasket-mounted chassis.",
     "details": [
@@ -141,7 +171,17 @@
     "featured": false,
     "sortOrder": 3,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 149,
+    "originalUsdPriceCents": 14900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Block 101",
+    "gallery": [
+      "/images/BlockP101.webp"
+    ],
+    "sku": "CLACKLABS-BLOCK-101",
+    "variantGroupId": "keyboards:clacklabs-block-101",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-1970s-keyboard-olive",
@@ -149,9 +189,9 @@
     "slug": "ClackLabs-1970s-keyboard-olive",
     "name": "ClackLabs 1970s Keyboard Olive",
     "category": "Keyboards",
-    "price": 159,
-    "priceCents": 15900,
-    "currency": "USD",
+    "price": 10169.64,
+    "priceCents": 1016964,
+    "currency": "PHP",
     "stock": 40,
     "description": "A retro-styled 75% mechanical keyboard with a 1,000 Hz polling rate, white LED lighting, and a substantial steel-and-plastic build.",
     "details": [
@@ -176,7 +216,17 @@
     "featured": false,
     "sortOrder": 4,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 159,
+    "originalUsdPriceCents": 15900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs 1970s Keyboard Olive",
+    "gallery": [
+      "/images/1970sKeyboard_Olive_PI01.webp"
+    ],
+    "sku": "CLACKLABS-1970S-KEYBOARD-OLIVE",
+    "variantGroupId": "keyboards:clacklabs-1970s-keyboard-olive",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-432hz-polar-moss-keyboard",
@@ -184,9 +234,9 @@
     "slug": "ClackLabs-432hz-polar-moss-keyboard",
     "name": "ClackLabs 432Hz Polar Moss Keyboard",
     "category": "Keyboards",
-    "price": 169,
-    "priceCents": 16900,
-    "currency": "USD",
+    "price": 10809.24,
+    "priceCents": 1080924,
+    "currency": "PHP",
     "stock": 47,
     "description": "A 75% mechanical keyboard with 40 gf linear hot-swappable switches, tri-mode connectivity, and a 1,000 Hz polling rate.",
     "details": [
@@ -208,7 +258,17 @@
     "featured": false,
     "sortOrder": 5,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 169,
+    "originalUsdPriceCents": 16900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs 432Hz Polar Moss Keyboard",
+    "gallery": [
+      "/images/432HzPolarMossKeyboard_PI01.webp"
+    ],
+    "sku": "CLACKLABS-432HZ-POLAR-MOSS-KEYBOARD",
+    "variantGroupId": "keyboards:clacklabs-432hz-polar-moss-keyboard",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-edge-grey",
@@ -216,9 +276,9 @@
     "slug": "ClackLabs-edge-grey",
     "name": "ClackLabs Edge Grey",
     "category": "Keyboards",
-    "price": 119,
-    "priceCents": 11900,
-    "currency": "USD",
+    "price": 7611.24,
+    "priceCents": 761124,
+    "currency": "PHP",
     "stock": 17,
     "description": "An ultra-slim 75% keyboard built from carbon fiber and magnesium alloy, with Bluetooth and wired connectivity and a 130-hour battery.",
     "details": [
@@ -244,7 +304,17 @@
     "featured": false,
     "sortOrder": 6,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 119,
+    "originalUsdPriceCents": 11900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Edge Grey",
+    "gallery": [
+      "/images/Edge_grey_PI01_aa61e6da-02a1-419c-9f79-4dfd1da85980.webp"
+    ],
+    "sku": "CLACKLABS-EDGE-GREY",
+    "variantGroupId": "keyboards:clacklabs-edge-grey",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-flow-2-100-for-mac-nebula",
@@ -252,9 +322,9 @@
     "slug": "ClackLabs-flow-2-100-for-mac-nebula",
     "name": "ClackLabs Flow 2 100 For Mac Nebula",
     "category": "Keyboards",
-    "price": 129,
-    "priceCents": 12900,
-    "currency": "USD",
+    "price": 8250.84,
+    "priceCents": 825084,
+    "currency": "PHP",
     "stock": 24,
     "description": "A full-size 100-key low-profile keyboard with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -281,7 +351,17 @@
     "featured": false,
     "sortOrder": 7,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 129,
+    "originalUsdPriceCents": 12900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 100 For Mac Nebula",
+    "gallery": [
+      "/images/Flow2100forMac_Nebula_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-100-FOR-MAC-NEBULA",
+    "variantGroupId": "keyboards:clacklabs-flow-2-100-for-mac",
+    "variantColor": "Nebula"
   },
   {
     "_id": "ClackLabs-flow-2-100-for-mac-petal",
@@ -289,9 +369,9 @@
     "slug": "ClackLabs-flow-2-100-for-mac-petal",
     "name": "ClackLabs Flow 2 100 For Mac Petal",
     "category": "Keyboards",
-    "price": 139,
-    "priceCents": 13900,
-    "currency": "USD",
+    "price": 8890.44,
+    "priceCents": 889044,
+    "currency": "PHP",
     "stock": 31,
     "description": "A full-size 100-key low-profile keyboard with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -318,7 +398,17 @@
     "featured": false,
     "sortOrder": 8,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 139,
+    "originalUsdPriceCents": 13900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 100 For Mac Petal",
+    "gallery": [
+      "/images/Flow2100forMac_Petal_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-100-FOR-MAC-PETAL",
+    "variantGroupId": "keyboards:clacklabs-flow-2-100-for-mac",
+    "variantColor": "Petal"
   },
   {
     "_id": "ClackLabs-flow-2-100-for-mac-volt",
@@ -326,9 +416,9 @@
     "slug": "ClackLabs-flow-2-100-for-mac-volt",
     "name": "ClackLabs Flow 2 100 For Mac Volt",
     "category": "Keyboards",
-    "price": 149,
-    "priceCents": 14900,
-    "currency": "USD",
+    "price": 9530.04,
+    "priceCents": 953004,
+    "currency": "PHP",
     "stock": 38,
     "description": "A full-size 100-key low-profile keyboard with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -355,7 +445,17 @@
     "featured": false,
     "sortOrder": 9,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 149,
+    "originalUsdPriceCents": 14900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 100 For Mac Volt",
+    "gallery": [
+      "/images/Flow2100forMac_Volt_PI01_ac5bbe7e-f62b-4c9f-bef6-9a51b3aa7bc9.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-100-FOR-MAC-VOLT",
+    "variantGroupId": "keyboards:clacklabs-flow-2-100-for-mac",
+    "variantColor": "Volt"
   },
   {
     "_id": "ClackLabs-flow-2-100-space-gray",
@@ -363,9 +463,9 @@
     "slug": "ClackLabs-flow-2-100-space-gray",
     "name": "ClackLabs Flow 2 100 Space Gray",
     "category": "Keyboards",
-    "price": 159,
-    "priceCents": 15900,
-    "currency": "USD",
+    "price": 10169.64,
+    "priceCents": 1016964,
+    "currency": "PHP",
     "stock": 45,
     "description": "A full-size 100-key low-profile keyboard with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -392,7 +492,17 @@
     "featured": false,
     "sortOrder": 10,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 159,
+    "originalUsdPriceCents": 15900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 100 Space Gray",
+    "gallery": [
+      "/images/Flow2100_SpaceGray_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-100-SPACE-GRAY",
+    "variantGroupId": "keyboards:clacklabs-flow-2-100",
+    "variantColor": "Space Gray"
   },
   {
     "_id": "ClackLabs-flow-2-100-white",
@@ -400,9 +510,9 @@
     "slug": "ClackLabs-flow-2-100-white",
     "name": "ClackLabs Flow 2 100 White",
     "category": "Keyboards",
-    "price": 169,
-    "priceCents": 16900,
-    "currency": "USD",
+    "price": 10809.24,
+    "priceCents": 1080924,
+    "currency": "PHP",
     "stock": 15,
     "description": "A full-size 100-key low-profile keyboard with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -429,7 +539,17 @@
     "featured": false,
     "sortOrder": 11,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 169,
+    "originalUsdPriceCents": 16900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 100 White",
+    "gallery": [
+      "/images/Flow2100_White_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-100-WHITE",
+    "variantGroupId": "keyboards:clacklabs-flow-2-100",
+    "variantColor": "White"
   },
   {
     "_id": "ClackLabs-flow-2-68-space-gray",
@@ -437,9 +557,9 @@
     "slug": "ClackLabs-flow-2-68-space-gray",
     "name": "ClackLabs Flow 2 68 Space Gray",
     "category": "Keyboards",
-    "price": 119,
-    "priceCents": 11900,
-    "currency": "USD",
+    "price": 7611.24,
+    "priceCents": 761124,
+    "currency": "PHP",
     "stock": 22,
     "description": "A compact 65% low-profile keyboard with tri-mode connectivity, 1,000 Hz polling, hot-swappable Cloud switches, and a 3,000 mAh battery.",
     "details": [
@@ -466,7 +586,17 @@
     "featured": false,
     "sortOrder": 12,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 119,
+    "originalUsdPriceCents": 11900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 68 Space Gray",
+    "gallery": [
+      "/images/Flow268_SpaceGray_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-68-SPACE-GRAY",
+    "variantGroupId": "keyboards:clacklabs-flow-2-68",
+    "variantColor": "Space Gray"
   },
   {
     "_id": "ClackLabs-flow-2-68-white",
@@ -474,9 +604,9 @@
     "slug": "ClackLabs-flow-2-68-white",
     "name": "ClackLabs Flow 2 68 White",
     "category": "Keyboards",
-    "price": 129,
-    "priceCents": 12900,
-    "currency": "USD",
+    "price": 8250.84,
+    "priceCents": 825084,
+    "currency": "PHP",
     "stock": 29,
     "description": "A compact 65% low-profile keyboard with tri-mode connectivity, 1,000 Hz polling, hot-swappable Cloud switches, and a 3,000 mAh battery.",
     "details": [
@@ -503,7 +633,17 @@
     "featured": false,
     "sortOrder": 13,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 129,
+    "originalUsdPriceCents": 12900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 68 White",
+    "gallery": [
+      "/images/Flow268_White_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-68-WHITE",
+    "variantGroupId": "keyboards:clacklabs-flow-2-68",
+    "variantColor": "White"
   },
   {
     "_id": "ClackLabs-flow-2-84-for-mac-nebula",
@@ -511,9 +651,9 @@
     "slug": "ClackLabs-flow-2-84-for-mac-nebula",
     "name": "ClackLabs Flow 2 84 For Mac Nebula",
     "category": "Keyboards",
-    "price": 139,
-    "priceCents": 13900,
-    "currency": "USD",
+    "price": 8890.44,
+    "priceCents": 889044,
+    "currency": "PHP",
     "stock": 36,
     "description": "A 75% low-profile keyboard from the Flow 2 line with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -540,7 +680,17 @@
     "featured": false,
     "sortOrder": 14,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 139,
+    "originalUsdPriceCents": 13900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 84 For Mac Nebula",
+    "gallery": [
+      "/images/Flow284forMac_Nebula_a881311b-ee54-4f13-a55d-5051b9ccf261.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-84-FOR-MAC-NEBULA",
+    "variantGroupId": "keyboards:clacklabs-flow-2-84-for-mac",
+    "variantColor": "Nebula"
   },
   {
     "_id": "ClackLabs-flow-2-84-for-mac-petal",
@@ -548,9 +698,9 @@
     "slug": "ClackLabs-flow-2-84-for-mac-petal",
     "name": "ClackLabs Flow 2 84 For Mac Petal",
     "category": "Keyboards",
-    "price": 149,
-    "priceCents": 14900,
-    "currency": "USD",
+    "price": 9530.04,
+    "priceCents": 953004,
+    "currency": "PHP",
     "stock": 43,
     "description": "A 75% low-profile keyboard from the Flow 2 line with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -577,7 +727,17 @@
     "featured": false,
     "sortOrder": 15,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 149,
+    "originalUsdPriceCents": 14900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 84 For Mac Petal",
+    "gallery": [
+      "/images/Flow284forMac_Petal_b4e98739-ef8c-4578-81de-bf8640b4b63a.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-84-FOR-MAC-PETAL",
+    "variantGroupId": "keyboards:clacklabs-flow-2-84-for-mac",
+    "variantColor": "Petal"
   },
   {
     "_id": "ClackLabs-flow-2-84-for-mac-silver",
@@ -585,9 +745,9 @@
     "slug": "ClackLabs-flow-2-84-for-mac-silver",
     "name": "ClackLabs Flow 2 84 For Mac Silver",
     "category": "Keyboards",
-    "price": 159,
-    "priceCents": 15900,
-    "currency": "USD",
+    "price": 10169.64,
+    "priceCents": 1016964,
+    "currency": "PHP",
     "stock": 13,
     "description": "A 75% low-profile keyboard from the Flow 2 line with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -614,7 +774,17 @@
     "featured": false,
     "sortOrder": 16,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 159,
+    "originalUsdPriceCents": 15900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 84 For Mac Silver",
+    "gallery": [
+      "/images/Flow284forMac_Silver_8a52b1cd-9932-4deb-8bfb-cfe2fc311321.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-84-FOR-MAC-SILVER",
+    "variantGroupId": "keyboards:clacklabs-flow-2-84-for-mac",
+    "variantColor": "Silver"
   },
   {
     "_id": "ClackLabs-flow-2-84-for-mac-volt",
@@ -622,9 +792,9 @@
     "slug": "ClackLabs-flow-2-84-for-mac-volt",
     "name": "ClackLabs Flow 2 84 For Mac Volt",
     "category": "Keyboards",
-    "price": 169,
-    "priceCents": 16900,
-    "currency": "USD",
+    "price": 10809.24,
+    "priceCents": 1080924,
+    "currency": "PHP",
     "stock": 20,
     "description": "A 75% low-profile keyboard from the Flow 2 line with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -651,7 +821,17 @@
     "featured": false,
     "sortOrder": 17,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 169,
+    "originalUsdPriceCents": 16900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 84 For Mac Volt",
+    "gallery": [
+      "/images/Flow284forMac_Volt_f755b4c0-3402-4b36-a286-498ae2656792.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-84-FOR-MAC-VOLT",
+    "variantGroupId": "keyboards:clacklabs-flow-2-84-for-mac",
+    "variantColor": "Volt"
   },
   {
     "_id": "ClackLabs-flow-2-84-space-gray",
@@ -659,9 +839,9 @@
     "slug": "ClackLabs-flow-2-84-space-gray",
     "name": "ClackLabs Flow 2 84 Space Gray",
     "category": "Keyboards",
-    "price": 119,
-    "priceCents": 11900,
-    "currency": "USD",
+    "price": 7611.24,
+    "priceCents": 761124,
+    "currency": "PHP",
     "stock": 27,
     "description": "A 75% low-profile keyboard from the Flow 2 line with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -688,7 +868,17 @@
     "featured": false,
     "sortOrder": 18,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 119,
+    "originalUsdPriceCents": 11900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 84 Space Gray",
+    "gallery": [
+      "/images/Flow284_SpaceGray_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-84-SPACE-GRAY",
+    "variantGroupId": "keyboards:clacklabs-flow-2-84",
+    "variantColor": "Space Gray"
   },
   {
     "_id": "ClackLabs-flow-2-84-white",
@@ -696,9 +886,9 @@
     "slug": "ClackLabs-flow-2-84-white",
     "name": "ClackLabs Flow 2 84 White",
     "category": "Keyboards",
-    "price": 129,
-    "priceCents": 12900,
-    "currency": "USD",
+    "price": 8250.84,
+    "priceCents": 825084,
+    "currency": "PHP",
     "stock": 34,
     "description": "A 75% low-profile keyboard from the Flow 2 line with 1,000 Hz response, tri-mode connectivity, and a 3,000 mAh battery.",
     "details": [
@@ -725,7 +915,17 @@
     "featured": false,
     "sortOrder": 19,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 129,
+    "originalUsdPriceCents": 12900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 2 84 White",
+    "gallery": [
+      "/images/Flow284_White_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-2-84-WHITE",
+    "variantGroupId": "keyboards:clacklabs-flow-2-84",
+    "variantColor": "White"
   },
   {
     "_id": "ClackLabs-flow-84-black",
@@ -733,9 +933,9 @@
     "slug": "ClackLabs-flow-84-black",
     "name": "ClackLabs Flow 84 Black",
     "category": "Keyboards",
-    "price": 139,
-    "priceCents": 13900,
-    "currency": "USD",
+    "price": 8890.44,
+    "priceCents": 889044,
+    "currency": "PHP",
     "stock": 41,
     "description": "A 75% low-profile mechanical keyboard combining a CNC aluminum frame, gasket mount, hot-swappable full-POM switches, and dye-sublimated PBT keycaps.",
     "details": [
@@ -760,77 +960,131 @@
     "featured": false,
     "sortOrder": 20,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 139,
+    "originalUsdPriceCents": 13900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow 84 Black",
+    "gallery": [
+      "/images/Flow84_black_PI01_b70999f4-7303-4987-bdb2-c03fd9cd0b8f.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-84-BLACK",
+    "variantGroupId": "keyboards:clacklabs-flow-84",
+    "variantColor": "Black"
   },
   {
     "_id": "ClackLabs-flow-84-flamingo",
     "id": "ClackLabs-flow-84-flamingo",
     "slug": "ClackLabs-flow-84-flamingo",
-    "name": "ClackLabs Flow 84 Flamingo",
+    "name": "ClackLabs Flow Lite 84 Flamingo",
     "category": "Keyboards",
-    "price": 149,
-    "priceCents": 14900,
-    "currency": "USD",
+    "price": 6332.04,
+    "priceCents": 633204,
+    "currency": "PHP",
     "stock": 48,
-    "description": "A 75% low-profile mechanical keyboard combining a CNC aluminum frame, gasket mount, hot-swappable full-POM switches, and dye-sublimated PBT keycaps.",
+    "description": "The flamingo colorway of the ClackLabs Flow Lite 84: an 84-key low-profile keyboard with an ABS gasket-mounted body, Specter linear switches, shine-through keycaps, tri-mode wireless, and a flip-out stand.",
     "details": [
       "84-key (75%) low-profile layout",
-      "CNC-machined aluminum frame with gasket mount",
-      "Hot-swappable Kailh low-profile switches",
-      "Dye-sublimated PBT keycaps",
-      "Bluetooth 5.0 and USB-C wired connectivity"
+      "ABS keyboard body with gasket mount",
+      "Specter 40 gf linear full-POM switches",
+      "PBT + PC double-shot shine-through keycaps",
+      "Tri-mode 2.4 GHz, Bluetooth 5.4, and USB-C connectivity",
+      "Built-in volume roller and flip-out stand with 3°/6° angles",
+      "2,000mAh battery; up to 80 hours with lights off",
+      "Hot-swappable switches and white backlight"
     ],
     "specs": {
       "Layout": "84 keys (75%)",
-      "Connectivity": "Bluetooth 5.0 / USB-C wired",
-      "Switches": "Kailh full-POM low-profile, 50±10 gf linear",
-      "Keycaps": "Dye-sublimated PBT",
-      "Battery": "2,000 mAh — up to 40 hours",
-      "Dimensions": "316 × 126 × 24.5 mm"
+      "Case": "ABS",
+      "Mount": "Gasket mount",
+      "Switches": "Lofree × Kailh Specter full-POM linear, 40 gf",
+      "Keycaps": "PBT + PC double-shot shine-through",
+      "Connectivity": "2.4 GHz / Bluetooth 5.4 / USB-C wired",
+      "Controls": "Volume roller; flip-out stand with 3° and 6° positions",
+      "HotSwap": "Yes",
+      "Backlight": "White",
+      "Battery": "2,000mAh; up to 80 hours with lights off",
+      "Dimensions": "316.8 × 138 × 23.5 mm",
+      "Weight": "550 g",
+      "CompatibleSystems": "Windows, Android, macOS, iPadOS, iOS"
     },
-    "sourceUrl": null,
-    "detailsUpdatedAt": "2026-11-24T02:22:05.036Z",
+    "sourceUrl": "https://www.lofree.co/products/flow-lite84-mechanical-keyboard",
+    "detailsUpdatedAt": "2026-12-02T00:00:00.000Z",
     "image": "/images/Flow84_flamingo_PI01.webp",
     "imageFile": "Flow84_flamingo_PI01.webp",
     "featured": false,
     "sortOrder": 21,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 99,
+    "originalUsdPriceCents": 9900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow Lite 84 Flamingo 84-key keyboard",
+    "gallery": [
+      "/images/Flow84_flamingo_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-LITE-84-FLAMINGO",
+    "variantGroupId": "keyboards:clacklabs-flow-lite-84",
+    "variantColor": "Flamingo",
+    "replacedPlaceholderUsdPrice": 149,
+    "replacedPlaceholderUsdPriceCents": 14900
   },
   {
     "_id": "ClackLabs-flow-84-marble",
     "id": "ClackLabs-flow-84-marble",
     "slug": "ClackLabs-flow-84-marble",
-    "name": "ClackLabs Flow 84 Marble",
+    "name": "ClackLabs Flow Lite 84 Marble",
     "category": "Keyboards",
-    "price": 159,
-    "priceCents": 15900,
-    "currency": "USD",
+    "price": 6332.04,
+    "priceCents": 633204,
+    "currency": "PHP",
     "stock": 18,
-    "description": "A 75% low-profile mechanical keyboard combining a CNC aluminum frame, gasket mount, hot-swappable full-POM switches, and dye-sublimated PBT keycaps.",
+    "description": "The marble colorway of the ClackLabs Flow Lite 84: an 84-key low-profile keyboard with an ABS gasket-mounted body, Specter linear switches, shine-through keycaps, tri-mode wireless, and a flip-out stand.",
     "details": [
       "84-key (75%) low-profile layout",
-      "CNC-machined aluminum frame with gasket mount",
-      "Hot-swappable Kailh low-profile switches",
-      "Dye-sublimated PBT keycaps",
-      "Bluetooth 5.0 and USB-C wired connectivity"
+      "ABS keyboard body with gasket mount",
+      "Specter 40 gf linear full-POM switches",
+      "PBT + PC double-shot shine-through keycaps",
+      "Tri-mode 2.4 GHz, Bluetooth 5.4, and USB-C connectivity",
+      "Built-in volume roller and flip-out stand with 3°/6° angles",
+      "2,000mAh battery; up to 80 hours with lights off",
+      "Hot-swappable switches and white backlight"
     ],
     "specs": {
       "Layout": "84 keys (75%)",
-      "Connectivity": "Bluetooth 5.0 / USB-C wired",
-      "Switches": "Kailh full-POM low-profile, 50±10 gf linear",
-      "Keycaps": "Dye-sublimated PBT",
-      "Battery": "2,000 mAh — up to 40 hours",
-      "Dimensions": "316 × 126 × 24.5 mm"
+      "Case": "ABS",
+      "Mount": "Gasket mount",
+      "Switches": "Lofree × Kailh Specter full-POM linear, 40 gf",
+      "Keycaps": "PBT + PC double-shot shine-through",
+      "Connectivity": "2.4 GHz / Bluetooth 5.4 / USB-C wired",
+      "Controls": "Volume roller; flip-out stand with 3° and 6° positions",
+      "HotSwap": "Yes",
+      "Backlight": "White",
+      "Battery": "2,000mAh; up to 80 hours with lights off",
+      "Dimensions": "316.8 × 138 × 23.5 mm",
+      "Weight": "550 g",
+      "CompatibleSystems": "Windows, Android, macOS, iPadOS, iOS"
     },
-    "sourceUrl": null,
-    "detailsUpdatedAt": "2026-11-24T02:22:05.036Z",
+    "sourceUrl": "https://www.lofree.co/products/flow-lite84-mechanical-keyboard",
+    "detailsUpdatedAt": "2026-12-02T00:00:00.000Z",
     "image": "/images/Flow84_Marble_PI01.webp",
     "imageFile": "Flow84_Marble_PI01.webp",
     "featured": false,
     "sortOrder": 22,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 99,
+    "originalUsdPriceCents": 9900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow Lite 84 Marble 84-key keyboard",
+    "gallery": [
+      "/images/Flow84_Marble_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-LITE-84-MARBLE",
+    "variantGroupId": "keyboards:clacklabs-flow-lite-84",
+    "variantColor": "Marble",
+    "replacedPlaceholderUsdPrice": 159,
+    "replacedPlaceholderUsdPriceCents": 15900
   },
   {
     "_id": "ClackLabs-flow-lite-2-100-black",
@@ -838,9 +1092,9 @@
     "slug": "ClackLabs-flow-lite-2-100-black",
     "name": "ClackLabs Flow Lite 2 100 Black",
     "category": "Keyboards",
-    "price": 169,
-    "priceCents": 16900,
-    "currency": "USD",
+    "price": 10809.24,
+    "priceCents": 1080924,
+    "currency": "PHP",
     "stock": 25,
     "description": "A full-size 100-key version of the Flow Lite 2 with the same integrated display, 1,000 Hz response, and 3,000 mAh battery.",
     "details": [
@@ -869,7 +1123,17 @@
     "featured": false,
     "sortOrder": 23,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 169,
+    "originalUsdPriceCents": 16900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow Lite 2 100 Black",
+    "gallery": [
+      "/images/FlowLite2100_Black_PI01_da687c78-910b-4703-8966-953a3addf43d.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-LITE-2-100-BLACK",
+    "variantGroupId": "keyboards:clacklabs-flow-lite-2-100",
+    "variantColor": "Black"
   },
   {
     "_id": "ClackLabs-flow-lite-2-100-white",
@@ -877,9 +1141,9 @@
     "slug": "ClackLabs-flow-lite-2-100-white",
     "name": "ClackLabs Flow Lite 2 100 White",
     "category": "Keyboards",
-    "price": 119,
-    "priceCents": 11900,
-    "currency": "USD",
+    "price": 7611.24,
+    "priceCents": 761124,
+    "currency": "PHP",
     "stock": 32,
     "description": "A full-size 100-key version of the Flow Lite 2 with the same integrated display, 1,000 Hz response, and 3,000 mAh battery.",
     "details": [
@@ -908,7 +1172,17 @@
     "featured": false,
     "sortOrder": 24,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 119,
+    "originalUsdPriceCents": 11900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow Lite 2 100 White",
+    "gallery": [
+      "/images/FlowLite2100_White_PI01_c7280581-80a1-4953-af1f-d3e4da0e4b1f.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-LITE-2-100-WHITE",
+    "variantGroupId": "keyboards:clacklabs-flow-lite-2-100",
+    "variantColor": "White"
   },
   {
     "_id": "ClackLabs-flow-lite-2-84-black",
@@ -916,9 +1190,9 @@
     "slug": "ClackLabs-flow-lite-2-84-black",
     "name": "ClackLabs Flow Lite 2 84 Black",
     "category": "Keyboards",
-    "price": 129,
-    "priceCents": 12900,
-    "currency": "USD",
+    "price": 8250.84,
+    "priceCents": 825084,
+    "currency": "PHP",
     "stock": 39,
     "description": "A lightweight 75% wireless keyboard with an integrated status display, 1,000 Hz response, and a 3,000 mAh battery rated for up to 100 hours.",
     "details": [
@@ -946,7 +1220,17 @@
     "featured": false,
     "sortOrder": 25,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 129,
+    "originalUsdPriceCents": 12900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow Lite 2 84 Black",
+    "gallery": [
+      "/images/Flow_Lite_2_84_Black_PI01.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-LITE-2-84-BLACK",
+    "variantGroupId": "keyboards:clacklabs-flow-lite-2-84",
+    "variantColor": "Black"
   },
   {
     "_id": "ClackLabs-foundation-101",
@@ -954,9 +1238,9 @@
     "slug": "ClackLabs-foundation-101",
     "name": "ClackLabs Foundation 101",
     "category": "Keyboards",
-    "price": 139,
-    "priceCents": 13900,
-    "currency": "USD",
+    "price": 8890.44,
+    "priceCents": 889044,
+    "currency": "PHP",
     "stock": 46,
     "description": "A 75% mechanical keyboard with hot-swappable Gateron Foundation switches, 1,000 Hz polling, and three-mode connectivity.",
     "details": [
@@ -982,7 +1266,17 @@
     "featured": false,
     "sortOrder": 26,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 139,
+    "originalUsdPriceCents": 13900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Foundation 101",
+    "gallery": [
+      "/images/FoundationP101.webp"
+    ],
+    "sku": "CLACKLABS-FOUNDATION-101",
+    "variantGroupId": "keyboards:clacklabs-foundation-101",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-hyzen-silver",
@@ -990,9 +1284,9 @@
     "slug": "ClackLabs-hyzen-silver",
     "name": "ClackLabs Hyzen Silver",
     "category": "Keyboards",
-    "price": 149,
-    "priceCents": 14900,
-    "currency": "USD",
+    "price": 9530.04,
+    "priceCents": 953004,
+    "currency": "PHP",
     "stock": 16,
     "description": "A 65% mechanical-magnetic keyboard with a CNC-milled aluminum body, TMR magnetic switches, and dual 8,000 Hz wireless readiness.",
     "details": [
@@ -1018,7 +1312,17 @@
     "featured": false,
     "sortOrder": 27,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 149,
+    "originalUsdPriceCents": 14900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Hyzen Silver",
+    "gallery": [
+      "/images/Hyzen_Silver_PI01.webp"
+    ],
+    "sku": "CLACKLABS-HYZEN-SILVER",
+    "variantGroupId": "keyboards:clacklabs-hyzen",
+    "variantColor": "Silver"
   },
   {
     "_id": "ClackLabs-hyzen-space-gray",
@@ -1026,9 +1330,9 @@
     "slug": "ClackLabs-hyzen-space-gray",
     "name": "ClackLabs Hyzen Space Gray",
     "category": "Keyboards",
-    "price": 159,
-    "priceCents": 15900,
-    "currency": "USD",
+    "price": 10169.64,
+    "priceCents": 1016964,
+    "currency": "PHP",
     "stock": 23,
     "description": "A 65% mechanical-magnetic keyboard with a CNC-milled aluminum body, TMR magnetic switches, and dual 8,000 Hz wireless readiness.",
     "details": [
@@ -1054,7 +1358,17 @@
     "featured": false,
     "sortOrder": 28,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 159,
+    "originalUsdPriceCents": 15900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Hyzen Space Gray",
+    "gallery": [
+      "/images/Hyzen_SpaceGray_PI01.webp"
+    ],
+    "sku": "CLACKLABS-HYZEN-SPACE-GRAY",
+    "variantGroupId": "keyboards:clacklabs-hyzen",
+    "variantColor": "Space Gray"
   },
   {
     "_id": "ClackLabs-lipstick-keyboard",
@@ -1062,9 +1376,9 @@
     "slug": "ClackLabs-lipstick-keyboard",
     "name": "ClackLabs Lipstick Keyboard",
     "category": "Keyboards",
-    "price": 169,
-    "priceCents": 16900,
-    "currency": "USD",
+    "price": 10809.24,
+    "priceCents": 1080924,
+    "currency": "PHP",
     "stock": 30,
     "description": "A 75% gasket-mounted mechanical keyboard with lipstick-inspired dual-color PBT keycaps and tri-mode connectivity.",
     "details": [
@@ -1089,7 +1403,17 @@
     "featured": false,
     "sortOrder": 29,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 169,
+    "originalUsdPriceCents": 16900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Lipstick Keyboard",
+    "gallery": [
+      "/images/LipstickKeyboard_PI01.webp"
+    ],
+    "sku": "CLACKLABS-LIPSTICK-KEYBOARD",
+    "variantGroupId": "keyboards:clacklabs-lipstick-keyboard",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-moru",
@@ -1097,25 +1421,50 @@
     "slug": "ClackLabs-moru",
     "name": "ClackLabs Moru",
     "category": "Keyboards",
-    "price": 119,
-    "priceCents": 11900,
-    "currency": "USD",
+    "price": 15286.44,
+    "priceCents": 1528644,
+    "currency": "PHP",
     "stock": 37,
-    "description": "A compact ClackLabs mechanical keyboard with a dark, understated finish and a minimalist desktop-friendly profile.",
+    "description": "A 68-key keyboard with reeded-glass textured DIY keycaps, warm yellow backlighting, and Kailh linear switches. It supports Bluetooth 5.1 and wired USB-C connections.",
     "details": [
-      "Moru-inspired dark finish",
-      "Mechanical key switches",
-      "Desktop-friendly compact design"
+      "68-key (65%) layout",
+      "Kailh Jellyfish MX linear switches",
+      "Warm yellow backlight with 7 modes",
+      "Bluetooth 5.1 and USB-C wired",
+      "2000mAh battery; up to 60 hours",
+      "Hot-swappable switches"
     ],
-    "specs": {},
-    "sourceUrl": null,
-    "detailsUpdatedAt": "2026-11-24T02:22:05.036Z",
+    "specs": {
+      "layout": "68-key (65%)",
+      "switch": "Kailh Jellyfish MX linear, 50 gf ± 10 gf",
+      "travel": "3.6 ± 0.3 mm",
+      "connectivity": "Bluetooth 5.1 and USB-C wired",
+      "battery": "2000mAh; up to 60 hours",
+      "hotSwap": "Yes",
+      "dimensions": "320 × 117 × 40 mm",
+      "weight": "812 g",
+      "frame": "PC",
+      "keycaps": "PC"
+    },
+    "sourceUrl": "https://www.lofree.co/products/lofree-1-moru-transparent-mechanical-keyboard",
+    "detailsUpdatedAt": "2026-12-02T00:00:00.000Z",
     "image": "/images/1_MoruPI01.webp",
     "imageFile": "1_MoruPI01.webp",
     "featured": false,
     "sortOrder": 30,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 239,
+    "replacedPlaceholderUsdPrice": 119,
+    "originalUsdPriceCents": 23900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Moru",
+    "gallery": [
+      "/images/1_MoruPI01.webp"
+    ],
+    "sku": "CLACKLABS-MORU",
+    "variantGroupId": "keyboards:clacklabs-moru",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-street-artist-68",
@@ -1123,9 +1472,9 @@
     "slug": "ClackLabs-street-artist-68",
     "name": "ClackLabs Street Artist 68",
     "category": "Keyboards",
-    "price": 129,
-    "priceCents": 12900,
-    "currency": "USD",
+    "price": 8250.84,
+    "priceCents": 825084,
+    "currency": "PHP",
     "stock": 44,
     "description": "A Street Artist-themed edition of the 68-key ClackLabs Touch mechanical keyboard, combining an 11.5° ergonomic curve with tri-mode connectivity and dye-sublimated PBT keycaps.",
     "details": [
@@ -1151,7 +1500,17 @@
     "featured": false,
     "sortOrder": 31,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 129,
+    "originalUsdPriceCents": 12900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Street Artist 68",
+    "gallery": [
+      "/images/StreetArtisc68PI01.webp"
+    ],
+    "sku": "CLACKLABS-STREET-ARTIST-68",
+    "variantGroupId": "keyboards:clacklabs-street-artist-68",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-sugar-color-70s-keyboard",
@@ -1159,9 +1518,9 @@
     "slug": "ClackLabs-sugar-color-70s-keyboard",
     "name": "ClackLabs Sugar Color 70s Keyboard",
     "category": "Keyboards",
-    "price": 139,
-    "priceCents": 13900,
-    "currency": "USD",
+    "price": 8890.44,
+    "priceCents": 889044,
+    "currency": "PHP",
     "stock": 14,
     "description": "A Sugar Color edition of the retro 1970s mechanical keyboard, pairing a 75% layout and 1,000 Hz polling with a candy-toned colorway.",
     "details": [
@@ -1186,7 +1545,17 @@
     "featured": false,
     "sortOrder": 32,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 139,
+    "originalUsdPriceCents": 13900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Sugar Color 70s Keyboard",
+    "gallery": [
+      "/images/SugarColor70sKeyboard_PI01.webp"
+    ],
+    "sku": "CLACKLABS-SUGAR-COLOR-70S-KEYBOARD",
+    "variantGroupId": "keyboards:clacklabs-sugar-color-70s-keyboard",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-transparent",
@@ -1194,25 +1563,50 @@
     "slug": "ClackLabs-transparent",
     "name": "ClackLabs Transparent",
     "category": "Keyboards",
-    "price": 149,
-    "priceCents": 14900,
-    "currency": "USD",
+    "price": 14007.24,
+    "priceCents": 1400724,
+    "currency": "PHP",
     "stock": 21,
-    "description": "A ClackLabs mechanical keyboard with a translucent case and keycap treatment that exposes its internal structure.",
+    "description": "A 68-key transparent keyboard with PC keycaps, a mirror-like base, white backlighting, and Kailh Jellyfish MX linear switches. It connects over Bluetooth 5.1 or wired USB-C.",
     "details": [
-      "Translucent case and keycaps",
-      "Mechanical key switches",
-      "Desktop-friendly compact design"
+      "68-key (65%) layout",
+      "Kailh Jellyfish MX linear switches",
+      "White backlight with 7 effects",
+      "Bluetooth 5.1 and USB-C wired",
+      "2000mAh battery; up to 60 hours",
+      "Hot-swappable switches: no"
     ],
-    "specs": {},
-    "sourceUrl": null,
-    "detailsUpdatedAt": "2026-11-24T02:22:05.036Z",
+    "specs": {
+      "layout": "68-key (65%)",
+      "switch": "Kailh Jellyfish MX linear, 50 gf ± 10 gf",
+      "travel": "3.6 ± 0.3 mm",
+      "connectivity": "Bluetooth 5.1 and USB-C wired",
+      "battery": "2000mAh; up to 60 hours",
+      "hotSwap": "No",
+      "dimensions": "306 × 144 × 30.6 mm",
+      "weight": "812 g",
+      "frame": "PC",
+      "keycaps": "PC"
+    },
+    "sourceUrl": "https://www.lofree.co/products/lofree-1-transparent-mechanical-keyboard",
+    "detailsUpdatedAt": "2026-12-02T00:00:00.000Z",
     "image": "/images/1_TransparentPI01.webp",
     "imageFile": "1_TransparentPI01.webp",
     "featured": false,
     "sortOrder": 33,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 219,
+    "replacedPlaceholderUsdPrice": 149,
+    "originalUsdPriceCents": 21900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Transparent",
+    "gallery": [
+      "/images/1_TransparentPI01.webp"
+    ],
+    "sku": "CLACKLABS-TRANSPARENT",
+    "variantGroupId": "keyboards:clacklabs-transparent",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-wonderfree-keyboard",
@@ -1220,9 +1614,9 @@
     "slug": "ClackLabs-wonderfree-keyboard",
     "name": "ClackLabs Wonderfree Keyboard",
     "category": "Keyboards",
-    "price": 159,
-    "priceCents": 15900,
-    "currency": "USD",
+    "price": 10169.64,
+    "priceCents": 1016964,
+    "currency": "PHP",
     "stock": 28,
     "description": "A portable 75% mechanical keyboard with a suitcase-style magnetic cover, built-in tablet stand, Cherry MX Brown switches, and a 4,000 mAh battery.",
     "details": [
@@ -1246,7 +1640,17 @@
     "featured": false,
     "sortOrder": 34,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 159,
+    "originalUsdPriceCents": 15900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Wonderfree Keyboard",
+    "gallery": [
+      "/images/Wonderfree_Keyboard_PI01_452224b4-b20d-413d-8268-0445fdca820f.webp"
+    ],
+    "sku": "CLACKLABS-WONDERFREE-KEYBOARD",
+    "variantGroupId": "keyboards:clacklabs-wonderfree-keyboard",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-1-68-keycap-set",
@@ -1254,9 +1658,9 @@
     "slug": "ClackLabs-1-68-keycap-set",
     "name": "ClackLabs 1 68 Keycap Set",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 35,
     "description": "A 1 theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1282,7 +1686,17 @@
     "featured": false,
     "sortOrder": 35,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs 1 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/1-68_e6746d50-0d4c-4663-871f-8265f0c6e8ba.webp"
+    ],
+    "sku": "CLACKLABS-1-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-1-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-1-keycap-set-1",
@@ -1290,9 +1704,9 @@
     "slug": "ClackLabs-1-keycap-set-1",
     "name": "ClackLabs 1 Keycap Set 1",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 42,
     "description": "A 1 theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1318,7 +1732,17 @@
     "featured": false,
     "sortOrder": 36,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs 1 Keycap Set 1",
+    "gallery": [
+      "/images/Keycaps/1_6b21773c-5620-4ccf-bef3-a473d3e8c4db.webp"
+    ],
+    "sku": "CLACKLABS-1-KEYCAP-SET-1",
+    "variantGroupId": "keycaps:clacklabs-1-keycap-set-1",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-1-keycap-set-2",
@@ -1326,9 +1750,9 @@
     "slug": "ClackLabs-1-keycap-set-2",
     "name": "ClackLabs 1 Keycap Set 2",
     "category": "Keycaps",
-    "price": 49,
-    "priceCents": 4900,
-    "currency": "USD",
+    "price": 3134.04,
+    "priceCents": 313404,
+    "currency": "PHP",
     "stock": 12,
     "description": "A 1 theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1354,7 +1778,17 @@
     "featured": false,
     "sortOrder": 37,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 49,
+    "originalUsdPriceCents": 4900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs 1 Keycap Set 2",
+    "gallery": [
+      "/images/Keycaps/1_85637c14-e50a-4188-bb5f-bc86babdc845.webp"
+    ],
+    "sku": "CLACKLABS-1-KEYCAP-SET-2",
+    "variantGroupId": "keycaps:clacklabs-1-keycap-set-2",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-1-keycap-set-3",
@@ -1362,9 +1796,9 @@
     "slug": "ClackLabs-1-keycap-set-3",
     "name": "ClackLabs 1 Keycap Set 3",
     "category": "Keycaps",
-    "price": 59,
-    "priceCents": 5900,
-    "currency": "USD",
+    "price": 3773.64,
+    "priceCents": 377364,
+    "currency": "PHP",
     "stock": 19,
     "description": "A 1 theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1390,7 +1824,17 @@
     "featured": false,
     "sortOrder": 38,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 59,
+    "originalUsdPriceCents": 5900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs 1 Keycap Set 3",
+    "gallery": [
+      "/images/Keycaps/1_869c316f-efa0-4c47-ac31-ec851813cb5a.webp"
+    ],
+    "sku": "CLACKLABS-1-KEYCAP-SET-3",
+    "variantGroupId": "keycaps:clacklabs-1-keycap-set-3",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-1-68-keycap-set-1",
@@ -1398,9 +1842,9 @@
     "slug": "ClackLabs-1-68-keycap-set-1",
     "name": "ClackLabs 1-68 Keycap Set 1",
     "category": "Keycaps",
-    "price": 69,
-    "priceCents": 6900,
-    "currency": "USD",
+    "price": 4413.24,
+    "priceCents": 441324,
+    "currency": "PHP",
     "stock": 26,
     "description": "A 1-68 theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1426,7 +1870,17 @@
     "featured": false,
     "sortOrder": 39,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 69,
+    "originalUsdPriceCents": 6900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs 1-68 Keycap Set 1",
+    "gallery": [
+      "/images/Keycaps/1-68_3d30bdb2-8dda-416a-bd51-a15bbcb3f546.webp"
+    ],
+    "sku": "CLACKLABS-1-68-KEYCAP-SET-1",
+    "variantGroupId": "keycaps:clacklabs-1-68-keycap-set-1",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-adorkable-ya-ya-68-keycap-set",
@@ -1434,9 +1888,9 @@
     "slug": "ClackLabs-adorkable-ya-ya-68-keycap-set",
     "name": "ClackLabs Adorkable Ya Ya 68 Keycap Set",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 33,
     "description": "An Adorkable Ya Ya theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1462,7 +1916,17 @@
     "featured": false,
     "sortOrder": 40,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Adorkable Ya Ya 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/AdorkableYaYa68PI01.webp"
+    ],
+    "sku": "CLACKLABS-ADORKABLE-YA-YA-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-adorkable-ya-ya-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-alice-wonderland-68-keycap-set",
@@ -1470,9 +1934,9 @@
     "slug": "ClackLabs-alice-wonderland-68-keycap-set",
     "name": "ClackLabs Alice Wonderland 68 Keycap Set",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 40,
     "description": "An Alice Wonderland theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1498,7 +1962,17 @@
     "featured": false,
     "sortOrder": 41,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Alice Wonderland 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/AliceWonderland68PI01.webp"
+    ],
+    "sku": "CLACKLABS-ALICE-WONDERLAND-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-alice-wonderland-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-blossom-love-68-keycap-set",
@@ -1506,9 +1980,9 @@
     "slug": "ClackLabs-blossom-love-68-keycap-set",
     "name": "ClackLabs Blossom Love 68 Keycap Set",
     "category": "Keycaps",
-    "price": 49,
-    "priceCents": 4900,
-    "currency": "USD",
+    "price": 3134.04,
+    "priceCents": 313404,
+    "currency": "PHP",
     "stock": 47,
     "description": "A Blossom Love theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1534,7 +2008,17 @@
     "featured": false,
     "sortOrder": 42,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 49,
+    "originalUsdPriceCents": 4900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Blossom Love 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/BlossomLove68PI01.webp"
+    ],
+    "sku": "CLACKLABS-BLOSSOM-LOVE-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-blossom-love-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-bunny-lulu-68-keycap-set",
@@ -1542,9 +2026,9 @@
     "slug": "ClackLabs-bunny-lulu-68-keycap-set",
     "name": "ClackLabs Bunny Lulu 68 Keycap Set",
     "category": "Keycaps",
-    "price": 59,
-    "priceCents": 5900,
-    "currency": "USD",
+    "price": 3773.64,
+    "priceCents": 377364,
+    "currency": "PHP",
     "stock": 17,
     "description": "A Bunny Lulu theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1570,7 +2054,17 @@
     "featured": false,
     "sortOrder": 43,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 59,
+    "originalUsdPriceCents": 5900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Bunny Lulu 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/BunnyLulu68PI01.webp"
+    ],
+    "sku": "CLACKLABS-BUNNY-LULU-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-bunny-lulu-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-cat-and-dog-are-friends-68-keycap-set",
@@ -1578,9 +2072,9 @@
     "slug": "ClackLabs-cat-and-dog-are-friends-68-keycap-set",
     "name": "ClackLabs Cat and Dog Are Friends 68 Keycap Set",
     "category": "Keycaps",
-    "price": 69,
-    "priceCents": 6900,
-    "currency": "USD",
+    "price": 4413.24,
+    "priceCents": 441324,
+    "currency": "PHP",
     "stock": 24,
     "description": "A Cat and Dog Are Friends theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1606,7 +2100,17 @@
     "featured": false,
     "sortOrder": 44,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 69,
+    "originalUsdPriceCents": 6900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Cat and Dog Are Friends 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/CatandDogareFriends68PI01.webp"
+    ],
+    "sku": "CLACKLABS-CAT-AND-DOG-ARE-FRIENDS-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-cat-and-dog-are-friends-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-cat-planet-adventure-68-keycap-set",
@@ -1614,9 +2118,9 @@
     "slug": "ClackLabs-cat-planet-adventure-68-keycap-set",
     "name": "ClackLabs Cat Planet Adventure 68 Keycap Set",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 31,
     "description": "A Cat Planet Adventure theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1642,7 +2146,17 @@
     "featured": false,
     "sortOrder": 45,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Cat Planet Adventure 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/CatPlanetAdventure68PI01.webp"
+    ],
+    "sku": "CLACKLABS-CAT-PLANET-ADVENTURE-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-cat-planet-adventure-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-cats-paradise-68-keycap-set",
@@ -1650,9 +2164,9 @@
     "slug": "ClackLabs-cats-paradise-68-keycap-set",
     "name": "ClackLabs Cats Paradise 68 Keycap Set",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 38,
     "description": "A Cats Paradise theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1678,7 +2192,17 @@
     "featured": false,
     "sortOrder": 46,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Cats Paradise 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Cats_Paradise68PI01.webp"
+    ],
+    "sku": "CLACKLABS-CATS-PARADISE-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-cats-paradise-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-chess-poker-68-keycap-set",
@@ -1686,9 +2210,9 @@
     "slug": "ClackLabs-chess-poker-68-keycap-set",
     "name": "ClackLabs Chess Poker 68 Keycap Set",
     "category": "Keycaps",
-    "price": 49,
-    "priceCents": 4900,
-    "currency": "USD",
+    "price": 3134.04,
+    "priceCents": 313404,
+    "currency": "PHP",
     "stock": 45,
     "description": "A Chess Poker theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1714,7 +2238,17 @@
     "featured": false,
     "sortOrder": 47,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 49,
+    "originalUsdPriceCents": 4900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Chess Poker 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Chess_Poker68PI01.webp"
+    ],
+    "sku": "CLACKLABS-CHESS-POKER-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-chess-poker-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-chinese-zen-68-keycap-set",
@@ -1722,9 +2256,9 @@
     "slug": "ClackLabs-chinese-zen-68-keycap-set",
     "name": "ClackLabs Chinese Zen 68 Keycap Set",
     "category": "Keycaps",
-    "price": 59,
-    "priceCents": 5900,
-    "currency": "USD",
+    "price": 3773.64,
+    "priceCents": 377364,
+    "currency": "PHP",
     "stock": 15,
     "description": "A Chinese Zen theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1750,7 +2284,17 @@
     "featured": false,
     "sortOrder": 48,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 59,
+    "originalUsdPriceCents": 5900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Chinese Zen 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/ChineseZen68PI01.webp"
+    ],
+    "sku": "CLACKLABS-CHINESE-ZEN-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-chinese-zen-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-circus-68-keycap-set",
@@ -1758,9 +2302,9 @@
     "slug": "ClackLabs-circus-68-keycap-set",
     "name": "ClackLabs Circus 68 Keycap Set",
     "category": "Keycaps",
-    "price": 69,
-    "priceCents": 6900,
-    "currency": "USD",
+    "price": 4413.24,
+    "priceCents": 441324,
+    "currency": "PHP",
     "stock": 22,
     "description": "A Circus theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1786,7 +2330,17 @@
     "featured": false,
     "sortOrder": 49,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 69,
+    "originalUsdPriceCents": 6900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Circus 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Circus68PI01.webp"
+    ],
+    "sku": "CLACKLABS-CIRCUS-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-circus-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-coffee-sonme-68-keycap-set",
@@ -1794,9 +2348,9 @@
     "slug": "ClackLabs-coffee-sonme-68-keycap-set",
     "name": "ClackLabs Coffee Sonme 68 Keycap Set",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 29,
     "description": "A Coffee Sonme theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1822,7 +2376,17 @@
     "featured": false,
     "sortOrder": 50,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Coffee Sonme 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Coffee_sonme68PI01.webp"
+    ],
+    "sku": "CLACKLABS-COFFEE-SONME-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-coffee-sonme-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-crazy-banana-68-keycap-set",
@@ -1830,9 +2394,9 @@
     "slug": "ClackLabs-crazy-banana-68-keycap-set",
     "name": "ClackLabs Crazy Banana 68 Keycap Set",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 36,
     "description": "A Crazy Banana theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1858,7 +2422,17 @@
     "featured": false,
     "sortOrder": 51,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Crazy Banana 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/CrazyBannna68PI01.webp"
+    ],
+    "sku": "CLACKLABS-CRAZY-BANANA-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-crazy-banana-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-dear-kitty-flow-84-keycap-set",
@@ -1866,9 +2440,9 @@
     "slug": "ClackLabs-dear-kitty-flow-84-keycap-set",
     "name": "ClackLabs Dear Kitty Flow 84 Keycap Set",
     "category": "Keycaps",
-    "price": 49,
-    "priceCents": 4900,
-    "currency": "USD",
+    "price": 3134.04,
+    "priceCents": 313404,
+    "currency": "PHP",
     "stock": 43,
     "description": "A Dear Kitty Flow theme keycap set for ClackLabs Flow and Flow Lite keyboards, made from dye-sublimated PBT in the 6.3 mm Flow profile.",
     "details": [
@@ -1892,7 +2466,17 @@
     "featured": false,
     "sortOrder": 52,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 49,
+    "originalUsdPriceCents": 4900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Dear Kitty Flow 84 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/DearKittyFlow84PI01.webp"
+    ],
+    "sku": "CLACKLABS-DEAR-KITTY-FLOW-84-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-dear-kitty-flow-84-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-fantasy-amusement-park-68-keycap-set",
@@ -1900,9 +2484,9 @@
     "slug": "ClackLabs-fantasy-amusement-park-68-keycap-set",
     "name": "ClackLabs Fantasy Amusement Park 68 Keycap Set",
     "category": "Keycaps",
-    "price": 59,
-    "priceCents": 5900,
-    "currency": "USD",
+    "price": 3773.64,
+    "priceCents": 377364,
+    "currency": "PHP",
     "stock": 13,
     "description": "A Fantasy Amusement Park theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1928,7 +2512,17 @@
     "featured": false,
     "sortOrder": 53,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 59,
+    "originalUsdPriceCents": 5900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Fantasy Amusement Park 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/FantasyAmusementPark68PI01.webp"
+    ],
+    "sku": "CLACKLABS-FANTASY-AMUSEMENT-PARK-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-fantasy-amusement-park-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-fish-bone-script-68-keycap-set",
@@ -1936,9 +2530,9 @@
     "slug": "ClackLabs-fish-bone-script-68-keycap-set",
     "name": "ClackLabs Fish Bone Script 68 Keycap Set",
     "category": "Keycaps",
-    "price": 69,
-    "priceCents": 6900,
-    "currency": "USD",
+    "price": 4413.24,
+    "priceCents": 441324,
+    "currency": "PHP",
     "stock": 20,
     "description": "A Fish Bone Script theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -1964,7 +2558,17 @@
     "featured": false,
     "sortOrder": 54,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 69,
+    "originalUsdPriceCents": 6900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Fish Bone Script 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/FishBoneScript68PI01.webp"
+    ],
+    "sku": "CLACKLABS-FISH-BONE-SCRIPT-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-fish-bone-script-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-flow-keycaps",
@@ -1972,9 +2576,9 @@
     "slug": "ClackLabs-flow-keycaps",
     "name": "ClackLabs Flow Keycaps",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 27,
     "description": "A Flow theme keycap set for ClackLabs Flow and Flow Lite keyboards, made from dye-sublimated PBT in the 6.3 mm Flow profile.",
     "details": [
@@ -1998,7 +2602,17 @@
     "featured": false,
     "sortOrder": 55,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Flow Keycaps",
+    "gallery": [
+      "/images/Keycaps/flow_keycaps.webp"
+    ],
+    "sku": "CLACKLABS-FLOW-KEYCAPS",
+    "variantGroupId": "keycaps:clacklabs-flow-keycaps",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-greedy-cat-68-keycap-set",
@@ -2006,9 +2620,9 @@
     "slug": "ClackLabs-greedy-cat-68-keycap-set",
     "name": "ClackLabs Greedy Cat 68 Keycap Set",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 34,
     "description": "A Greedy Cat theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2034,7 +2648,17 @@
     "featured": false,
     "sortOrder": 56,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Greedy Cat 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/GreedyCat68PI01.webp"
+    ],
+    "sku": "CLACKLABS-GREEDY-CAT-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-greedy-cat-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-hot-boy-finer-68-keycap-set",
@@ -2042,9 +2666,9 @@
     "slug": "ClackLabs-hot-boy-finer-68-keycap-set",
     "name": "ClackLabs Hot Boy Finer 68 Keycap Set",
     "category": "Keycaps",
-    "price": 49,
-    "priceCents": 4900,
-    "currency": "USD",
+    "price": 3134.04,
+    "priceCents": 313404,
+    "currency": "PHP",
     "stock": 41,
     "description": "A Hot Boy Finer theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2070,7 +2694,17 @@
     "featured": false,
     "sortOrder": 57,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 49,
+    "originalUsdPriceCents": 4900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Hot Boy Finer 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/HotBoyFiner68PI01.webp"
+    ],
+    "sku": "CLACKLABS-HOT-BOY-FINER-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-hot-boy-finer-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-love-legend-68-keycap-set",
@@ -2078,9 +2712,9 @@
     "slug": "ClackLabs-love-legend-68-keycap-set",
     "name": "ClackLabs Love Legend 68 Keycap Set",
     "category": "Keycaps",
-    "price": 59,
-    "priceCents": 5900,
-    "currency": "USD",
+    "price": 3773.64,
+    "priceCents": 377364,
+    "currency": "PHP",
     "stock": 48,
     "description": "A Love Legend theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2106,7 +2740,17 @@
     "featured": false,
     "sortOrder": 58,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 59,
+    "originalUsdPriceCents": 5900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Love Legend 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/LoveLegend68PI01.webp"
+    ],
+    "sku": "CLACKLABS-LOVE-LEGEND-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-love-legend-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-lucky-banana-68-keycap-set",
@@ -2114,9 +2758,9 @@
     "slug": "ClackLabs-lucky-banana-68-keycap-set",
     "name": "ClackLabs Lucky Banana 68 Keycap Set",
     "category": "Keycaps",
-    "price": 69,
-    "priceCents": 6900,
-    "currency": "USD",
+    "price": 4413.24,
+    "priceCents": 441324,
+    "currency": "PHP",
     "stock": 18,
     "description": "A Lucky Banana theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2142,7 +2786,17 @@
     "featured": false,
     "sortOrder": 59,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 69,
+    "originalUsdPriceCents": 6900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Lucky Banana 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/LuckyBanana68PI01.webp"
+    ],
+    "sku": "CLACKLABS-LUCKY-BANANA-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-lucky-banana-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-mahjong-68-keycap-set",
@@ -2150,9 +2804,9 @@
     "slug": "ClackLabs-mahjong-68-keycap-set",
     "name": "ClackLabs Mahjong 68 Keycap Set",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 25,
     "description": "A Mahjong theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2178,7 +2832,17 @@
     "featured": false,
     "sortOrder": 60,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Mahjong 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Mahjong68PI01.webp"
+    ],
+    "sku": "CLACKLABS-MAHJONG-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-mahjong-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-matrix-84-keycap-set",
@@ -2186,9 +2850,9 @@
     "slug": "ClackLabs-matrix-84-keycap-set",
     "name": "ClackLabs Matrix 84 Keycap Set",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 32,
     "description": "A Matrix theme keycap set for ClackLabs Flow and Flow Lite keyboards, made from dye-sublimated PBT in the 6.3 mm Flow profile.",
     "details": [
@@ -2212,7 +2876,17 @@
     "featured": false,
     "sortOrder": 61,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Matrix 84 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Matrix84PI01_069562a4-d828-4aca-901e-fd2af7f954d6.webp"
+    ],
+    "sku": "CLACKLABS-MATRIX-84-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-matrix-84-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-mysterious-maya-68-keycap-set",
@@ -2220,9 +2894,9 @@
     "slug": "ClackLabs-mysterious-maya-68-keycap-set",
     "name": "ClackLabs Mysterious Maya 68 Keycap Set",
     "category": "Keycaps",
-    "price": 49,
-    "priceCents": 4900,
-    "currency": "USD",
+    "price": 3134.04,
+    "priceCents": 313404,
+    "currency": "PHP",
     "stock": 39,
     "description": "A Mysterious Maya theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2248,7 +2922,17 @@
     "featured": false,
     "sortOrder": 62,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 49,
+    "originalUsdPriceCents": 4900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Mysterious Maya 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/MysteriousMaya68PI01.webp"
+    ],
+    "sku": "CLACKLABS-MYSTERIOUS-MAYA-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-mysterious-maya-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-panda-100-keycap-set",
@@ -2256,9 +2940,9 @@
     "slug": "ClackLabs-panda-100-keycap-set",
     "name": "ClackLabs Panda 100 Keycap Set",
     "category": "Keycaps",
-    "price": 59,
-    "priceCents": 5900,
-    "currency": "USD",
+    "price": 3773.64,
+    "priceCents": 377364,
+    "currency": "PHP",
     "stock": 46,
     "description": "A Panda theme keycap set for ClackLabs Flow and Flow Lite keyboards, made from dye-sublimated PBT in the 6.3 mm Flow profile.",
     "details": [
@@ -2282,7 +2966,17 @@
     "featured": false,
     "sortOrder": 63,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 59,
+    "originalUsdPriceCents": 5900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Panda 100 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Panda100PI01.webp"
+    ],
+    "sku": "CLACKLABS-PANDA-100-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-panda-100-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-pharaoh-68-keycap-set",
@@ -2290,9 +2984,9 @@
     "slug": "ClackLabs-pharaoh-68-keycap-set",
     "name": "ClackLabs Pharaoh 68 Keycap Set",
     "category": "Keycaps",
-    "price": 69,
-    "priceCents": 6900,
-    "currency": "USD",
+    "price": 4413.24,
+    "priceCents": 441324,
+    "currency": "PHP",
     "stock": 16,
     "description": "A Pharaoh theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2318,7 +3012,17 @@
     "featured": false,
     "sortOrder": 64,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 69,
+    "originalUsdPriceCents": 6900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Pharaoh 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Pharaoh68PI01.webp"
+    ],
+    "sku": "CLACKLABS-PHARAOH-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-pharaoh-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-picasso-s-gallery-68-keycap-set",
@@ -2326,9 +3030,9 @@
     "slug": "ClackLabs-picasso-s-gallery-68-keycap-set",
     "name": "ClackLabs Picasso's Gallery 68 Keycap Set",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 23,
     "description": "A Picasso's Gallery theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2354,7 +3058,17 @@
     "featured": false,
     "sortOrder": 65,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Picasso's Gallery 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Picasso_sGallery68PI01.webp"
+    ],
+    "sku": "CLACKLABS-PICASSO-S-GALLERY-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-picasso-s-gallery-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-piggy-is-loving-you-68-keycap-set",
@@ -2362,9 +3076,9 @@
     "slug": "ClackLabs-piggy-is-loving-you-68-keycap-set",
     "name": "ClackLabs Piggy Is Loving You 68 Keycap Set",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 30,
     "description": "A Piggy Is Loving You theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2390,7 +3104,17 @@
     "featured": false,
     "sortOrder": 66,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Piggy Is Loving You 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/PiggyisLovingYou68PI01.webp"
+    ],
+    "sku": "CLACKLABS-PIGGY-IS-LOVING-YOU-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-piggy-is-loving-you-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-rabbit-chef-s-feast-68-keycap-set",
@@ -2398,9 +3122,9 @@
     "slug": "ClackLabs-rabbit-chef-s-feast-68-keycap-set",
     "name": "ClackLabs Rabbit Chef's Feast 68 Keycap Set",
     "category": "Keycaps",
-    "price": 49,
-    "priceCents": 4900,
-    "currency": "USD",
+    "price": 3134.04,
+    "priceCents": 313404,
+    "currency": "PHP",
     "stock": 37,
     "description": "A Rabbit Chef's Feast theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2426,7 +3150,17 @@
     "featured": false,
     "sortOrder": 67,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 49,
+    "originalUsdPriceCents": 4900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Rabbit Chef's Feast 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/RabbitChef_sFeast68PI01.webp"
+    ],
+    "sku": "CLACKLABS-RABBIT-CHEF-S-FEAST-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-rabbit-chef-s-feast-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-retro-84-keycap-set",
@@ -2434,9 +3168,9 @@
     "slug": "ClackLabs-retro-84-keycap-set",
     "name": "ClackLabs Retro 84 Keycap Set",
     "category": "Keycaps",
-    "price": 59,
-    "priceCents": 5900,
-    "currency": "USD",
+    "price": 3773.64,
+    "priceCents": 377364,
+    "currency": "PHP",
     "stock": 44,
     "description": "A Retro theme keycap set for ClackLabs Flow and Flow Lite keyboards, made from dye-sublimated PBT in the 6.3 mm Flow profile.",
     "details": [
@@ -2460,7 +3194,17 @@
     "featured": false,
     "sortOrder": 68,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 59,
+    "originalUsdPriceCents": 5900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Retro 84 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Retro84PI01_1db75974-f7c5-42af-9135-b9229088353e.webp"
+    ],
+    "sku": "CLACKLABS-RETRO-84-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-retro-84-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-robot-dreamer-68-keycap-set",
@@ -2468,9 +3212,9 @@
     "slug": "ClackLabs-robot-dreamer-68-keycap-set",
     "name": "ClackLabs Robot Dreamer 68 Keycap Set",
     "category": "Keycaps",
-    "price": 69,
-    "priceCents": 6900,
-    "currency": "USD",
+    "price": 4413.24,
+    "priceCents": 441324,
+    "currency": "PHP",
     "stock": 14,
     "description": "A Robot Dreamer theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2496,7 +3240,17 @@
     "featured": false,
     "sortOrder": 69,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 69,
+    "originalUsdPriceCents": 6900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Robot Dreamer 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/RobotDreamer68PI01.webp"
+    ],
+    "sku": "CLACKLABS-ROBOT-DREAMER-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-robot-dreamer-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-shiba-inu-68-keycap-set",
@@ -2504,9 +3258,9 @@
     "slug": "ClackLabs-shiba-inu-68-keycap-set",
     "name": "ClackLabs Shiba Inu 68 Keycap Set",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 21,
     "description": "A Shiba Inu theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2532,7 +3286,17 @@
     "featured": false,
     "sortOrder": 70,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Shiba Inu 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/ShibaInu68PI01.webp"
+    ],
+    "sku": "CLACKLABS-SHIBA-INU-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-shiba-inu-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-soft-68-keycap-set",
@@ -2540,9 +3304,9 @@
     "slug": "ClackLabs-soft-68-keycap-set",
     "name": "ClackLabs Soft 68 Keycap Set",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 28,
     "description": "A Soft theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2568,7 +3332,17 @@
     "featured": false,
     "sortOrder": 71,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Soft 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Soft68PI01.webp"
+    ],
+    "sku": "CLACKLABS-SOFT-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-soft-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-splendid-dunhuang-68-keycap-set",
@@ -2576,9 +3350,9 @@
     "slug": "ClackLabs-splendid-dunhuang-68-keycap-set",
     "name": "ClackLabs Splendid Dunhuang 68 Keycap Set",
     "category": "Keycaps",
-    "price": 49,
-    "priceCents": 4900,
-    "currency": "USD",
+    "price": 3134.04,
+    "priceCents": 313404,
+    "currency": "PHP",
     "stock": 35,
     "description": "A Splendid Dunhuang theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2604,7 +3378,17 @@
     "featured": false,
     "sortOrder": 72,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 49,
+    "originalUsdPriceCents": 4900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Splendid Dunhuang 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/SplendidDunhuang68PI01.webp"
+    ],
+    "sku": "CLACKLABS-SPLENDID-DUNHUANG-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-splendid-dunhuang-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-star-lady-68-keycap-set",
@@ -2612,9 +3396,9 @@
     "slug": "ClackLabs-star-lady-68-keycap-set",
     "name": "ClackLabs Star Lady 68 Keycap Set",
     "category": "Keycaps",
-    "price": 59,
-    "priceCents": 5900,
-    "currency": "USD",
+    "price": 3773.64,
+    "priceCents": 377364,
+    "currency": "PHP",
     "stock": 42,
     "description": "A Star Lady theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2640,7 +3424,17 @@
     "featured": false,
     "sortOrder": 73,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 59,
+    "originalUsdPriceCents": 5900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Star Lady 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/StarLady68PI01.webp"
+    ],
+    "sku": "CLACKLABS-STAR-LADY-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-star-lady-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-sweet-dessert-68-keycap-set",
@@ -2648,9 +3442,9 @@
     "slug": "ClackLabs-sweet-dessert-68-keycap-set",
     "name": "ClackLabs Sweet Dessert 68 Keycap Set",
     "category": "Keycaps",
-    "price": 69,
-    "priceCents": 6900,
-    "currency": "USD",
+    "price": 4413.24,
+    "priceCents": 441324,
+    "currency": "PHP",
     "stock": 12,
     "description": "A Sweet Dessert theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2676,7 +3470,17 @@
     "featured": false,
     "sortOrder": 74,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 69,
+    "originalUsdPriceCents": 6900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Sweet Dessert 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/SweetDessert68PI01.webp"
+    ],
+    "sku": "CLACKLABS-SWEET-DESSERT-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-sweet-dessert-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-time-grocery-store-68-keycap-set",
@@ -2684,9 +3488,9 @@
     "slug": "ClackLabs-time-grocery-store-68-keycap-set",
     "name": "ClackLabs Time Grocery Store 68 Keycap Set",
     "category": "Keycaps",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 19,
     "description": "A Time Grocery Store theme keycap set for ClackLabs Touch Series keyboards, made from 1.5 mm dye-sublimated PBT with the Touch profile.",
     "details": [
@@ -2712,7 +3516,17 @@
     "featured": false,
     "sortOrder": 75,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Time Grocery Store 68 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/TimeGroceryStore68PI01.webp"
+    ],
+    "sku": "CLACKLABS-TIME-GROCERY-STORE-68-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-time-grocery-store-68-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-vangoph-84-keycap-set",
@@ -2720,9 +3534,9 @@
     "slug": "ClackLabs-vangoph-84-keycap-set",
     "name": "ClackLabs Vangoph 84 Keycap Set",
     "category": "Keycaps",
-    "price": 39,
-    "priceCents": 3900,
-    "currency": "USD",
+    "price": 2494.44,
+    "priceCents": 249444,
+    "currency": "PHP",
     "stock": 26,
     "description": "A Vangoph theme keycap set for ClackLabs Flow and Flow Lite keyboards, made from dye-sublimated PBT in the 6.3 mm Flow profile.",
     "details": [
@@ -2746,7 +3560,17 @@
     "featured": false,
     "sortOrder": 76,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 39,
+    "originalUsdPriceCents": 3900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Vangoph 84 Keycap Set",
+    "gallery": [
+      "/images/Keycaps/Vangoph84PI01.webp"
+    ],
+    "sku": "CLACKLABS-VANGOPH-84-KEYCAP-SET",
+    "variantGroupId": "keycaps:clacklabs-vangoph-84-keycap-set",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-ghost-switches",
@@ -2754,9 +3578,9 @@
     "slug": "ClackLabs-ghost-switches",
     "name": "ClackLabs Ghost Switches",
     "category": "Switches",
-    "price": 24,
-    "priceCents": 2400,
-    "currency": "USD",
+    "price": 1535.04,
+    "priceCents": 153504,
+    "currency": "PHP",
     "stock": 33,
     "description": "A low-profile full-POM linear switch with a light 50 gf actuation, 2.8 mm travel, and a 50-million-keystroke lifespan.",
     "details": [
@@ -2782,7 +3606,17 @@
     "featured": false,
     "sortOrder": 77,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 24,
+    "originalUsdPriceCents": 2400,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Ghost Switches",
+    "gallery": [
+      "/images/Switches/GhostSwitches_PI01.webp"
+    ],
+    "sku": "CLACKLABS-GHOST-SWITCHES",
+    "variantGroupId": "switches:clacklabs-ghost-switches",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-hades-switches",
@@ -2790,9 +3624,9 @@
     "slug": "ClackLabs-hades-switches",
     "name": "ClackLabs Hades Switches",
     "category": "Switches",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 40,
     "description": "A low-profile full-POM linear switch tuned to 40 gf with 1.3 mm pre-travel and a 50-million-keystroke lifespan.",
     "details": [
@@ -2818,7 +3652,17 @@
     "featured": false,
     "sortOrder": 78,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Hades Switches",
+    "gallery": [
+      "/images/Switches/Hades_SwitchesPI01.webp"
+    ],
+    "sku": "CLACKLABS-HADES-SWITCHES",
+    "variantGroupId": "switches:clacklabs-hades-switches",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-phantom-switches",
@@ -2826,9 +3670,9 @@
     "slug": "ClackLabs-phantom-switches",
     "name": "ClackLabs Phantom Switches",
     "category": "Switches",
-    "price": 34,
-    "priceCents": 3400,
-    "currency": "USD",
+    "price": 2174.64,
+    "priceCents": 217464,
+    "currency": "PHP",
     "stock": 47,
     "description": "A low-profile tactile POM switch with a 45 gf actuation and a pronounced bump, designed for deliberate typing.",
     "details": [
@@ -2854,7 +3698,17 @@
     "featured": false,
     "sortOrder": 79,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 34,
+    "originalUsdPriceCents": 3400,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Phantom Switches",
+    "gallery": [
+      "/images/Switches/PhantomSwitches_PI01.webp"
+    ],
+    "sku": "CLACKLABS-PHANTOM-SWITCHES",
+    "variantGroupId": "switches:clacklabs-phantom-switches",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-pulse-switch",
@@ -2862,9 +3716,9 @@
     "slug": "ClackLabs-pulse-switch",
     "name": "ClackLabs Pulse Switch",
     "category": "Switches",
-    "price": 24,
-    "priceCents": 2400,
-    "currency": "USD",
+    "price": 1535.04,
+    "priceCents": 153504,
+    "currency": "PHP",
     "stock": 17,
     "description": "A low-profile tactile POM switch with a 40 gf actuation and a crisp, rhythmic bump.",
     "details": [
@@ -2886,7 +3740,17 @@
     "featured": false,
     "sortOrder": 80,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 24,
+    "originalUsdPriceCents": 2400,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Pulse Switch",
+    "gallery": [
+      "/images/Switches/Pulse_Switch_PI01.webp"
+    ],
+    "sku": "CLACKLABS-PULSE-SWITCH",
+    "variantGroupId": "switches:clacklabs-pulse-switch",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-specter-switches",
@@ -2894,9 +3758,9 @@
     "slug": "ClackLabs-specter-switches",
     "name": "ClackLabs Specter Switches",
     "category": "Switches",
-    "price": 29,
-    "priceCents": 2900,
-    "currency": "USD",
+    "price": 1854.84,
+    "priceCents": 185484,
+    "currency": "PHP",
     "stock": 24,
     "description": "A lightweight low-profile POM linear switch with a 40 gf actuation, 1.2 mm pre-travel, and 50-million-keystroke durability.",
     "details": [
@@ -2922,7 +3786,17 @@
     "featured": false,
     "sortOrder": 81,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 29,
+    "originalUsdPriceCents": 2900,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Specter Switches",
+    "gallery": [
+      "/images/Switches/Specter_SwitchesPI01.webp"
+    ],
+    "sku": "CLACKLABS-SPECTER-SWITCHES",
+    "variantGroupId": "switches:clacklabs-specter-switches",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-surfer-switch",
@@ -2930,9 +3804,9 @@
     "slug": "ClackLabs-surfer-switch",
     "name": "ClackLabs Surfer Switch",
     "category": "Switches",
-    "price": 34,
-    "priceCents": 3400,
-    "currency": "USD",
+    "price": 2174.64,
+    "priceCents": 217464,
+    "currency": "PHP",
     "stock": 31,
     "description": "A smooth low-profile POM linear switch with 40 gf actuation, 1.3 mm pre-travel, and a 50-million-keystroke lifespan.",
     "details": [
@@ -2958,7 +3832,17 @@
     "featured": false,
     "sortOrder": 82,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 34,
+    "originalUsdPriceCents": 3400,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Surfer Switch",
+    "gallery": [
+      "/images/Switches/Surfer_Switch_PI03.webp"
+    ],
+    "sku": "CLACKLABS-SURFER-SWITCH",
+    "variantGroupId": "switches:clacklabs-surfer-switch",
+    "variantColor": null
   },
   {
     "_id": "ClackLabs-void-switch",
@@ -2966,9 +3850,9 @@
     "slug": "ClackLabs-void-switch",
     "name": "ClackLabs Void Switch",
     "category": "Switches",
-    "price": 24,
-    "priceCents": 2400,
-    "currency": "USD",
+    "price": 1535.04,
+    "priceCents": 153504,
+    "currency": "PHP",
     "stock": 38,
     "description": "A silent low-profile POM linear switch with 40 gf actuation and a 1.3 mm pre-travel, made for quiet shared spaces.",
     "details": [
@@ -2994,6 +3878,16 @@
     "featured": false,
     "sortOrder": 83,
     "createdAt": "2026-11-24T02:22:05.036Z",
-    "updatedAt": "2026-11-24T02:22:05.036Z"
+    "updatedAt": "2026-11-24T02:22:05.036Z",
+    "originalUsdPrice": 24,
+    "originalUsdPriceCents": 2400,
+    "currencyExchangeRate": 63.96,
+    "imageAlt": "ClackLabs Void Switch",
+    "gallery": [
+      "/images/Switches/Void_Switch_PI01.webp"
+    ],
+    "sku": "CLACKLABS-VOID-SWITCH",
+    "variantGroupId": "switches:clacklabs-void-switch",
+    "variantColor": null
   }
 ]

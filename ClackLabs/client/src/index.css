@@ -34,6 +34,7 @@
 
 html {
   background: var(--color-background);
+  view-transition-name: none;
 }
 
 body {
@@ -42,6 +43,27 @@ body {
   color: var(--color-black);
   background: var(--color-background);
   font-family: var(--font-site);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#main-content {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.skip-link { position: fixed; z-index: 10000; top: 10px; left: 10px; transform: translateY(-160%); padding: 12px 16px; color: #fff; background: #111; font-weight: 600; }
+.skip-link:focus { transform: translateY(0); }
+:focus-visible { outline: 3px solid #5940ff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  ::view-transition-group(product-variant-image),
+  ::view-transition-old(product-variant-image),
+  ::view-transition-new(product-variant-image) { animation: none !important; }
 }
 
 @media (max-width: 1600px) {

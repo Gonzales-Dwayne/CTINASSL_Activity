@@ -386,13 +386,13 @@
   background:
     linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(255, 255, 255, 0.58) 100%
+      rgba(252, 249, 246, 0.96) 0%,
+      rgba(246, 239, 230, 0.84) 100%
     );
-  border-radius: 26px;
+  border-radius: 22px;
   box-shadow:
-    0 46px 90px -48px rgba(72, 54, 36, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+    0 30px 42px -34px rgba(72, 54, 36, 0.34),
+    inset 0 0 0 1px rgba(118, 91, 65, 0.1);
   animation: frameIn 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -400,8 +400,8 @@
   position: absolute;
   top: -6px;
   right: 18px;
-  color: rgba(17, 17, 17, 0.05);
-  font-size: clamp(84px, 8vw, 148px);
+  color: rgba(75, 59, 44, 0.035);
+  font-size: clamp(78px, 7.5vw, 132px);
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 1;
@@ -436,7 +436,7 @@
   height: auto;
   max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 30px 34px rgba(62, 46, 30, 0.22));
+  filter: drop-shadow(0 24px 28px rgba(62, 46, 30, 0.17));
 }
 
 .frameImageBefore {
@@ -469,9 +469,9 @@
   padding: 15px clamp(18px, 2.2vw, 26px);
   background: linear-gradient(
     to top,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.5) 62%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(252, 249, 246, 0.96) 0%,
+    rgba(252, 249, 246, 0.58) 62%,
+    rgba(252, 249, 246, 0) 100%
   );
 }
 
@@ -539,10 +539,10 @@
   padding: 6px 14px 6px 6px;
   font-family: inherit;
   text-align: left;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(17, 17, 17, 0.07);
+  background: rgba(252, 249, 246, 0.9);
+  border: 1px solid rgba(118, 91, 65, 0.1);
   border-radius: 999px;
-  box-shadow: 0 12px 26px -20px rgba(20, 16, 12, 0.5);
+  box-shadow: 0 12px 22px -20px rgba(72, 54, 36, 0.32);
   cursor: pointer;
   backdrop-filter: blur(10px);
   transition:
@@ -551,7 +551,7 @@
 }
 
 .peek:hover {
-  background: #fff;
+  background: #fcf9f6;
   transform: translateY(-1px);
 }
 

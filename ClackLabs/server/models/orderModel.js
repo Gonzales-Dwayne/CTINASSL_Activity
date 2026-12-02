@@ -1,12 +1,12 @@
-const { createHash } = require('crypto');
 const { ObjectId } = require('mongodb');
 const { orders } = require('./collections');
 const { orderSchema } = require('./schemas');
 const { readAccountCart, buildCartResponse, normalizeCartItems } = require('./cartModel');
+const { USD_TO_PHP_RATE } = require('../utils/currency');
 
 const SHIPPING_METHODS = {
-  standard: { label: 'Standard delivery', priceCents: 800, freeThresholdCents: 10000 },
-  express: { label: 'Express delivery', priceCents: 1800, freeThresholdCents: null },
+  standard: { label: 'Standard delivery', priceCents: Math.round(800 * USD_TO_PHP_RATE), freeThresholdCents: Math.round(10000 * USD_TO_PHP_RATE) },
+  express: { label: 'Express delivery', priceCents: Math.round(1800 * USD_TO_PHP_RATE), freeThresholdCents: null },
 };
 const TAX_RATE = 0.08;
 
@@ -19,18 +19,19 @@ const ORDER_STATUSES = [
   'cancelled',
 ];
 
-function productObjectId(id) {
-  const hex = createHash('md5').update(String(id)).digest('hex').slice(0, 24);
-  return new ObjectId(hex);
+function productIdString(id) {
+  return String(id || '').trim();
 }
 
-function checkoutTotals(subtotalCents, shippingMethod) {
-  const method = SHIPPING_METHODS[shippingMethod];
+function checkoutTotals(subtotalCents, shippingMethod, settings = null) {
+  const methods = settings?.shippingMethods || SHIPPING_METHODS;
+  const method = methods[shippingMethod];
   const shippingCents =
     method.freeThresholdCents !== null && subtotalCents >= method.freeThresholdCents
       ? 0
       : method.priceCents;
-  const taxCents = Math.round(subtotalCents * TAX_RATE);
+  const taxRate = Number.isFinite(settings?.taxRate) ? settings.taxRate : TAX_RATE;
+  const taxCents = Math.round(subtotalCents * taxRate);
   return {
     subtotalCents,
     shippingCents,
@@ -38,11 +39,11 @@ function checkoutTotals(subtotalCents, shippingMethod) {
     totalCents: subtotalCents + shippingCents + taxCents,
     shippingMethod,
     shippingLabel: method.label,
-    taxRate: TAX_RATE,
+    taxRate,
   };
 }
 
-async function loadCheckoutDraft(userId, shippingMethod = 'standard', itemsOverride = null) {
+async function loadCheckoutDraft(userId, shippingMethod = 'standard', itemsOverride = null, settings = null) {
   const raw =
     Array.isArray(itemsOverride) && itemsOverride.length > 0
       ? itemsOverride
@@ -59,7 +60,7 @@ async function loadCheckoutDraft(userId, shippingMethod = 'standard', itemsOverr
   return {
     items: cart.items,
     warnings: [],
-    totals: checkoutTotals(cart.subtotalCents, shippingMethod),
+    totals: checkoutTotals(cart.subtotalCents, shippingMethod, settings),
   };
 }
 
@@ -122,6 +123,6 @@ module.exports = {
   loadCheckoutDraft,
   validateCheckoutContact,
   nextOrderNumber,
-  productObjectId,
+  productIdString,
   orderLookup,
 };

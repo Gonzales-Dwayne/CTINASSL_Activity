@@ -3,7 +3,7 @@ import { useProfile } from '../context/ProfileContext';
 import styles from './LoginPage.module.css';
 
 const LoginPage = ({ onNavigate }) => {
-  const { profile, login, register } = useProfile();
+  const { profile, login, register, resendVerification } = useProfile();
   const [mode, setMode] = useState('signin');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -11,6 +11,12 @@ const LoginPage = ({ onNavigate }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showResetHelp, setShowResetHelp] = useState(false);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [sessionNotice] = useState(() => {
+    const notice = window.sessionStorage.getItem('clacklabs-session-notice') || '';
+    window.sessionStorage.removeItem('clacklabs-session-notice');
+    return notice;
+  });
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -42,13 +48,19 @@ const LoginPage = ({ onNavigate }) => {
     setSubmitting(true);
 
     try {
-      const user =
-        mode === 'create'
-          ? await register({ name: name.trim(), email: trimmedEmail, password })
-          : await login({ email: trimmedEmail, password });
+      const result = mode === 'create'
+        ? await register({ name: name.trim(), email: trimmedEmail, password })
+        : await login({ email: trimmedEmail, password });
+
+      if (result.requiresVerification) {
+        setSuccess('Check your email for a verification link before signing in.');
+        setMode('signin');
+        setPassword('');
+        return;
+      }
 
       setPassword('');
-      onNavigate(user.role === 'admin' ? '#/admin' : '#/');
+      onNavigate(result.role === 'admin' ? '#/admin' : '#/');
     } catch (authError) {
       setError(authError.message);
     } finally {
@@ -94,6 +106,7 @@ const LoginPage = ({ onNavigate }) => {
                 onClick={() => {
                   setMode('signin');
                   setError('');
+                  setSuccess('');
                   setShowResetHelp(false);
                 }}
               >
@@ -107,6 +120,7 @@ const LoginPage = ({ onNavigate }) => {
                 onClick={() => {
                   setMode('create');
                   setError('');
+                  setSuccess('');
                   setShowResetHelp(false);
                 }}
               >
@@ -204,6 +218,21 @@ const LoginPage = ({ onNavigate }) => {
                 <p className={styles.error} role="alert">
                   {error}
                 </p>
+              ) : null}
+              {success ? <p className={styles.success} role="status">{success}</p> : null}
+              {sessionNotice ? <p className={styles.resetHelp} role="status">{sessionNotice}</p> : null}
+              {mode === 'signin' && /verify your email/i.test(error) ? (
+                <button className={styles.forgotPassword} type="button" onClick={async () => {
+                  setError('');
+                  try {
+                    const result = await resendVerification(email.trim());
+                    setSuccess(result.message);
+                  } catch (resendError) {
+                    setError(resendError.message);
+                  }
+                }}>
+                  Resend verification email
+                </button>
               ) : null}
 
               <button

@@ -3,6 +3,7 @@ import { API_BASE_URL } from '../config';
 import { useCart } from '../context/CartContext';
 import { useProfile } from '../context/ProfileContext';
 import styles from './AccountPage.module.css';
+import { formatPesoCents } from '../utils/money';
 
 const TABS = [
   { id: 'profile', label: 'Profile' },
@@ -26,11 +27,7 @@ const EMPTY_ADDRESS = {
   isDefault: false,
 };
 
-const money = (cents) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format((Number(cents) || 0) / 100);
+const money = formatPesoCents;
 
 const formatDate = (value) => {
   if (!value) return '—';
@@ -53,7 +50,7 @@ async function readJson(response) {
 }
 
 function AccountPage({ onNavigate }) {
-  const { profile, token, signOut, updateProfile } = useProfile();
+  const { profile, token, signOut, signOutAll, updateProfile } = useProfile();
   const { clearCart } = useCart();
   const [tab, setTab] = useState('profile');
   const [loading, setLoading] = useState(true);
@@ -71,10 +68,12 @@ function AccountPage({ onNavigate }) {
     confirmPassword: '',
   });
   const [passwordSaving, setPasswordSaving] = useState(false);
+  const [sessionRevoking, setSessionRevoking] = useState(false);
   const [addressForm, setAddressForm] = useState(EMPTY_ADDRESS);
   const [showAddressForm, setShowAddressForm] = useState(false);
   const [addressSaving, setAddressSaving] = useState(false);
   const [busy, setBusy] = useState('');
+  const [pendingDeleteAddress, setPendingDeleteAddress] = useState(null);
 
   useEffect(() => {
     if (!token) return undefined;
@@ -189,6 +188,20 @@ function AccountPage({ onNavigate }) {
     }
   };
 
+  const signOutEverywhere = async () => {
+    setSessionRevoking(true);
+    setError('');
+    try {
+      await signOutAll();
+      clearCart();
+      onNavigate('#/login');
+    } catch (revokeError) {
+      setError(revokeError.message);
+    } finally {
+      setSessionRevoking(false);
+    }
+  };
+
   const addAddress = async (event) => {
     event.preventDefault();
     setAddressSaving(true);
@@ -243,7 +256,6 @@ function AccountPage({ onNavigate }) {
   };
 
   const deleteAddress = async (address) => {
-    if (!window.confirm('Delete this address?')) return;
     setBusy(`address-${address.id}`);
     setError('');
     setNotice('');
@@ -352,6 +364,9 @@ function AccountPage({ onNavigate }) {
             }}
           >
             Sign out
+          </button>
+          <button className={styles.signOut} type="button" disabled={sessionRevoking} onClick={signOutEverywhere}>
+            {sessionRevoking ? 'Signing out…' : 'Sign out all devices'}
           </button>
         </aside>
 
@@ -732,7 +747,7 @@ function AccountPage({ onNavigate }) {
                           className={styles.deleteButton}
                           type="button"
                           disabled={busy === `address-${address.id}`}
-                          onClick={() => deleteAddress(address)}
+                          onClick={() => setPendingDeleteAddress(address)}
                         >
                           Delete
                         </button>
@@ -778,7 +793,7 @@ function AccountPage({ onNavigate }) {
                       <p>{product.category}</p>
                       <h3>{product.name}</h3>
                       <div className={styles.wishlistFooter}>
-                        <span>${product.price}.00</span>
+                        <span>{formatPesoCents(product.priceCents ?? product.price * 100)}</span>
                         <button
                           className={styles.deleteButton}
                           type="button"
@@ -796,6 +811,7 @@ function AccountPage({ onNavigate }) {
           ) : null}
         </section>
       </div>
+      {pendingDeleteAddress ? <div className={styles.confirmBackdrop} onMouseDown={(event) => { if (event.target === event.currentTarget) setPendingDeleteAddress(null); }}><section className={styles.confirmDialog} role="alertdialog" aria-modal="true" aria-labelledby="delete-address-title"><h2 id="delete-address-title">Delete this address?</h2><p>{pendingDeleteAddress.label || 'Saved address'} will be removed from your account.</p><div><button type="button" onClick={() => setPendingDeleteAddress(null)}>Keep address</button><button className={styles.deleteButton} type="button" onClick={async () => { const address = pendingDeleteAddress; setPendingDeleteAddress(null); await deleteAddress(address); }}>Delete address</button></div></section></div> : null}
     </main>
   );
 }
