@@ -1,4 +1,5 @@
 const bcrypt = require('bcryptjs');
+const { getPasswordValidationError } = require('../utils/passwordValidation');
 const { ObjectId } = require('mongodb');
 const { normalizeEmail, slugify } = require('../utils/helpers');
 const {
@@ -639,7 +640,8 @@ async function createCustomer(req, res, next) {
     const password = String(req.body?.password || '');
     if (name.length < 2 || name.length > 80) return res.status(400).json({ error: 'Name must be between 2 and 80 characters.' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
-    if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) return res.status(400).json({ error: 'Password must be between 8 and 72 characters.' });
+    const passwordError = getPasswordValidationError(password);
+    if (passwordError) return res.status(400).json({ error: passwordError });
     const now = new Date();
     const user = {
       name, email, passwordHash: await bcrypt.hash(password, 10), role: 'customer',
@@ -765,9 +767,8 @@ async function resetUserPassword(req, res, next) {
     }
 
     const password = String(req.body?.password || '');
-    if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
-      return res.status(400).json({ error: 'Password must be between 8 and 72 characters.' });
-    }
+    const passwordError = getPasswordValidationError(password);
+    if (passwordError) return res.status(400).json({ error: passwordError });
 
     const target = await users().findOne({ _id: new ObjectId(req.params.id) });
     if (!target) {

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { API_BASE_URL } from '../config';
 import { useProfile } from '../context/ProfileContext';
 import styles from './AdminPage.module.css';
+import { getPasswordValidationError, PASSWORD_REQUIREMENTS } from '../utils/passwordValidation';
 import { formatPesos } from '../utils/money';
 
 const TABS = [
@@ -13,6 +14,16 @@ const TABS = [
   { id: 'settings', label: 'Settings' },
   { id: 'audit', label: 'Activity log' },
 ];
+
+const TAB_ICONS = {
+  overview: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+  products: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 8 9 5 9-5M3 8v9l9 5 9-5V8M12 13v9" /></>,
+  categories: <><path d="M4 5h16M4 12h16M4 19h16" /><circle cx="8" cy="5" r="1" /><circle cx="15" cy="12" r="1" /><circle cx="10" cy="19" r="1" /></>,
+  orders: <><path d="M6 3h12v18l-6-3-6 3V3Z" /><path d="M9 8h6M9 12h6M9 16h3" /></>,
+  customers: <><circle cx="9" cy="8" r="4" /><path d="M2 21v-2a7 7 0 0 1 14 0v2m1-16a4 4 0 0 1 0 7m2 2a5 5 0 0 1 3 5v2" /></>,
+  settings: <><circle cx="12" cy="12" r="3" /><path d="M19 13.5a7.5 7.5 0 0 0 0-3l2-1.5-2-3.5-2.4 1a8 8 0 0 0-2.6-1.5L13.6 2h-3.2L10 5a8 8 0 0 0-2.6 1.5L5 5.5 3 9l2 1.5a7.5 7.5 0 0 0 0 3L3 15l2 3.5 2.4-1A8 8 0 0 0 10 19l.4 3h3.2l.4-3a8 8 0 0 0 2.6-1.5l2.4 1 2-3.5-2-1.5Z" transform="translate(0 -1) scale(.94)" /></>,
+  audit: <><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></>,
+};
 
 const EMPTY_CATEGORY = {
   name: '',
@@ -63,6 +74,35 @@ const formatDate = (value) => {
   return Number.isNaN(date.getTime()) ? '—' : date.toLocaleDateString();
 };
 
+function AdminPasswordInput({ value, onChange, ...inputProps }) {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <span className={styles.passwordInputWrap}>
+      <input {...inputProps} type={visible ? 'text' : 'password'} value={value} onChange={onChange} />
+      <button
+        className={styles.passwordToggle}
+        type="button"
+        aria-label={visible ? 'Hide password' : 'Show password'}
+        aria-pressed={visible}
+        onClick={() => setVisible((current) => !current)}
+      >
+        {visible ? (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8" />
+            <path d="M9.9 5.2A10.8 10.8 0 0112 5c5.2 0 8.7 4.2 9.5 6-.3.7-1.2 2-2.7 3.5M6.2 6.2C3.9 7.6 2.8 9.6 2.5 11c.8 1.8 4.3 6 9.5 6 1 0 1.9-.2 2.8-.5" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        )}
+      </button>
+    </span>
+  );
+}
+
 function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -104,6 +144,7 @@ function parseCsv(text) {
 function AdminPage({ onNavigate }) {
   const { profile, token, authLoading, signOut } = useProfile();
   const [tab, setTab] = useState('overview');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [customers, setCustomers] = useState([]);
@@ -963,8 +1004,9 @@ function AdminPage({ onNavigate }) {
     setCustomerError('');
     try {
       const creating = !customerEditor.id;
-      if (creating && (newCustomerPassword.length < 8 || newCustomerPassword.length > 72)) {
-        throw new Error('Set an initial password between 8 and 72 characters.');
+      if (creating) {
+        const passwordError = getPasswordValidationError(newCustomerPassword);
+        if (passwordError) throw new Error(passwordError);
       }
       const response = await fetch(
         creating ? `${API_BASE_URL}/api/admin/users` : `${API_BASE_URL}/api/admin/users/${encodeURIComponent(customerEditor.id)}`,
@@ -1001,8 +1043,9 @@ function AdminPage({ onNavigate }) {
     event.preventDefault();
     if (!customerEditor) return;
 
-    if (passwordForm.password.length < 8) {
-      setPasswordError('Password must be at least 8 characters.');
+    const passwordError = getPasswordValidationError(passwordForm.password);
+    if (passwordError) {
+      setPasswordError(passwordError);
       return;
     }
     if (passwordForm.password !== passwordForm.confirm) {
@@ -1084,11 +1127,28 @@ function AdminPage({ onNavigate }) {
   const renderPager = (key) => <div className={styles.auditPagination} aria-label={`${key} table pages`}><button type="button" className={styles.secondaryButton} disabled={page[key] <= 1} onClick={() => setPage((current) => ({ ...current, [key]: current[key] - 1 }))}>Previous</button><span>{pageInfo[key]?.total || 0} records · page {page[key]} of {pageInfo[key]?.totalPages || 1}</span><button type="button" className={styles.secondaryButton} disabled={page[key] >= (pageInfo[key]?.totalPages || 1)} onClick={() => setPage((current) => ({ ...current, [key]: current[key] + 1 }))}>Next</button></div>;
 
   return (
-    <main className={styles.page}>
-      <aside className={styles.sidebar} aria-label="Admin sections">
+    <main className={sidebarCollapsed ? `${styles.page} ${styles.pageCollapsed}` : styles.page}>
+      <aside className={sidebarCollapsed ? `${styles.sidebar} ${styles.sidebarCollapsed}` : styles.sidebar} aria-label="Admin sections">
         <div className={styles.brand}>
-          <span>CL</span>
-          <small>Admin</small>
+          <div className={styles.brandIdentity}>
+            <span className={styles.brandMark}>CL</span>
+            <span className={styles.brandName}>ClackLabs</span>
+          </div>
+          <div className={styles.brandControls}>
+            <small>Admin</small>
+            <button
+              className={styles.sidebarToggle}
+              type="button"
+              aria-label={sidebarCollapsed ? 'Expand admin sidebar' : 'Collapse admin sidebar'}
+              aria-expanded={!sidebarCollapsed}
+              title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m14 6-6 6 6 6M20 12H8" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <nav className={styles.nav}>
@@ -1106,9 +1166,14 @@ function AdminPage({ onNavigate }) {
               className={tab === item.id ? styles.tabActive : styles.tab}
               type="button"
               key={item.id}
+              title={sidebarCollapsed ? item.label : undefined}
+              aria-label={item.label}
               onClick={() => setTab(item.id)}
             >
-              {item.label}
+              <svg className={styles.navIcon} viewBox="0 0 24 24" aria-hidden="true">
+                {TAB_ICONS[item.id]}
+              </svg>
+              <span className={styles.tabLabel}>{item.label}</span>
             </button>
           ))}
         </nav>
@@ -1118,9 +1183,13 @@ function AdminPage({ onNavigate }) {
           <button
             className={styles.signOut}
             type="button"
+            aria-label="Sign out"
             onClick={handleSignOut}
           >
-            Sign out
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17l5-5-5-5M15 12H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            <span className={styles.signOutLabel}>Sign out</span>
           </button>
         </div>
       </aside>
@@ -2204,10 +2273,13 @@ function AdminPage({ onNavigate }) {
                 </div>
 
                 {!customerEditor.id ? (
-                  <label className={styles.field}>
-                    <span>Initial password</span>
-                    <input type="password" required minLength="8" maxLength="72" autoComplete="new-password" value={newCustomerPassword} onChange={(event) => setNewCustomerPassword(event.target.value)} />
-                  </label>
+                  <>
+                    <label className={styles.field}>
+                      <span>Initial password</span>
+                      <AdminPasswordInput required minLength="8" maxLength="72" autoComplete="new-password" value={newCustomerPassword} onChange={(event) => setNewCustomerPassword(event.target.value)} />
+                    </label>
+                    <p className={styles.passwordIntro}>{PASSWORD_REQUIREMENTS}</p>
+                  </>
                 ) : null}
 
                 {customerEditor.id ? <div className={styles.customerMeta}>
@@ -2268,29 +2340,30 @@ function AdminPage({ onNavigate }) {
               <form className={styles.form} onSubmit={handlePasswordSave}>
                 <label className={styles.field}>
                   <span>New password</span>
-                  <input
-                    type="password"
+                  <AdminPasswordInput
                     required
                     minLength="8"
+                    maxLength="72"
                     autoComplete="new-password"
                     value={passwordForm.password}
                     onChange={(event) => setPasswordForm((current) => ({ ...current, password: event.target.value }))}
-                    placeholder="At least 8 characters"
+                    placeholder="Create a strong password"
                   />
                 </label>
 
                 <label className={styles.field}>
                   <span>Confirm password</span>
-                  <input
-                    type="password"
+                  <AdminPasswordInput
                     required
                     minLength="8"
+                    maxLength="72"
                     autoComplete="new-password"
                     value={passwordForm.confirm}
                     onChange={(event) => setPasswordForm((current) => ({ ...current, confirm: event.target.value }))}
                     placeholder="Repeat the new password"
                   />
                 </label>
+                <p className={styles.passwordIntro}>{PASSWORD_REQUIREMENTS}</p>
 
                 {passwordError ? <p className={styles.passwordError} role="alert">{passwordError}</p> : null}
                 <div className={styles.modalActions}>

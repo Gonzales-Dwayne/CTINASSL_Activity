@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const { MongoClient } = require('mongodb');
 const { uri, dbName } = require('../config');
 const { normalizeEmail } = require('../utils/helpers');
+const { getPasswordValidationError } = require('../utils/passwordValidation');
 
 async function main() {
   const [, , rawEmail, ...nameParts] = process.argv;
@@ -14,9 +15,8 @@ async function main() {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw new Error('Set CLACKLABS_ADMIN_PASSWORD securely, then run: npm run admin:bootstrap -- <email> [name]');
   }
-  if (!password || password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
-    throw new Error('Password must be between 8 and 72 bytes.');
-  }
+  const passwordError = getPasswordValidationError(password);
+  if (passwordError) throw new Error(passwordError);
 
   const client = new MongoClient(uri);
   try {

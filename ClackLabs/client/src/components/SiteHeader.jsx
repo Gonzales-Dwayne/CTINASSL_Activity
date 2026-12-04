@@ -343,7 +343,15 @@ const SiteHeader = ({
                 type="button"
                 onClick={() => navigate(categoryPath(menuCategory))}
               >
-                View all <span>â†’</span>
+                View all
+                <svg
+                  className={styles.viewAllIcon}
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M4 10h11M10 5l5 5-5 5" />
+                </svg>
               </button>
             </div>
             <div className={styles.productGrid}>

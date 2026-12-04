@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import { useProfile } from '../context/ProfileContext';
 import styles from './AccountPage.module.css';
 import { formatPesoCents } from '../utils/money';
+import { getPasswordValidationError, PASSWORD_REQUIREMENTS } from '../utils/passwordValidation';
 
 const TABS = [
   { id: 'profile', label: 'Profile' },
@@ -155,8 +156,9 @@ function AccountPage({ onNavigate }) {
       setError('The new passwords do not match.');
       return;
     }
-    if (passwordForm.newPassword.length < 8) {
-      setError('New password must be at least 8 characters.');
+    const passwordError = getPasswordValidationError(passwordForm.newPassword);
+    if (passwordError) {
+      setError(passwordError.replace(/^Password/, 'New password'));
       return;
     }
 
@@ -467,6 +469,7 @@ function AccountPage({ onNavigate }) {
                       <input
                         required
                         minLength="8"
+                        maxLength="72"
                         type="password"
                         autoComplete="new-password"
                         value={passwordForm.newPassword}
@@ -483,6 +486,7 @@ function AccountPage({ onNavigate }) {
                       <input
                         required
                         minLength="8"
+                        maxLength="72"
                         type="password"
                         autoComplete="new-password"
                         value={passwordForm.confirmPassword}
@@ -495,6 +499,7 @@ function AccountPage({ onNavigate }) {
                       />
                     </label>
                   </div>
+                  <p className={styles.passwordHint}>{PASSWORD_REQUIREMENTS}</p>
                   <button
                     className={styles.primaryButton}
                     type="submit"

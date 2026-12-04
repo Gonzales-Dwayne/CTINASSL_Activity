@@ -16,6 +16,7 @@ const {
 } = require('../models/cartModel');
 const { users, orders, wishlists } = require('../models/collections');
 const { recordAuthAudit } = require('../utils/authAudit');
+const { getPasswordValidationError } = require('../utils/passwordValidation');
 
 function getAccount(req, res) {
   return res.json({ user: accountUser(req.user) });
@@ -60,9 +61,8 @@ async function changePassword(req, res, next) {
     if (!currentPassword) {
       return res.status(400).json({ error: 'Enter your current password.' });
     }
-    if (newPassword.length < 8 || Buffer.byteLength(newPassword, 'utf8') > 72) {
-      return res.status(400).json({ error: 'New password must be between 8 and 72 characters.' });
-    }
+    const passwordError = getPasswordValidationError(newPassword);
+    if (passwordError) return res.status(400).json({ error: passwordError.replace(/^Password/, 'New password') });
 
     const valid = await bcrypt.compare(currentPassword, req.user.passwordHash);
     if (!valid) {

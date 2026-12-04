@@ -216,6 +216,13 @@
   border-color: #111;
 }
 
+.passwordHint {
+  margin: 6px 0 0;
+  color: #6f665d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .primaryButton,
 .secondaryButton {
   justify-self: start;

@@ -9,6 +9,7 @@
     "admin:bootstrap": "node scripts/bootstrap-admin.js",
     "catalog:sync": "node sync-catalog.cjs",
     "migrate:product-ids": "node scripts/migrate-product-ids.js",
+    "migrate:order-product-ids": "node scripts/migrate-order-product-ids.js",
     "migrate:currency": "node scripts/migrate-to-peso.js",
     "migrate:flow-lite-84-colors": "node scripts/reassign-flow-lite-84-colors.js",
     "dev": "node --watch server.js",

@@ -5,6 +5,7 @@ const { requireEmailVerification } = require('../config');
 const { sendVerificationEmail } = require('../utils/email');
 const { recordAuthAudit } = require('../utils/authAudit');
 const { authResponse, publicUser } = require('../utils/auth');
+const { getPasswordValidationError } = require('../utils/passwordValidation');
 const {
   findByEmail,
   createUser,
@@ -23,9 +24,8 @@ async function register(req, res, next) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
-    if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
-      return res.status(400).json({ error: 'Password must be between 8 and 72 characters.' });
-    }
+    const passwordError = getPasswordValidationError(password);
+    if (passwordError) return res.status(400).json({ error: passwordError });
 
     if (await findByEmail(email)) {
       return res.status(409).json({ error: 'An account with that email already exists.' });

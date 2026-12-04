@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import { useProfile } from '../context/ProfileContext';
 import styles from './CheckoutPage.module.css';
 import { formatPesoCents } from '../utils/money';
+import { getPasswordValidationError, PASSWORD_REQUIREMENTS } from '../utils/passwordValidation';
 
 const EMPTY_ADDRESS = {
   name: '',
@@ -146,6 +147,11 @@ function CheckoutPage({ onNavigate, onAuthComplete, onAuthClose }) {
 
   const submitAuth = async (event) => {
     event.preventDefault();
+    const passwordError = authMode === 'create' ? getPasswordValidationError(authPassword) : '';
+    if (passwordError) {
+      setAuthError(passwordError);
+      return;
+    }
     setAuthError('');
     setAuthSubmitting(true);
     try {
@@ -211,7 +217,8 @@ function CheckoutPage({ onNavigate, onAuthComplete, onAuthClose }) {
               <form className={styles.authForm} onSubmit={submitAuth}>
                 {authMode === 'create' ? <label className={styles.authField}><span>Name</span><input required minLength={2} autoComplete="name" value={authName} onChange={(event) => setAuthName(event.target.value)} /></label> : null}
                 <label className={styles.authField}><span>Email</span><input required type="email" autoComplete="email" value={authEmail} onChange={(event) => setAuthEmail(event.target.value)} /></label>
-                <label className={styles.authField}><span>Password</span><input required type="password" autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'} value={authPassword} onChange={(event) => setAuthPassword(event.target.value)} /></label>
+                <label className={styles.authField}><span>Password</span><input required type="password" minLength={authMode === 'create' ? 8 : undefined} maxLength={authMode === 'create' ? 72 : undefined} autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'} value={authPassword} onChange={(event) => setAuthPassword(event.target.value)} /></label>
+                {authMode === 'create' ? <p className={styles.authCopy}>{PASSWORD_REQUIREMENTS}</p> : null}
                 {authError ? <p className={styles.authError} role="alert">{authError}</p> : null}
                 <button className={styles.primaryButton} type="submit" disabled={authSubmitting}>{authSubmitting ? 'Please wait…' : authMode === 'signin' ? 'Sign in and continue' : 'Create account and continue'}</button>
               </form>

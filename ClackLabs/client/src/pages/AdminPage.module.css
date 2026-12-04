@@ -5,6 +5,11 @@
   color: #111;
   background: #f7f3ed;
   font-family: var(--font-site);
+  transition: grid-template-columns 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pageCollapsed {
+  grid-template-columns: 72px minmax(0, 1fr);
 }
 
 .gate {
@@ -64,25 +69,103 @@
   padding: 26px 18px;
   color: #f7f2ea;
   background: #191714;
+  transition: padding 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brand {
-  display: flex;
-  align-items: baseline;
+  display: grid;
   gap: 8px;
   padding: 0 10px;
   color: #fff;
-  font-size: 26px;
+}
+
+.brandIdentity,
+.brandControls {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.brandIdentity {
+  gap: 7px;
+  transition: gap 260ms ease;
+}
+
+.brandControls {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brandMark {
+  flex: 0 0 auto;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.05em;
+  line-height: 1;
+  transition: font-size 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brandName {
+  max-width: 120px;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-overflow: clip;
+  white-space: nowrap;
+  opacity: 1;
+  transition: max-width 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
 }
 
 .brand small {
+  max-width: 40px;
+  overflow: hidden;
   color: #a89d90;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  opacity: 1;
+  transition: max-width 240ms ease, margin 240ms ease, opacity 180ms ease;
+}
+
+.sidebarToggle {
+  flex: 0 0 26px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: #c8c0b6;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.sidebarToggle:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebarToggle:focus-visible,
+.tab:focus-visible,
+.tabActive:focus-visible,
+.signOut:focus-visible {
+  outline: 2px solid #f4e5d9;
+  outline-offset: 2px;
+}
+
+.sidebarToggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav {
@@ -92,6 +175,7 @@
   gap: 0;
   margin-top: 42px;
   border-left: 1px solid rgba(255, 255, 255, 0.14);
+  transition: margin 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navIndicator {
@@ -109,6 +193,7 @@
 .tabActive {
   display: flex;
   align-items: center;
+  gap: 12px;
   height: 40px;
   border: 0;
   padding: 0 12px;
@@ -118,6 +203,31 @@
   font-size: 13px;
   text-align: left;
   cursor: pointer;
+  transition: gap 260ms ease, padding 260ms ease, color 160ms ease;
+}
+
+.tabLabel {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    transform 240ms ease;
+}
+
+.navIcon {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 
 .tab:hover {
@@ -135,17 +245,33 @@
   margin-top: auto;
   padding: 18px 10px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+  transition: padding 320ms cubic-bezier(0.22, 1, 0.36, 1), gap 260ms ease;
 }
 
-.sidebarFooter span {
+.sidebarFooter > span {
+  max-width: 180px;
   overflow: hidden;
   color: #a89d90;
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
+  opacity: 1;
+  transition: max-width 260ms ease, opacity 180ms ease;
+}
+
+.signOutLabel {
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+  opacity: 1;
+  transition: max-width 240ms ease, opacity 180ms ease;
 }
 
 .signOut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   justify-self: start;
   border: 0;
   border-bottom: 1px solid #a89d90;
@@ -155,11 +281,119 @@
   font: inherit;
   font-size: 11px;
   cursor: pointer;
+  transition: gap 240ms ease, padding 240ms ease, color 160ms ease;
+}
+
+.signOut svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 
 .signOut:hover {
   color: #fff;
   border-bottom-color: #fff;
+}
+
+.sidebarCollapsed .brand {
+  justify-items: center;
+  gap: 10px;
+  padding: 0;
+}
+
+.sidebarCollapsed .brandMark {
+  font-size: 20px;
+}
+
+.sidebarCollapsed .brandIdentity {
+  justify-content: center;
+  gap: 0;
+}
+
+.sidebarCollapsed .brandName {
+  max-width: 0;
+  opacity: 0;
+}
+
+.sidebarCollapsed .brandControls {
+  justify-content: center;
+  gap: 0;
+}
+
+.sidebarCollapsed .brandControls small {
+  max-width: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.sidebarCollapsed .sidebarToggle {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+
+.sidebarCollapsed .sidebarToggle svg {
+  transform: rotate(180deg);
+}
+
+.sidebarCollapsed.sidebar {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.sidebarCollapsed .nav {
+  align-items: center;
+  margin-top: 24px;
+  border-left: 0;
+}
+
+.sidebarCollapsed .navIndicator {
+  left: 0;
+  width: 2px;
+}
+
+.sidebarCollapsed .tab,
+.sidebarCollapsed .tabActive {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.sidebarCollapsed .tabLabel {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+}
+
+.sidebarCollapsed .sidebarFooter {
+  justify-items: center;
+  width: 100%;
+  gap: 0;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.sidebarCollapsed .sidebarFooter > span {
+  max-width: 0;
+  opacity: 0;
+}
+
+.sidebarCollapsed .signOut {
+  justify-self: center;
+  gap: 0;
+  padding: 5px;
+  border: 0;
+}
+
+.sidebarCollapsed .signOutLabel {
+  max-width: 0;
+  opacity: 0;
 }
 
 .main {
@@ -1036,6 +1270,51 @@
   border-color: #111;
 }
 
+.field .passwordInputWrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.field .passwordInputWrap input {
+  padding-right: 44px;
+}
+
+.field .passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  padding: 4px;
+  color: #756b61;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.field .passwordToggle:hover {
+  color: #111;
+}
+
+.field .passwordToggle:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.field .passwordToggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
 .imagePreview {
   display: flex;
   align-items: center;
@@ -1099,6 +1378,10 @@
     overflow-x: auto;
   }
 
+  .sidebarCollapsed.sidebar {
+    padding: 12px 16px;
+  }
+
   .brand {
     padding: 0;
     font-size: 20px;
@@ -1143,7 +1426,7 @@
     border: 0;
   }
 
-  .sidebarFooter span {
+  .sidebarFooter > span {
     display: none;
   }
 
@@ -1163,6 +1446,25 @@
 
   .statsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .sidebar,
+  .brandMark,
+  .brand small,
+  .sidebarToggle,
+  .sidebarToggle svg,
+  .nav,
+  .tab,
+  .tabActive,
+  .tabLabel,
+  .sidebarFooter,
+  .sidebarFooter > span,
+  .signOut,
+  .signOutLabel {
+    transition: none;
   }
 }
 

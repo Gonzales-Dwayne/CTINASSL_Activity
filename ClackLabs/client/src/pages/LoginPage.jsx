@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useProfile } from '../context/ProfileContext';
 import styles from './LoginPage.module.css';
+import { getPasswordValidationError, PASSWORD_REQUIREMENTS } from '../utils/passwordValidation';
 
 const LoginPage = ({ onNavigate }) => {
   const { profile, login, register, resendVerification } = useProfile();
@@ -39,8 +40,9 @@ const LoginPage = ({ onNavigate }) => {
       setError('Please enter a valid email address.');
       return;
     }
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters.');
+    const passwordError = mode === 'create' ? getPasswordValidationError(password) : '';
+    if (passwordError) {
+      setError(passwordError);
       return;
     }
 
@@ -170,7 +172,9 @@ const LoginPage = ({ onNavigate }) => {
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
                     autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                    placeholder="At least 8 characters"
+                    placeholder={mode === 'create' ? 'Create a strong password' : 'Password'}
+                    minLength={mode === 'create' ? 8 : undefined}
+                    maxLength={mode === 'create' ? 72 : undefined}
                   />
                   <button
                     className={styles.passwordToggle}
@@ -193,6 +197,8 @@ const LoginPage = ({ onNavigate }) => {
                   </button>
                 </span>
               </label>
+
+              {mode === 'create' ? <p className={styles.resetHelp}>{PASSWORD_REQUIREMENTS}</p> : null}
 
               {mode === 'signin' ? (
                 <div className={styles.passwordHelp}>
